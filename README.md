@@ -1,5 +1,7 @@
 # TLZK
 
+Canonical repo: `https://github.com/patrickdugan/zkTL`
+
 TLZK is a standalone prototype for a TradeLayer proof kernel:
 
 - Raito-shaped Bitcoin OP_RETURN inclusion receipts.

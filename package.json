@@ -2,6 +2,10 @@
   "name": "tlzk",
   "version": "0.1.0",
   "description": "TradeLayer ZK state-kernel prototype for Raito-shaped OP_RETURN inclusion and Cairo/BitVM transition receipts.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/patrickdugan/zkTL.git"
+  },
   "main": "src/index.js",
   "type": "commonjs",
   "scripts": {
