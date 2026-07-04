@@ -1,0 +1,886 @@
+{
+  "kind": "tlzk_tradelayer_testnet4_txindex",
+  "txindexId": "a472b9878434431752f6845323bab18ee2086d750d6fa786e323956c425b8cc6",
+  "indexCore": {
+    "protocol": "tlzk_tradelayer_testnet4_txindex_v1",
+    "network": "bitcoin-testnet4",
+    "tradeLayerNetwork": "BTCTEST",
+    "dryRun": true,
+    "adminAddress": "tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu",
+    "generatedAt": "2026-05-07T17:26:31.871Z",
+    "entries": [
+      {
+        "sequence": 1,
+        "label": "activate-foundation-types",
+        "family": "activation",
+        "txType": 0,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl01;2;3;4;7;8;9;11;13;14;16;18;19;20;21;22;23;24;30;33,3kw7earwmh43d",
+        "payloadBytes": 69,
+        "payloadHash": "5f7857cfbd5cba82694f56bdd7939c252d32ca1149b8ad99958f56e1f263de18",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 2,
+        "label": "create-custom-whitelist",
+        "family": "whitelist",
+        "txType": 7,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl7tb1qa3b1c266b8c08524752ef0b3bd3af929876aa2,ZKLIST,zk.li,tlzk",
+        "payloadBytes": 63,
+        "payloadHash": "74e1fa7aa4b29bf5829255e1e95937d48a6bfe78b4dac0eaacb0cea34f8a7bf8",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 3,
+        "label": "issue-custom-attestation",
+        "family": "whitelist",
+        "txType": 9,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl9false,1,tb1q44255c8f03da3122da876ee19870a6a6888923,US",
+        "payloadBytes": 56,
+        "payloadHash": "ac27c8e6565e47358765d75bd76077a1f82fabe0bc300a56865e648bda1ead1b",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 4,
+        "label": "update-whitelist-admin-backup",
+        "family": "whitelist",
+        "txType": 8,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl8tb1qa3b1c266b8c08524752ef0b3bd3af929876aa2,1,0,0,1,1",
+        "payloadBytes": 55,
+        "payloadHash": "972aeb320d1ae959aae57dfc7cce80254b64c5a9873d2aa70720242cd0c672fb",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 5,
+        "label": "create-zkusd-managed-token",
+        "family": "token",
+        "txType": 1,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl1lfls,ZKUSD,1,1,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,0,0,0",
+        "payloadBytes": 66,
+        "payloadHash": "577dafb6026da53d64b0da94791532fc15053f75c72617ea17e80087034e5b9f",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 6,
+        "label": "create-zkbtc-token",
+        "family": "token",
+        "txType": 1,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl1ci3pc,ZKBTC,,1,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,0,0,0",
+        "payloadBytes": 66,
+        "payloadHash": "a134e5d397f863788182470e20bff1a3273d96d6371050a896690bcfb1b2f79b",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 7,
+        "label": "grant-zkusd-to-funder",
+        "family": "token",
+        "txType": 11,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tlb1,2aovcow,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,,t,dlcc8b34f,F,37fbb7",
+        "payloadBytes": 77,
+        "payloadHash": "5d73ddadc49b12b1e0049abb437664ece0ab5f0d9b5fe87419ae89902f2074a4",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 8,
+        "label": "send-zkusd-to-peer",
+        "family": "token",
+        "txType": 2,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl20;tb1q44255c8f03da3122da876ee19870a6a6888923;1;5",
+        "payloadBytes": 51,
+        "payloadHash": "35482362ab4bf98292b5cc86f05916a875e6ea899900c494d9f011f6e7ceeaba",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 9,
+        "label": "trade-token-for-token",
+        "family": "spot",
+        "txType": 5,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl51,2,1njchs,1njchs,0,1",
+        "payloadBytes": 24,
+        "payloadHash": "36f96f7c98a0a841dde365617382a3ac8ac7bd2d9f8f401e0db36dd8c17cb7cf",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 10,
+        "label": "trade-token-for-utxo",
+        "family": "utxo",
+        "txType": 3,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl31,1njchs,true,f6,0,1,0",
+        "payloadBytes": 25,
+        "payloadHash": "e1c942f290fcf2fb9bd841fc4a1dd5ae0bc1690252268f5a1f49d15fd518dbac",
+        "referenceOutputCount": 1,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 11,
+        "label": "create-btcusd-oracle",
+        "family": "oracle",
+        "txType": 13,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tldBTCUSD,btc.usd,tb1q38c61af710c84483424f07d8a43ea923a6acab,1,1,",
+        "payloadBytes": 65,
+        "payloadHash": "ce5bdcf49be1ec07be93115d311992940610578800f3696f1eb951c7a2a06383",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 12,
+        "label": "publish-btcusd-mark",
+        "family": "oracle",
+        "txType": 14,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tle1,d3jb4",
+        "payloadBytes": 10,
+        "payloadHash": "06c84614c09e58ab4448e215c348ccbb803316ed6b6e07173df45e75143e1fe2",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 13,
+        "label": "create-zkusd-collateral-contract",
+        "family": "contract",
+        "txType": 16,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tlg0,1,,2,1,1,2,40,1,1,0",
+        "payloadBytes": 24,
+        "payloadHash": "eec5f1e4d4cff05f8f0e04f75d3ad95ca7996b18d376f68b8dfddf7cf06dbca0",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 14,
+        "label": "trade-contract-on-chain",
+        "family": "contract",
+        "txType": 18,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tli1,2t2ebif4,1,0,0,0,1,0",
+        "payloadBytes": 25,
+        "payloadHash": "d1942148f5893df21ed12ce0ab7b1e1e68a59009bb3c12a7ef4eade011b40934",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 15,
+        "label": "commit-token-to-channel",
+        "family": "channel",
+        "txType": 4,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tl41,1njchs,tb1qe09691199f0089ca8f68d0a801e224fd472176,1,[1],0,1",
+        "payloadBytes": 64,
+        "payloadHash": "05347a8e336b477ea44e51748dc050328e9a7e0399dc99bcdbd09e467efd0dfb",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 16,
+        "label": "trade-contract-in-channel",
+        "family": "channel",
+        "txType": 19,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tlj1,2t2ebif4,1,0,40,0,1",
+        "payloadBytes": 24,
+        "payloadHash": "ff3ee6352f7fbc2811a13c655ad063b458190c409b408a40341a9ddbac6543df",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 17,
+        "label": "trade-tokens-in-channel",
+        "family": "channel",
+        "txType": 20,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tlk1,2,1njchs,1njchs,1,40,1,0,0",
+        "payloadBytes": 31,
+        "payloadHash": "0177b1b6c502c076abd5fe5693908df73d9a5db6c4f52a4e00cbd46bd3a420fe",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 18,
+        "label": "channel-transfer",
+        "family": "channel",
+        "txType": 22,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tlm1,1njchs,1,tb1qe09691199f0089ca8f68d0a801e224fd472176,0,",
+        "payloadBytes": 59,
+        "payloadHash": "bf999691fbf04f2c10178121a07ae11a0fb6745e51e1e1fbef1bfd00d12953e7",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 19,
+        "label": "channel-withdrawal",
+        "family": "channel",
+        "txType": 21,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tllfalse,1,100000000,0,tb1qe09691199f0089ca8f68d0a801e224fd472176",
+        "payloadBytes": 65,
+        "payloadHash": "d30fde60d74eb25b88e89a1d9de99afb855b9b9c495f8b113be7385f893c252e",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 20,
+        "label": "settle-channel-pnl",
+        "family": "channel",
+        "txType": 23,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tln676b8bb84ce7267d,0480a93d2e9b094b,!,1,0,0,!,!",
+        "payloadBytes": 48,
+        "payloadHash": "f3c2c753ff03a51b8dc8d662b4e70e33728ef4eb11129ef81639b3cdb28f38e0",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 21,
+        "label": "mint-synthetic-from-contract",
+        "family": "synthetic",
+        "txType": 24,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tlo1,1,5",
+        "payloadBytes": 8,
+        "payloadHash": "2df03c5e5939e59209b78767f2ac68fdc35f8aa8dfcc9d3797cf4c072461c02e",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 22,
+        "label": "relay-state-root-for-bitvm",
+        "family": "bitvm",
+        "txType": 30,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tlu2,1,1,0,,,1,b9deebcb7375331f,dlcc8b34f,FUNDED,,0,",
+        "payloadBytes": 52,
+        "payloadHash": "581a33539be929aded4239b3e1cfd8cf4647ac622067a78ccede0db1118557ab",
+        "referenceOutputCount": 0,
+        "raitoStatus": "dry-run"
+      },
+      {
+        "sequence": 23,
+        "label": "encode-hybrid-colored-coin",
+        "family": "colored",
+        "txType": 33,
+        "txid": null,
+        "blockhash": null,
+        "confirmations": 0,
+        "payload": "tlx1,1,1,ln,3b2ozk~,0,tap4382bd8a,pc1cda2,r1,b8f13b3,cc8ac8fe61,,",
+        "payloadBytes": 65,
+        "payloadHash": "bcc5a22eb659543a383a99c122a85e927d2445dcadb790de971428a2bc433a2c",
+        "referenceOutputCount": 1,
+        "raitoStatus": "dry-run"
+      }
+    ],
+    "failure": null
+  },
+  "steps": [
+    {
+      "label": "activate-foundation-types",
+      "family": "activation",
+      "txType": 0,
+      "payload": "tl01;2;3;4;7;8;9;11;13;14;16;18;19;20;21;22;23;24;30;33,3kw7earwmh43d",
+      "sequence": 1,
+      "payloadBytes": 69,
+      "payloadHex": "746c30313b323b333b343b373b383b393b31313b31333b31343b31363b31383b31393b32303b32313b32323b32333b32343b33303b33332c336b7737656172776d68343364",
+      "payloadHash": "5f7857cfbd5cba82694f56bdd7939c252d32ca1149b8ad99958f56e1f263de18",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c30313b323b333b343b373b383b393b31313b31333b31343b31363b31383b31393b32303b32313b32323b32333b32343b33303b33332c336b7737656172776d68343364"
+        }
+      ]
+    },
+    {
+      "label": "create-custom-whitelist",
+      "family": "whitelist",
+      "txType": 7,
+      "payload": "tl7tb1qa3b1c266b8c08524752ef0b3bd3af929876aa2,ZKLIST,zk.li,tlzk",
+      "sequence": 2,
+      "payloadBytes": 63,
+      "payloadHex": "746c377462317161336231633236366238633038353234373532656630623362643361663932393837366161322c5a4b4c4953542c7a6b2e6c692c746c7a6b",
+      "payloadHash": "74e1fa7aa4b29bf5829255e1e95937d48a6bfe78b4dac0eaacb0cea34f8a7bf8",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c377462317161336231633236366238633038353234373532656630623362643361663932393837366161322c5a4b4c4953542c7a6b2e6c692c746c7a6b"
+        }
+      ]
+    },
+    {
+      "label": "issue-custom-attestation",
+      "family": "whitelist",
+      "txType": 9,
+      "payload": "tl9false,1,tb1q44255c8f03da3122da876ee19870a6a6888923,US",
+      "sequence": 3,
+      "payloadBytes": 56,
+      "payloadHex": "746c3966616c73652c312c7462317134343235356338663033646133313232646138373665653139383730613661363838383932332c5553",
+      "payloadHash": "ac27c8e6565e47358765d75bd76077a1f82fabe0bc300a56865e648bda1ead1b",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c3966616c73652c312c7462317134343235356338663033646133313232646138373665653139383730613661363838383932332c5553"
+        }
+      ]
+    },
+    {
+      "label": "update-whitelist-admin-backup",
+      "family": "whitelist",
+      "txType": 8,
+      "payload": "tl8tb1qa3b1c266b8c08524752ef0b3bd3af929876aa2,1,0,0,1,1",
+      "sequence": 4,
+      "payloadBytes": 55,
+      "payloadHex": "746c387462317161336231633236366238633038353234373532656630623362643361663932393837366161322c312c302c302c312c31",
+      "payloadHash": "972aeb320d1ae959aae57dfc7cce80254b64c5a9873d2aa70720242cd0c672fb",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c387462317161336231633236366238633038353234373532656630623362643361663932393837366161322c312c302c302c312c31"
+        }
+      ]
+    },
+    {
+      "label": "create-zkusd-managed-token",
+      "family": "token",
+      "txType": 1,
+      "payload": "tl1lfls,ZKUSD,1,1,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,0,0,0",
+      "sequence": 5,
+      "payloadBytes": 66,
+      "payloadHex": "746c316c666c732c5a4b5553442c312c312c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c302c302c30",
+      "payloadHash": "577dafb6026da53d64b0da94791532fc15053f75c72617ea17e80087034e5b9f",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c316c666c732c5a4b5553442c312c312c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c302c302c30"
+        }
+      ]
+    },
+    {
+      "label": "create-zkbtc-token",
+      "family": "token",
+      "txType": 1,
+      "payload": "tl1ci3pc,ZKBTC,,1,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,0,0,0",
+      "sequence": 6,
+      "payloadBytes": 66,
+      "payloadHex": "746c3163693370632c5a4b4254432c2c312c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c302c302c30",
+      "payloadHash": "a134e5d397f863788182470e20bff1a3273d96d6371050a896690bcfb1b2f79b",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c3163693370632c5a4b4254432c2c312c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c302c302c30"
+        }
+      ]
+    },
+    {
+      "label": "grant-zkusd-to-funder",
+      "family": "token",
+      "txType": 11,
+      "payload": "tlb1,2aovcow,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,,t,dlcc8b34f,F,37fbb7",
+      "sequence": 7,
+      "payloadBytes": 77,
+      "payloadHex": "746c62312c32616f76636f772c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c2c742c646c636338623334662c462c333766626237",
+      "payloadHash": "5d73ddadc49b12b1e0049abb437664ece0ab5f0d9b5fe87419ae89902f2074a4",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c62312c32616f76636f772c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c2c742c646c636338623334662c462c333766626237"
+        }
+      ]
+    },
+    {
+      "label": "send-zkusd-to-peer",
+      "family": "token",
+      "txType": 2,
+      "payload": "tl20;tb1q44255c8f03da3122da876ee19870a6a6888923;1;5",
+      "sequence": 8,
+      "payloadBytes": 51,
+      "payloadHex": "746c32303b7462317134343235356338663033646133313232646138373665653139383730613661363838383932333b313b35",
+      "payloadHash": "35482362ab4bf98292b5cc86f05916a875e6ea899900c494d9f011f6e7ceeaba",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c32303b7462317134343235356338663033646133313232646138373665653139383730613661363838383932333b313b35"
+        }
+      ]
+    },
+    {
+      "label": "trade-token-for-token",
+      "family": "spot",
+      "txType": 5,
+      "payload": "tl51,2,1njchs,1njchs,0,1",
+      "sequence": 9,
+      "payloadBytes": 24,
+      "payloadHex": "746c35312c322c316e6a6368732c316e6a6368732c302c31",
+      "payloadHash": "36f96f7c98a0a841dde365617382a3ac8ac7bd2d9f8f401e0db36dd8c17cb7cf",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c35312c322c316e6a6368732c316e6a6368732c302c31"
+        }
+      ]
+    },
+    {
+      "label": "trade-token-for-utxo",
+      "family": "utxo",
+      "txType": 3,
+      "payload": "tl31,1njchs,true,f6,0,1,0",
+      "referenceOutputs": [
+        {
+          "address": "tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu",
+          "amountBtc": 0.00000546
+        }
+      ],
+      "sequence": 10,
+      "payloadBytes": 25,
+      "payloadHex": "746c33312c316e6a6368732c747275652c66362c302c312c30",
+      "payloadHash": "e1c942f290fcf2fb9bd841fc4a1dd5ae0bc1690252268f5a1f49d15fd518dbac",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu": 0.00000546
+        },
+        {
+          "data": "746c33312c316e6a6368732c747275652c66362c302c312c30"
+        }
+      ]
+    },
+    {
+      "label": "create-btcusd-oracle",
+      "family": "oracle",
+      "txType": 13,
+      "payload": "tldBTCUSD,btc.usd,tb1q38c61af710c84483424f07d8a43ea923a6acab,1,1,",
+      "sequence": 11,
+      "payloadBytes": 65,
+      "payloadHex": "746c644254435553442c6274632e7573642c7462317133386336316166373130633834343833343234663037643861343365613932336136616361622c312c312c",
+      "payloadHash": "ce5bdcf49be1ec07be93115d311992940610578800f3696f1eb951c7a2a06383",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c644254435553442c6274632e7573642c7462317133386336316166373130633834343833343234663037643861343365613932336136616361622c312c312c"
+        }
+      ]
+    },
+    {
+      "label": "publish-btcusd-mark",
+      "family": "oracle",
+      "txType": 14,
+      "payload": "tle1,d3jb4",
+      "sequence": 12,
+      "payloadBytes": 10,
+      "payloadHex": "746c65312c64336a6234",
+      "payloadHash": "06c84614c09e58ab4448e215c348ccbb803316ed6b6e07173df45e75143e1fe2",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c65312c64336a6234"
+        }
+      ]
+    },
+    {
+      "label": "create-zkusd-collateral-contract",
+      "family": "contract",
+      "txType": 16,
+      "payload": "tlg0,1,,2,1,1,2,40,1,1,0",
+      "sequence": 13,
+      "payloadBytes": 24,
+      "payloadHex": "746c67302c312c2c322c312c312c322c34302c312c312c30",
+      "payloadHash": "eec5f1e4d4cff05f8f0e04f75d3ad95ca7996b18d376f68b8dfddf7cf06dbca0",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c67302c312c2c322c312c312c322c34302c312c312c30"
+        }
+      ]
+    },
+    {
+      "label": "trade-contract-on-chain",
+      "family": "contract",
+      "txType": 18,
+      "payload": "tli1,2t2ebif4,1,0,0,0,1,0",
+      "sequence": 14,
+      "payloadBytes": 25,
+      "payloadHex": "746c69312c32743265626966342c312c302c302c302c312c30",
+      "payloadHash": "d1942148f5893df21ed12ce0ab7b1e1e68a59009bb3c12a7ef4eade011b40934",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c69312c32743265626966342c312c302c302c302c312c30"
+        }
+      ]
+    },
+    {
+      "label": "commit-token-to-channel",
+      "family": "channel",
+      "txType": 4,
+      "payload": "tl41,1njchs,tb1qe09691199f0089ca8f68d0a801e224fd472176,1,[1],0,1",
+      "sequence": 15,
+      "payloadBytes": 64,
+      "payloadHex": "746c34312c316e6a6368732c7462317165303936393131393966303038396361386636386430613830316532323466643437323137362c312c5b315d2c302c31",
+      "payloadHash": "05347a8e336b477ea44e51748dc050328e9a7e0399dc99bcdbd09e467efd0dfb",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c34312c316e6a6368732c7462317165303936393131393966303038396361386636386430613830316532323466643437323137362c312c5b315d2c302c31"
+        }
+      ]
+    },
+    {
+      "label": "trade-contract-in-channel",
+      "family": "channel",
+      "txType": 19,
+      "payload": "tlj1,2t2ebif4,1,0,40,0,1",
+      "sequence": 16,
+      "payloadBytes": 24,
+      "payloadHex": "746c6a312c32743265626966342c312c302c34302c302c31",
+      "payloadHash": "ff3ee6352f7fbc2811a13c655ad063b458190c409b408a40341a9ddbac6543df",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c6a312c32743265626966342c312c302c34302c302c31"
+        }
+      ]
+    },
+    {
+      "label": "trade-tokens-in-channel",
+      "family": "channel",
+      "txType": 20,
+      "payload": "tlk1,2,1njchs,1njchs,1,40,1,0,0",
+      "sequence": 17,
+      "payloadBytes": 31,
+      "payloadHex": "746c6b312c322c316e6a6368732c316e6a6368732c312c34302c312c302c30",
+      "payloadHash": "0177b1b6c502c076abd5fe5693908df73d9a5db6c4f52a4e00cbd46bd3a420fe",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c6b312c322c316e6a6368732c316e6a6368732c312c34302c312c302c30"
+        }
+      ]
+    },
+    {
+      "label": "channel-transfer",
+      "family": "channel",
+      "txType": 22,
+      "payload": "tlm1,1njchs,1,tb1qe09691199f0089ca8f68d0a801e224fd472176,0,",
+      "sequence": 18,
+      "payloadBytes": 59,
+      "payloadHex": "746c6d312c316e6a6368732c312c7462317165303936393131393966303038396361386636386430613830316532323466643437323137362c302c",
+      "payloadHash": "bf999691fbf04f2c10178121a07ae11a0fb6745e51e1e1fbef1bfd00d12953e7",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c6d312c316e6a6368732c312c7462317165303936393131393966303038396361386636386430613830316532323466643437323137362c302c"
+        }
+      ]
+    },
+    {
+      "label": "channel-withdrawal",
+      "family": "channel",
+      "txType": 21,
+      "payload": "tllfalse,1,100000000,0,tb1qe09691199f0089ca8f68d0a801e224fd472176",
+      "sequence": 19,
+      "payloadBytes": 65,
+      "payloadHex": "746c6c66616c73652c312c3130303030303030302c302c746231716530393639313139396630303839636138663638643061383031653232346664343732313736",
+      "payloadHash": "d30fde60d74eb25b88e89a1d9de99afb855b9b9c495f8b113be7385f893c252e",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c6c66616c73652c312c3130303030303030302c302c746231716530393639313139396630303839636138663638643061383031653232346664343732313736"
+        }
+      ]
+    },
+    {
+      "label": "settle-channel-pnl",
+      "family": "channel",
+      "txType": 23,
+      "payload": "tln676b8bb84ce7267d,0480a93d2e9b094b,!,1,0,0,!,!",
+      "sequence": 20,
+      "payloadBytes": 48,
+      "payloadHex": "746c6e363736623862623834636537323637642c303438306139336432653962303934622c212c312c302c302c212c21",
+      "payloadHash": "f3c2c753ff03a51b8dc8d662b4e70e33728ef4eb11129ef81639b3cdb28f38e0",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c6e363736623862623834636537323637642c303438306139336432653962303934622c212c312c302c302c212c21"
+        }
+      ]
+    },
+    {
+      "label": "mint-synthetic-from-contract",
+      "family": "synthetic",
+      "txType": 24,
+      "payload": "tlo1,1,5",
+      "sequence": 21,
+      "payloadBytes": 8,
+      "payloadHex": "746c6f312c312c35",
+      "payloadHash": "2df03c5e5939e59209b78767f2ac68fdc35f8aa8dfcc9d3797cf4c072461c02e",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c6f312c312c35"
+        }
+      ]
+    },
+    {
+      "label": "relay-state-root-for-bitvm",
+      "family": "bitvm",
+      "txType": 30,
+      "payload": "tlu2,1,1,0,,,1,b9deebcb7375331f,dlcc8b34f,FUNDED,,0,",
+      "sequence": 22,
+      "payloadBytes": 52,
+      "payloadHex": "746c75322c312c312c302c2c2c312c623964656562636237333735333331662c646c636338623334662c46554e4445442c2c302c",
+      "payloadHash": "581a33539be929aded4239b3e1cfd8cf4647ac622067a78ccede0db1118557ab",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "data": "746c75322c312c312c302c2c2c312c623964656562636237333735333331662c646c636338623334662c46554e4445442c2c302c"
+        }
+      ]
+    },
+    {
+      "label": "encode-hybrid-colored-coin",
+      "family": "colored",
+      "txType": 33,
+      "payload": "tlx1,1,1,ln,3b2ozk~,0,tap4382bd8a,pc1cda2,r1,b8f13b3,cc8ac8fe61,,",
+      "referenceOutputs": [
+        {
+          "address": "tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu",
+          "amountBtc": 0.00000546
+        }
+      ],
+      "sequence": 23,
+      "payloadBytes": 65,
+      "payloadHex": "746c78312c312c312c6c6e2c3362326f7a6b7e2c302c74617034333832626438612c706331636461322c72312c623866313362332c636338616338666536312c2c",
+      "payloadHash": "bcc5a22eb659543a383a99c122a85e927d2445dcadb790de971428a2bc433a2c",
+      "txid": null,
+      "rawHex": null,
+      "decoded": null,
+      "feeBtc": 0,
+      "blockhash": null,
+      "confirmations": 0,
+      "explorer": null,
+      "raitoStatus": "dry-run",
+      "outputs": [
+        {
+          "tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu": 0.00000546
+        },
+        {
+          "data": "746c78312c312c312c6c6e2c3362326f7a6b7e2c302c74617034333832626438612c706331636461322c72312c623866313362332c636338616338666536312c2c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "tlzk_stwo_batch_binding_claim",
+  "batchId": "7717cc84c30fcd47463084084eba86f8bbfab895de861b08883f6516aaa2274c",
+  "transitionRoot": "01805eae5c0f044d1720c02c974a49510231c4d3674f210c72673a488f28a618",
+  "finalStateRoot": "b21aa5463aa858e650a30e6119b38418f1304c26c9ac25c572097d05179f64a7",
+  "receiptCount": 4,
+  "validReceiptCount": 4,
+  "bindingCommitment": "0xc9d2b2b35616e25b9c6c878951058d4030c8b",
+  "field": "cairo_felt252"
+}
+   Compiling tlzk_batch_binding v0.1.0 (/home/snacksack/tlzk-proof-runs/tlzk-20260508-052312/tlzk_stwo/cairo_batch_binding/Scarb.toml)
+    Finished `dev` profile target(s) in 1 second
+{
+  "kind": "tlzk_stwo_batch_binding_claim",
+  "mode": "stwo-cairo",
+  "program": "target/dev/tlzk_batch_binding.executable.json",
+  "programSha256": "5dc1b3cad73639027e02b5da3810b0fee9215d767851d5e4065e7e103679c79e",
+  "proofPath": "/home/snacksack/tlzk-proof-runs/tlzk-20260508-052312/tlzk_stwo/proof.json",
+  "proofSha256": "70b74fa030a362748b8661089274f7be83b16f9edfb0fc4918063b40388d3a0c",
+  "proofBytes": 9219648,
+  "batchId": "7717cc84c30fcd47463084084eba86f8bbfab895de861b08883f6516aaa2274c",
+  "transitionRoot": "01805eae5c0f044d1720c02c974a49510231c4d3674f210c72673a488f28a618",
+  "finalStateRoot": "b21aa5463aa858e650a30e6119b38418f1304c26c9ac25c572097d05179f64a7",
+  "receiptCount": 4,
+  "validReceiptCount": 4,
+  "bindingCommitment": "0xc9d2b2b35616e25b9c6c878951058d4030c8b",
+  "field": "cairo_felt252"
+}

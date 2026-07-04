@@ -1,0 +1,1380 @@
+{
+  "kind": "tlzk_web_wallet_sync_bundle",
+  "bundleId": "63f0920439b4967c24aeda751727ca7fe9a1972059b3134b5e345a743a5d82d1",
+  "bundleCore": {
+    "protocol": "tlzk_web_wallet_sync_bundle_v1",
+    "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+    "announcementSetId": "840be4a25a5830aa5ae78c31cfb65340cdd4c2302b80a2c6c6e0f44744e6b6f2",
+    "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+    "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+    "network": "bitcoin-testnet4",
+    "tradeLayerNetwork": "BTCTEST",
+    "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+    "balancesRoot": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+    "claimRoot": "97951ed933ed8ef27f0829f3383a7250d53383f9f244290224c502450f7bee1e",
+    "balanceProofRoot": "e89f91ff838d49f8acec6c41bad49456e5671a89fb14b28eaf1b670f9e90355f",
+    "raitoClaimCount": 23,
+    "raitoProofReady": true,
+    "localReplay": {
+      "engine": "tradelayer-js",
+      "mode": "checkpoint-plus-tail-replay",
+      "replayFromHeight": 132908,
+      "checkpointTailBlocks": 144
+    },
+    "verifierPlan": {
+      "checkpointAnnouncement": "ed25519 quorum in browser",
+      "stateBranches": "Merkle proofs against checkpoint namespace roots",
+      "chainInclusion": "Raito/SPV OP_RETURN proofs, no local full-node txindex",
+      "stark": "Rust/WASM verifier in Web Worker when full Cairo transition proof is available",
+      "currentProofMode": "batch-proof-matches"
+    }
+  },
+  "announcementSet": {
+    "kind": "tlzk_checkpoint_announcement_set",
+    "announcementSetId": "840be4a25a5830aa5ae78c31cfb65340cdd4c2302b80a2c6c6e0f44744e6b6f2",
+    "setCore": {
+      "protocol": "tlzk_checkpoint_announcement_set_v1",
+      "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+      "requiredSignatureCount": 2,
+      "announcementIds": [
+        "1711f828c42eba4978bad746138a3c55da4b2cb318ff4ed0b092facc86936390",
+        "954e27bfe989dfa06233cf551c589367bf3422ad8a470351c7319e86f08dcff7",
+        "cba97d89260cebd29ef099dec2b8f217e2df3fa09dbe0bbc23e70eda14799a8a"
+      ]
+    },
+    "announcements": [
+      {
+        "kind": "tlzk_checkpoint_announcement",
+        "announcementId": "1711f828c42eba4978bad746138a3c55da4b2cb318ff4ed0b092facc86936390",
+        "announcementCore": {
+          "protocol": "tlzk_checkpoint_announcement_v1",
+          "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+          "network": "bitcoin-testnet4",
+          "tradeLayerNetwork": "BTCTEST",
+          "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+          "namespaceRoot": "b31c7dc95001ee89ef8cf854136cda0d414918e437d9235b0a1b53ab98a08bc2",
+          "protocolReplayRoot": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7",
+          "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+          "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+          "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+          "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+          "proofSha256": "34c79919c10cc0bbb1f468e80cbdbbbb6c0f0adfd2bba963d00f79814581323f",
+          "proofStatus": "batch-proof-matches",
+          "proofVerified": true,
+          "issuedAt": "2026-05-08T17:06:08.429Z",
+          "expiresAt": "2026-06-07T17:06:08.429Z",
+          "runner": {
+            "id": "tlzk-runner-527456fdece1ded4",
+            "name": "TLZK local checkpoint runner 1",
+            "endpoint": "",
+            "contact": "",
+            "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZ06lqDQ0WfNj2/WGaiFeXlBRQZv5MRLhe54GE55WZ9c=\n-----END PUBLIC KEY-----",
+            "publicKeySha256": "527456fdece1ded45021bea9ba0d91493d9525d58f4c72f3935789f75cf28323"
+          },
+          "policy": {
+            "purpose": "tl-state-bootstrap",
+            "minIndependentSignatures": 2,
+            "tailReplayBlocks": 144,
+            "allowedUse": "bootstrap-then-tail-replay"
+          }
+        },
+        "signature": {
+          "algorithm": "ed25519",
+          "domain": "tlzk-checkpoint-announcement-v1",
+          "announcementId": "1711f828c42eba4978bad746138a3c55da4b2cb318ff4ed0b092facc86936390",
+          "signatureBase64": "TXJl0hr3fNZB7dyoOVshnus36jhTVQ7tKYt/FkFEfsZvTPgio2m5Tj8XfRMdaNQQ0lHfUEyhrX7QjdgSGE2JBQ=="
+        },
+        "signerMode": "deterministic-dev-ed25519",
+        "sourceCheckpoint": "artifacts/tl_state_checkpoints/checkpoint_latest.json"
+      },
+      {
+        "kind": "tlzk_checkpoint_announcement",
+        "announcementId": "954e27bfe989dfa06233cf551c589367bf3422ad8a470351c7319e86f08dcff7",
+        "announcementCore": {
+          "protocol": "tlzk_checkpoint_announcement_v1",
+          "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+          "network": "bitcoin-testnet4",
+          "tradeLayerNetwork": "BTCTEST",
+          "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+          "namespaceRoot": "b31c7dc95001ee89ef8cf854136cda0d414918e437d9235b0a1b53ab98a08bc2",
+          "protocolReplayRoot": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7",
+          "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+          "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+          "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+          "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+          "proofSha256": "34c79919c10cc0bbb1f468e80cbdbbbb6c0f0adfd2bba963d00f79814581323f",
+          "proofStatus": "batch-proof-matches",
+          "proofVerified": true,
+          "issuedAt": "2026-05-08T17:06:08.429Z",
+          "expiresAt": "2026-06-07T17:06:08.429Z",
+          "runner": {
+            "id": "tlzk-runner-c4bace296ec65dd3",
+            "name": "TLZK local checkpoint runner 2",
+            "endpoint": "",
+            "contact": "",
+            "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAsxQwSXoSEvEbOGtUweFwYwc306Em2iDXw8e4ddwxitw=\n-----END PUBLIC KEY-----",
+            "publicKeySha256": "c4bace296ec65dd376cf14d41b52e870747a6653ba7395ba7495847cb7e9c91e"
+          },
+          "policy": {
+            "purpose": "tl-state-bootstrap",
+            "minIndependentSignatures": 2,
+            "tailReplayBlocks": 144,
+            "allowedUse": "bootstrap-then-tail-replay"
+          }
+        },
+        "signature": {
+          "algorithm": "ed25519",
+          "domain": "tlzk-checkpoint-announcement-v1",
+          "announcementId": "954e27bfe989dfa06233cf551c589367bf3422ad8a470351c7319e86f08dcff7",
+          "signatureBase64": "u3slMpN4e4dS7Ersrz05Hqe80WQrUKwVpENBp1R+vukyvnYpHsfWOD8kvChpOYeAnyPrQKbjIjKKXLn+TIGcDg=="
+        },
+        "signerMode": "deterministic-dev-ed25519",
+        "sourceCheckpoint": "artifacts/tl_state_checkpoints/checkpoint_latest.json"
+      },
+      {
+        "kind": "tlzk_checkpoint_announcement",
+        "announcementId": "cba97d89260cebd29ef099dec2b8f217e2df3fa09dbe0bbc23e70eda14799a8a",
+        "announcementCore": {
+          "protocol": "tlzk_checkpoint_announcement_v1",
+          "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+          "network": "bitcoin-testnet4",
+          "tradeLayerNetwork": "BTCTEST",
+          "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+          "namespaceRoot": "b31c7dc95001ee89ef8cf854136cda0d414918e437d9235b0a1b53ab98a08bc2",
+          "protocolReplayRoot": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7",
+          "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+          "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+          "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+          "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+          "proofSha256": "34c79919c10cc0bbb1f468e80cbdbbbb6c0f0adfd2bba963d00f79814581323f",
+          "proofStatus": "batch-proof-matches",
+          "proofVerified": true,
+          "issuedAt": "2026-05-08T17:06:08.429Z",
+          "expiresAt": "2026-06-07T17:06:08.429Z",
+          "runner": {
+            "id": "tlzk-runner-6cfdef17333b91cc",
+            "name": "TLZK local checkpoint runner 3",
+            "endpoint": "",
+            "contact": "",
+            "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAu6d7dZRd5lc3A889Lk4O5fujDApp18T/V9E7A2fjFiQ=\n-----END PUBLIC KEY-----",
+            "publicKeySha256": "6cfdef17333b91ccf5a86d655d2d3549db9506dc20c1e2ae5369ac8a7ef88550"
+          },
+          "policy": {
+            "purpose": "tl-state-bootstrap",
+            "minIndependentSignatures": 2,
+            "tailReplayBlocks": 144,
+            "allowedUse": "bootstrap-then-tail-replay"
+          }
+        },
+        "signature": {
+          "algorithm": "ed25519",
+          "domain": "tlzk-checkpoint-announcement-v1",
+          "announcementId": "cba97d89260cebd29ef099dec2b8f217e2df3fa09dbe0bbc23e70eda14799a8a",
+          "signatureBase64": "Dzn2tdPA86t6Q8A+y2oY95T+pT5J2ZpW8Abe/PwpJVK5vNQZRBL++KG10yBqjEld6wOZvf7LXmCr0n265DkIBQ=="
+        },
+        "signerMode": "deterministic-dev-ed25519",
+        "sourceCheckpoint": "artifacts/tl_state_checkpoints/checkpoint_latest.json"
+      }
+    ]
+  },
+  "checkpoint": {
+    "kind": "tlzk_tl_state_bootstrap_checkpoint",
+    "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+    "checkpointCore": {
+      "protocol": "tlzk_tl_state_bootstrap_checkpoint_v1",
+      "network": "bitcoin-testnet4",
+      "tradeLayerNetwork": "BTCTEST",
+      "checkpointRole": "bootstrap_snapshot",
+      "snapshot": {
+        "sourceKind": "tlzk_tradelayer_cairo_batch_checkpoint",
+        "sourceId": "21c35aa2154e74e376a99a92680ad6eea8970b1c1d2f4bd9e1927906235732cb",
+        "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+        "protocolReplayRoot": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7",
+        "namespaceRoot": "b31c7dc95001ee89ef8cf854136cda0d414918e437d9235b0a1b53ab98a08bc2",
+        "namespaceCount": 18,
+        "namespaceRoots": [
+          {
+            "namespace": "activations",
+            "key": "activationsRoot",
+            "root": "b5fc93e3e2664d49f9e33388f8607d6c81ba0e03f696e588c048e8a7205c9330"
+          },
+          {
+            "namespace": "amm_pools",
+            "key": "ammPoolsRoot",
+            "root": "a1e715bf895cc4ad43b8a29bdb93ef448782f38db1828b4e79f1a6af54f7f270"
+          },
+          {
+            "namespace": "attestations",
+            "key": "attestationsRoot",
+            "root": "a887a3fedc383b63cb3731e7d230d1283383ef0f30b65f4c5b4d65a3132dfc2d"
+          },
+          {
+            "namespace": "balances",
+            "key": "balancesRoot",
+            "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432"
+          },
+          {
+            "namespace": "bitvm_routes",
+            "key": "bitvmRoutesRoot",
+            "root": "25bf3408ee1772ac41cc74c97c6f77af967f43c8d420f04e1e4f5ee5f3080f21"
+          },
+          {
+            "namespace": "channels",
+            "key": "channelsRoot",
+            "root": "b1f90007e0ad2d370cb32c65b5f751901e3272b55250978cfb0f8cabad53362b"
+          },
+          {
+            "namespace": "colored_coins",
+            "key": "coloredCoinsRoot",
+            "root": "5cd5541f4b1fe1da8751100f16d77a76f04a8614b3571d872e293990d91f8b19"
+          },
+          {
+            "namespace": "contracts",
+            "key": "contractsRoot",
+            "root": "9c6d3d45eddcde9f8beb2e52837a2ebf12abd64f034db6888534f4f251cb1b29"
+          },
+          {
+            "namespace": "fee_cache",
+            "key": "feeCacheRoot",
+            "root": "5559659c8337779a6ea118230ec44711ec67d688970b95aa5624dac32309f5fa"
+          },
+          {
+            "namespace": "margin_maps",
+            "key": "marginMapsRoot",
+            "root": "d03af9ef00f478e2520cf06f6a3e871539ec7c64b0c5666a326824ebb1de9d72"
+          },
+          {
+            "namespace": "meta",
+            "key": "metaRoot",
+            "root": "a094a262cb06831db9dc0b45196136f4ddcde505033fefe126ed21031d8aa445"
+          },
+          {
+            "namespace": "oracles",
+            "key": "oraclesRoot",
+            "root": "93cd7ec5592f4e7cca9c875530cde6da79fff8f2ab40b4e06e5a8da04e484490"
+          },
+          {
+            "namespace": "order_books",
+            "key": "orderBooksRoot",
+            "root": "dbe0b78203647388e164b533f30df4b8d88d029dd3c52f2a4b3afba3c76d00f5"
+          },
+          {
+            "namespace": "properties",
+            "key": "propertiesRoot",
+            "root": "072da83ca01078437a3dc9a376ce10d5af70095a7a0e299b2c11d9eba4c861d3"
+          },
+          {
+            "namespace": "protocol_replay",
+            "key": "protocolReplayRoot",
+            "root": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7"
+          },
+          {
+            "namespace": "trade_history",
+            "key": "tradeHistoryRoot",
+            "root": "c7efa69ff8e5685f976011213fb16733138d24ee8b1b7049a8f076bfb1c36b14"
+          },
+          {
+            "namespace": "whitelists",
+            "key": "whitelistsRoot",
+            "root": "0b05cd5569da72d96a03d4f19946a9a38bd3695de42f42003e8e2153419b3ee0"
+          },
+          {
+            "namespace": "withdrawal_queue",
+            "key": "withdrawalQueueRoot",
+            "root": "db057838c5123fa19e8baf1bce172afe55dbb34ff3e21ad19633428e746d21b5"
+          }
+        ],
+        "initialStateRoot": "fd502a94ab6d322b152c86d84da0937e7b150a0e0188cbff066319f61cc7fd45",
+        "artifactHash": "57ed3f462043cc92c14ffa0c3679590c59add7cfb7906126e23a48304058a621",
+        "artifactPath": "artifacts/tradelayer_cairo_state_kernel_latest.json"
+      },
+      "replayWindow": {
+        "sourceKind": "tlzk_cairo_replay_trace",
+        "replayId": "4cb1916d28e07ae1841b224d8695079005c983784541caaf75ac516a8a0b7e71",
+        "startHeight": 0,
+        "endHeight": 0,
+        "txCount": 26,
+        "acceptedCount": 26,
+        "rejectedCount": 0,
+        "supportCounts": {
+          "unknown": 26
+        }
+      },
+      "batchBinding": {
+        "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+        "batchCoreHash": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+        "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+        "firstStateRoot": "fd502a94ab6d322b152c86d84da0937e7b150a0e0188cbff066319f61cc7fd45",
+        "finalStateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+        "startHeight": 132900,
+        "endHeight": 132907,
+        "receiptCount": 26
+      },
+      "txindexBinding": {
+        "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+        "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+        "raitoRepo": "https://github.com/starkware-bitcoin/raito",
+        "raitoCommitReference": "48c237ac941d8061a857ecd111d7e81107912556",
+        "proofBoundary": "Raito validates Bitcoin headers/consensus and supplies compressed SPV-style transaction inclusion; TLZK proves TradeLayer txindex state transitions over those included OP_RETURN payloads.",
+        "claimCount": 23,
+        "bitcoinProofReadyCount": 23,
+        "opReturnPayloadRoot": "0c89c2de650f1130665ae510fd765686f272097f7e1a78f8a036b4a7d2898b8c",
+        "txTypeRoot": "610029215665362e251c7752a353fef1d5babf9b6938c931d758d853f1d5805d"
+      },
+      "proofBinding": {
+        "mode": "stwo-cairo",
+        "status": "batch-proof-matches",
+        "proofRun": "artifacts/snacksack_proof_runs/tlzk-20260508-102951",
+        "programSha256": "5dc1b3cad73639027e02b5da3810b0fee9215d767851d5e4065e7e103679c79e",
+        "proofSha256": "34c79919c10cc0bbb1f468e80cbdbbbb6c0f0adfd2bba963d00f79814581323f",
+        "proofBytes": 9067014,
+        "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+        "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+        "finalStateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+        "receiptCount": 26,
+        "validReceiptCount": 26,
+        "bindingCommitment": "0x19a3392734f2c2043a9a4af5a609415f5f330a",
+        "field": "cairo_felt252",
+        "verified": true
+      },
+      "bootstrapPolicy": {
+        "tailReplayBlocks": 144,
+        "checkpointUse": "bootstrap-then-tail-replay",
+        "requiredEvidence": [
+          "checkpoint-id",
+          "batch-transition-root",
+          "txindex-op-return-root",
+          "stwo-proof-binding"
+        ],
+        "trustBoundary": "checkpoint root is accepted only with matching replay/proof evidence"
+      }
+    },
+    "evidence": {
+      "sourceArtifacts": [
+        {
+          "role": "state",
+          "path": "artifacts/tradelayer_cairo_state_kernel_latest.json",
+          "sha256": "57ed3f462043cc92c14ffa0c3679590c59add7cfb7906126e23a48304058a621",
+          "kind": "file"
+        },
+        {
+          "role": "replay",
+          "path": "artifacts/cairo_replay/replay_latest.json",
+          "sha256": "b2b2c34e5eeb07d53e21ba3d21e546303bf281cb8b7add47eee7b84b2c23337f",
+          "kind": "file"
+        },
+        {
+          "role": "batch",
+          "path": "artifacts/cairo_inputs/batch_checkpoint_latest.json",
+          "sha256": "c87cc9bbd9dac863f3d4da54ac2638f224dab04de99f1593af1239778db1f310",
+          "kind": "file"
+        },
+        {
+          "role": "txindexManifest",
+          "path": "artifacts/raito_txindex_manifest_latest.json",
+          "sha256": "8c0f5d9d61cd8ca78c57b66920489147f18888ebefaefc00e4b6852988a5ecb9",
+          "kind": "file"
+        },
+        {
+          "role": "proofRun",
+          "path": "artifacts/snacksack_proof_runs/tlzk-20260508-102951",
+          "sha256": "",
+          "kind": "directory"
+        }
+      ],
+      "verification": {
+        "bootstrapCheckpoint": {
+          "ok": true
+        },
+        "aggregatedBatch": {
+          "ok": true
+        }
+      }
+    }
+  },
+  "balanceProofs": [
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkbuyer000000000000000000000000000000:1",
+      "value": {
+        "address": "tb1qtlzkbuyer000000000000000000000000000000",
+        "propertyId": 1,
+        "amountUnits": "999950"
+      },
+      "valueHash": "ca193f728fce07992ff98e716018a4d1ae03aa3d77cc978f292dddc1bfd173f7",
+      "leafHash": "177a96033b632c89d13ff1d5f237aa1a494deff930664cab344bcb71a60ef8a8",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 0,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "right",
+          "hash": "8aca7484292b654b4674c476af02039c3c7f3aaf1458b01e7a09a93e6a9d12e0"
+        },
+        {
+          "direction": "right",
+          "hash": "51b05038a1b4358ff6b9dd03527270fe3e01d72338b505c6c0afbf77ccec9382"
+        },
+        {
+          "direction": "right",
+          "hash": "f9252ba9dd1b3fa56c432349c002689e5c5eda4e4c01fa4f8ad5c228f266b0e4"
+        },
+        {
+          "direction": "right",
+          "hash": "cd8a9a9a00304eb8caf97f24593c35d7c3c1c1530f5876304e86d3c823b73d21"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkcontractlong000000000000000000000:5",
+      "value": {
+        "address": "tb1qtlzkcontractlong000000000000000000000",
+        "propertyId": 5,
+        "amountUnits": "999999800"
+      },
+      "valueHash": "865dae9c797b92ac3738655b55e1294483890f394b838321d52a573753c0586e",
+      "leafHash": "8aca7484292b654b4674c476af02039c3c7f3aaf1458b01e7a09a93e6a9d12e0",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 1,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "left",
+          "hash": "177a96033b632c89d13ff1d5f237aa1a494deff930664cab344bcb71a60ef8a8"
+        },
+        {
+          "direction": "right",
+          "hash": "51b05038a1b4358ff6b9dd03527270fe3e01d72338b505c6c0afbf77ccec9382"
+        },
+        {
+          "direction": "right",
+          "hash": "f9252ba9dd1b3fa56c432349c002689e5c5eda4e4c01fa4f8ad5c228f266b0e4"
+        },
+        {
+          "direction": "right",
+          "hash": "cd8a9a9a00304eb8caf97f24593c35d7c3c1c1530f5876304e86d3c823b73d21"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkcontractshort00000000000000000000:5",
+      "value": {
+        "address": "tb1qtlzkcontractshort00000000000000000000",
+        "propertyId": 5,
+        "amountUnits": "999999700"
+      },
+      "valueHash": "5698cc2551efed3db85c45a915a47e722fdda5e682d2f2d31071a86367aae43a",
+      "leafHash": "a679dcb184a9603cdf5d234e9986a2b20312a7e3470b70253e6f5536d91643be",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 2,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "right",
+          "hash": "dd21fe531234b4958cb81231871c3397774d07ca9a6ec36807b19e5d35d59afc"
+        },
+        {
+          "direction": "left",
+          "hash": "c76dfe6c396f39675c4b847016953f520769091b1dad54f045be4f6df8d05a4a"
+        },
+        {
+          "direction": "right",
+          "hash": "f9252ba9dd1b3fa56c432349c002689e5c5eda4e4c01fa4f8ad5c228f266b0e4"
+        },
+        {
+          "direction": "right",
+          "hash": "cd8a9a9a00304eb8caf97f24593c35d7c3c1c1530f5876304e86d3c823b73d21"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkdlcaddress000000000000000000000000:1",
+      "value": {
+        "address": "tb1qtlzkdlcaddress000000000000000000000000",
+        "propertyId": 1,
+        "amountUnits": "25000000"
+      },
+      "valueHash": "661c01637976d37a3d57961e446bad5555fe9560d2e0b30921868cc64ef42c35",
+      "leafHash": "dd21fe531234b4958cb81231871c3397774d07ca9a6ec36807b19e5d35d59afc",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 3,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "left",
+          "hash": "a679dcb184a9603cdf5d234e9986a2b20312a7e3470b70253e6f5536d91643be"
+        },
+        {
+          "direction": "left",
+          "hash": "c76dfe6c396f39675c4b847016953f520769091b1dad54f045be4f6df8d05a4a"
+        },
+        {
+          "direction": "right",
+          "hash": "f9252ba9dd1b3fa56c432349c002689e5c5eda4e4c01fa4f8ad5c228f266b0e4"
+        },
+        {
+          "direction": "right",
+          "hash": "cd8a9a9a00304eb8caf97f24593c35d7c3c1c1530f5876304e86d3c823b73d21"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkfunder0000000000000000000000000000:1",
+      "value": {
+        "address": "tb1qtlzkfunder0000000000000000000000000000",
+        "propertyId": 1,
+        "amountUnits": "75000000"
+      },
+      "valueHash": "98113c0edb3bbe23da7b3b0c2278c914647fadd05e118cfb14987a8195eb51ac",
+      "leafHash": "3d4b8c194480b862b33209b2fb867095aaef9d8fd1c822f8d0f69d0084e1d813",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 4,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "right",
+          "hash": "656bfff9c601edef7336cb587de1f197f1c41a46eecadf21a2903d4ed8c70f37"
+        },
+        {
+          "direction": "right",
+          "hash": "aa303bb789b69dc044120be73fbff7e9b6de4031873999a48d5542505fe816ed"
+        },
+        {
+          "direction": "left",
+          "hash": "c1bfc74868657e8ca286dee5960cb50d6ef7d5bbd10cb91257d6ea7ea02eb6f4"
+        },
+        {
+          "direction": "right",
+          "hash": "cd8a9a9a00304eb8caf97f24593c35d7c3c1c1530f5876304e86d3c823b73d21"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkissuer00000000000000000000000000:5",
+      "value": {
+        "address": "tb1qtlzkissuer00000000000000000000000000",
+        "propertyId": 5,
+        "amountUnits": "400000000"
+      },
+      "valueHash": "9d58437a164222639662ded49c04f72d64df0b81dea204c3e087df153651a61b",
+      "leafHash": "656bfff9c601edef7336cb587de1f197f1c41a46eecadf21a2903d4ed8c70f37",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 5,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "left",
+          "hash": "3d4b8c194480b862b33209b2fb867095aaef9d8fd1c822f8d0f69d0084e1d813"
+        },
+        {
+          "direction": "right",
+          "hash": "aa303bb789b69dc044120be73fbff7e9b6de4031873999a48d5542505fe816ed"
+        },
+        {
+          "direction": "left",
+          "hash": "c1bfc74868657e8ca286dee5960cb50d6ef7d5bbd10cb91257d6ea7ea02eb6f4"
+        },
+        {
+          "direction": "right",
+          "hash": "cd8a9a9a00304eb8caf97f24593c35d7c3c1c1530f5876304e86d3c823b73d21"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkissuer00000000000000000000000000:6",
+      "value": {
+        "address": "tb1qtlzkissuer00000000000000000000000000",
+        "propertyId": 6,
+        "amountUnits": "350000000"
+      },
+      "valueHash": "9c78e4001b9687f315d74235449d946cd9a897e88819262e765b731706135795",
+      "leafHash": "b5b5d10b634a82a61f9f53d9f411698725cf3931117c466a08c2a3247d97bddb",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 6,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "right",
+          "hash": "250ad77fc13b91216937427c7438a6a3b39ad0d8a3769bbde525125ed842ed53"
+        },
+        {
+          "direction": "left",
+          "hash": "a65ab644dc5a0384c24822957bd86116baa1e600fb8ea6cf2d4e277da519b2ce"
+        },
+        {
+          "direction": "left",
+          "hash": "c1bfc74868657e8ca286dee5960cb50d6ef7d5bbd10cb91257d6ea7ea02eb6f4"
+        },
+        {
+          "direction": "right",
+          "hash": "cd8a9a9a00304eb8caf97f24593c35d7c3c1c1530f5876304e86d3c823b73d21"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkmanagedholder00000000000000000000:6",
+      "value": {
+        "address": "tb1qtlzkmanagedholder00000000000000000000",
+        "propertyId": 6,
+        "amountUnits": "40000000"
+      },
+      "valueHash": "b2f5aa03cdd93d07326b51743c8c90b223f01c207f73ca32baa2e728282b5e5d",
+      "leafHash": "250ad77fc13b91216937427c7438a6a3b39ad0d8a3769bbde525125ed842ed53",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 7,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "left",
+          "hash": "b5b5d10b634a82a61f9f53d9f411698725cf3931117c466a08c2a3247d97bddb"
+        },
+        {
+          "direction": "left",
+          "hash": "a65ab644dc5a0384c24822957bd86116baa1e600fb8ea6cf2d4e277da519b2ce"
+        },
+        {
+          "direction": "left",
+          "hash": "c1bfc74868657e8ca286dee5960cb50d6ef7d5bbd10cb91257d6ea7ea02eb6f4"
+        },
+        {
+          "direction": "right",
+          "hash": "cd8a9a9a00304eb8caf97f24593c35d7c3c1c1530f5876304e86d3c823b73d21"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkspotmaker000000000000000000000000:1",
+      "value": {
+        "address": "tb1qtlzkspotmaker000000000000000000000000",
+        "propertyId": 1,
+        "amountUnits": "1000000"
+      },
+      "valueHash": "7e1a4cab6f47306b04568d6f551208535a7748a7122fb745c7da2c6b4ae597ef",
+      "leafHash": "fb861dc0b9cad6159f02910a3e0001546dfd6c853e8d36195b56bb07b846f7a5",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 8,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "right",
+          "hash": "5c7330f2f2dcaf9b1fca2ac98a304440231c79043151d43c8254757cfa43220d"
+        },
+        {
+          "direction": "right",
+          "hash": "f55289abfcab7f373507c1082a7e0b39b5cf724f1e85cf1cd03fa62a70e49c2c"
+        },
+        {
+          "direction": "right",
+          "hash": "535f6d12f90867f2a03c158a13aff2c57ade7ed37cbc4f227d4bfe8c9024670b"
+        },
+        {
+          "direction": "left",
+          "hash": "6b67bd5a98802920bd666b168dca3dae1062a9e80369e86229b2f714afd9c3d8"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkspotmaker000000000000000000000000:5",
+      "value": {
+        "address": "tb1qtlzkspotmaker000000000000000000000000",
+        "propertyId": 5,
+        "amountUnits": "2200000000"
+      },
+      "valueHash": "0615e32078cfe58d5b3cd94a8f014d0bd4123df88f9cffac82e491d595d5d539",
+      "leafHash": "5c7330f2f2dcaf9b1fca2ac98a304440231c79043151d43c8254757cfa43220d",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 9,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "left",
+          "hash": "fb861dc0b9cad6159f02910a3e0001546dfd6c853e8d36195b56bb07b846f7a5"
+        },
+        {
+          "direction": "right",
+          "hash": "f55289abfcab7f373507c1082a7e0b39b5cf724f1e85cf1cd03fa62a70e49c2c"
+        },
+        {
+          "direction": "right",
+          "hash": "535f6d12f90867f2a03c158a13aff2c57ade7ed37cbc4f227d4bfe8c9024670b"
+        },
+        {
+          "direction": "left",
+          "hash": "6b67bd5a98802920bd666b168dca3dae1062a9e80369e86229b2f714afd9c3d8"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkspottaker000000000000000000000000:1",
+      "value": {
+        "address": "tb1qtlzkspottaker000000000000000000000000",
+        "propertyId": 1,
+        "amountUnits": "1000000"
+      },
+      "valueHash": "8f03f0bf0fe2d65ee6ee997ff7cc6068e0c2ee97473413bcaa1e9f81900979b8",
+      "leafHash": "ec9a7281ba7bacc5c51bc61f04ca3ab1cf2512e5154c8c1fdda386e325707153",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 10,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "right",
+          "hash": "3b45c676e113eeb6ee0e494c344a097ff38a677c9720825aae71f56b44e3174f"
+        },
+        {
+          "direction": "left",
+          "hash": "9abd021e9766d3b58099c7f44ee1fe76d477cb63b629cea4f18d72b269f9a062"
+        },
+        {
+          "direction": "right",
+          "hash": "535f6d12f90867f2a03c158a13aff2c57ade7ed37cbc4f227d4bfe8c9024670b"
+        },
+        {
+          "direction": "left",
+          "hash": "6b67bd5a98802920bd666b168dca3dae1062a9e80369e86229b2f714afd9c3d8"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzkspottaker000000000000000000000000:5",
+      "value": {
+        "address": "tb1qtlzkspottaker000000000000000000000000",
+        "propertyId": 5,
+        "amountUnits": "2300000000"
+      },
+      "valueHash": "c33c35ad3d0302c7874e1090854fc308e48e6d54c1af472f69fa7651a8965066",
+      "leafHash": "3b45c676e113eeb6ee0e494c344a097ff38a677c9720825aae71f56b44e3174f",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 11,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "left",
+          "hash": "ec9a7281ba7bacc5c51bc61f04ca3ab1cf2512e5154c8c1fdda386e325707153"
+        },
+        {
+          "direction": "left",
+          "hash": "9abd021e9766d3b58099c7f44ee1fe76d477cb63b629cea4f18d72b269f9a062"
+        },
+        {
+          "direction": "right",
+          "hash": "535f6d12f90867f2a03c158a13aff2c57ade7ed37cbc4f227d4bfe8c9024670b"
+        },
+        {
+          "direction": "left",
+          "hash": "6b67bd5a98802920bd666b168dca3dae1062a9e80369e86229b2f714afd9c3d8"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_state_merkle_proof",
+      "namespace": "balances",
+      "key": "tb1qtlzktapowner0000000000000000000000000:1",
+      "value": {
+        "address": "tb1qtlzktapowner0000000000000000000000000",
+        "propertyId": 1,
+        "amountUnits": "2500000"
+      },
+      "valueHash": "76a2a782844833674a17bbcb317ba7c1f24f81d048231cbbae87200526f6da3e",
+      "leafHash": "69922c5e2b566786305bac752d0adc4b955c9f1d37236cd68e6dbce863cc5a63",
+      "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432",
+      "leafIndex": 12,
+      "leafCount": 13,
+      "path": [
+        {
+          "direction": "right",
+          "hash": "93e1c8f38a67783c9b914f4728a9b18fe3e74e2bb069cf64bffda36e6bfc63f5"
+        },
+        {
+          "direction": "right",
+          "hash": "93e1c8f38a67783c9b914f4728a9b18fe3e74e2bb069cf64bffda36e6bfc63f5"
+        },
+        {
+          "direction": "left",
+          "hash": "57f1709e84a13065dfd68c265884ebd2baf1352dd6201e67bff61fff89a194f3"
+        },
+        {
+          "direction": "left",
+          "hash": "6b67bd5a98802920bd666b168dca3dae1062a9e80369e86229b2f714afd9c3d8"
+        }
+      ]
+    }
+  ],
+  "raitoClaims": [
+    {
+      "sequence": 1,
+      "label": "activate-foundation-types",
+      "txType": 0,
+      "txid": "8028a6d043911a5b3ad12d84e4a8d8ddd6ceefcbc144514b11d66d39e2cc2b82",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "5f7857cfbd5cba82694f56bdd7939c252d32ca1149b8ad99958f56e1f263de18",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a45746c30313b323b333b343b373b383b393b31313b31333b31343b31363b31383b31393b32303b32313b32323b32333b32343b33303b33332c336b7737656172776d68343364",
+        "payloadText": "tl01;2;3;4;7;8;9;11;13;14;16;18;19;20;21;22;23;24;30;33,3kw7earwmh43d"
+      },
+      "raitoPublicInputs": {
+        "txid": "8028a6d043911a5b3ad12d84e4a8d8ddd6ceefcbc144514b11d66d39e2cc2b82",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "5f7857cfbd5cba82694f56bdd7939c252d32ca1149b8ad99958f56e1f263de18",
+        "op_return_vout": 0,
+        "op_return_script_hash": "d941cedf2ac4fa9af798bd1a7dcc664480b0c6d99651c07e03c7ca427cf2c56f",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 2,
+      "label": "create-custom-whitelist",
+      "txType": 7,
+      "txid": "b76e97bfd0b13d3705f29f6541a006012823bb96e0b553a3b7a83d7920c3ad02",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "74e1fa7aa4b29bf5829255e1e95937d48a6bfe78b4dac0eaacb0cea34f8a7bf8",
+      "opReturn": {
+        "vout": 1,
+        "scriptHex": "6a3f746c377462317161336231633236366238633038353234373532656630623362643361663932393837366161322c5a4b4c4953542c7a6b2e6c692c746c7a6b",
+        "payloadText": "tl7tb1qa3b1c266b8c08524752ef0b3bd3af929876aa2,ZKLIST,zk.li,tlzk"
+      },
+      "raitoPublicInputs": {
+        "txid": "b76e97bfd0b13d3705f29f6541a006012823bb96e0b553a3b7a83d7920c3ad02",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "74e1fa7aa4b29bf5829255e1e95937d48a6bfe78b4dac0eaacb0cea34f8a7bf8",
+        "op_return_vout": 1,
+        "op_return_script_hash": "9bd0c652ed50a1dbe71f1ee46d8d5642089e63e665540367a269f114ca22ea87",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 3,
+      "label": "issue-custom-attestation",
+      "txType": 9,
+      "txid": "e02c624f02b12e663156ecabc4fcfb7be0b10d46c837c331df44763566ceb125",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "ac27c8e6565e47358765d75bd76077a1f82fabe0bc300a56865e648bda1ead1b",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a38746c3966616c73652c312c7462317134343235356338663033646133313232646138373665653139383730613661363838383932332c5553",
+        "payloadText": "tl9false,1,tb1q44255c8f03da3122da876ee19870a6a6888923,US"
+      },
+      "raitoPublicInputs": {
+        "txid": "e02c624f02b12e663156ecabc4fcfb7be0b10d46c837c331df44763566ceb125",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "ac27c8e6565e47358765d75bd76077a1f82fabe0bc300a56865e648bda1ead1b",
+        "op_return_vout": 0,
+        "op_return_script_hash": "30288eb7d705c80ec8589333e3183e6d720c4fba2e99f802c6cb5b27943d2c38",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 4,
+      "label": "update-whitelist-admin-backup",
+      "txType": 8,
+      "txid": "28202118726cc429ba3a41885dce2ef7ea7535a1c874ffe47f7f55c957aa62a4",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "972aeb320d1ae959aae57dfc7cce80254b64c5a9873d2aa70720242cd0c672fb",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a37746c387462317161336231633236366238633038353234373532656630623362643361663932393837366161322c312c302c302c312c31",
+        "payloadText": "tl8tb1qa3b1c266b8c08524752ef0b3bd3af929876aa2,1,0,0,1,1"
+      },
+      "raitoPublicInputs": {
+        "txid": "28202118726cc429ba3a41885dce2ef7ea7535a1c874ffe47f7f55c957aa62a4",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "972aeb320d1ae959aae57dfc7cce80254b64c5a9873d2aa70720242cd0c672fb",
+        "op_return_vout": 0,
+        "op_return_script_hash": "4322bca796bb822e6783d7019f9a8871311afe44db7a575abd37a39b34ea1cd5",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 5,
+      "label": "create-zkusd-managed-token",
+      "txType": 1,
+      "txid": "550e1695f4eed70fc38ff9ce899f5753a1f50ba65d1b3b8a91a65cccafdf3440",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "577dafb6026da53d64b0da94791532fc15053f75c72617ea17e80087034e5b9f",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a42746c316c666c732c5a4b5553442c312c312c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c302c302c30",
+        "payloadText": "tl1lfls,ZKUSD,1,1,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,0,0,0"
+      },
+      "raitoPublicInputs": {
+        "txid": "550e1695f4eed70fc38ff9ce899f5753a1f50ba65d1b3b8a91a65cccafdf3440",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "577dafb6026da53d64b0da94791532fc15053f75c72617ea17e80087034e5b9f",
+        "op_return_vout": 0,
+        "op_return_script_hash": "3aa272e20363f10cb85da854f66c2343eb39e1c8634e12abe2dedb24468ce131",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 6,
+      "label": "create-zkbtc-token",
+      "txType": 1,
+      "txid": "e03b757a732fbb0647c1b368c13e7a31946048ae966015b3bebad9557ffbeaf0",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "a134e5d397f863788182470e20bff1a3273d96d6371050a896690bcfb1b2f79b",
+      "opReturn": {
+        "vout": 1,
+        "scriptHex": "6a42746c3163693370632c5a4b4254432c2c312c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c302c302c30",
+        "payloadText": "tl1ci3pc,ZKBTC,,1,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,0,0,0"
+      },
+      "raitoPublicInputs": {
+        "txid": "e03b757a732fbb0647c1b368c13e7a31946048ae966015b3bebad9557ffbeaf0",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "a134e5d397f863788182470e20bff1a3273d96d6371050a896690bcfb1b2f79b",
+        "op_return_vout": 1,
+        "op_return_script_hash": "75e26d28f073c86e773b12f5821a3da66107b2803c8b757cecc674c01ec7e4eb",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 7,
+      "label": "grant-zkusd-to-funder",
+      "txType": 11,
+      "txid": "1a41fa2fd1c76fa0e23c1af6ce588460aeed03d7706dc9b3fdf06ca47522fbd7",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "5d73ddadc49b12b1e0049abb437664ece0ab5f0d9b5fe87419ae89902f2074a4",
+      "opReturn": {
+        "vout": 1,
+        "scriptHex": "6a4c4d746c62312c32616f76636f772c746231717067356a76686433327675743037707678673932646b613770747475646a79353730617575752c2c742c646c636338623334662c462c333766626237",
+        "payloadText": "tlb1,2aovcow,tb1qpg5jvhd32vut07pvxg92dka7pttudjy570auuu,,t,dlcc8b34f,F,37fbb7"
+      },
+      "raitoPublicInputs": {
+        "txid": "1a41fa2fd1c76fa0e23c1af6ce588460aeed03d7706dc9b3fdf06ca47522fbd7",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "5d73ddadc49b12b1e0049abb437664ece0ab5f0d9b5fe87419ae89902f2074a4",
+        "op_return_vout": 1,
+        "op_return_script_hash": "d54d4a58f35f39091da73e8a0b9b3bd8a34d405948053b7a79c2f566481f750c",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 8,
+      "label": "send-zkusd-to-peer",
+      "txType": 2,
+      "txid": "2f0137780f32e4ce490d6405b0747f34cd2ac9a31b07196bc99776bcb4e0c05f",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "35482362ab4bf98292b5cc86f05916a875e6ea899900c494d9f011f6e7ceeaba",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a33746c32303b7462317134343235356338663033646133313232646138373665653139383730613661363838383932333b313b35",
+        "payloadText": "tl20;tb1q44255c8f03da3122da876ee19870a6a6888923;1;5"
+      },
+      "raitoPublicInputs": {
+        "txid": "2f0137780f32e4ce490d6405b0747f34cd2ac9a31b07196bc99776bcb4e0c05f",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "35482362ab4bf98292b5cc86f05916a875e6ea899900c494d9f011f6e7ceeaba",
+        "op_return_vout": 0,
+        "op_return_script_hash": "69d272a8990434b383bdfdbca8e0238012ec35ca7cd4c4c034d0d4825c80da42",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 9,
+      "label": "trade-token-for-token",
+      "txType": 5,
+      "txid": "85ba0f3f303c2939952e401605ea718c9f60b9788de64ae95f77f506d288ea07",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "36f96f7c98a0a841dde365617382a3ac8ac7bd2d9f8f401e0db36dd8c17cb7cf",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a18746c35312c322c316e6a6368732c316e6a6368732c302c31",
+        "payloadText": "tl51,2,1njchs,1njchs,0,1"
+      },
+      "raitoPublicInputs": {
+        "txid": "85ba0f3f303c2939952e401605ea718c9f60b9788de64ae95f77f506d288ea07",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "36f96f7c98a0a841dde365617382a3ac8ac7bd2d9f8f401e0db36dd8c17cb7cf",
+        "op_return_vout": 0,
+        "op_return_script_hash": "ead29a7c779bd92d63da706688264d10912ea7566b29745cd2b63f1530eb0a7a",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 10,
+      "label": "trade-token-for-utxo",
+      "txType": 3,
+      "txid": "23f84a617f5c217e89f8dc906b2e9ae423d1ac9a7eaaf37acb0c79b6d2c6f682",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "e1c942f290fcf2fb9bd841fc4a1dd5ae0bc1690252268f5a1f49d15fd518dbac",
+      "opReturn": {
+        "vout": 2,
+        "scriptHex": "6a19746c33312c316e6a6368732c747275652c66362c302c312c30",
+        "payloadText": "tl31,1njchs,true,f6,0,1,0"
+      },
+      "raitoPublicInputs": {
+        "txid": "23f84a617f5c217e89f8dc906b2e9ae423d1ac9a7eaaf37acb0c79b6d2c6f682",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "e1c942f290fcf2fb9bd841fc4a1dd5ae0bc1690252268f5a1f49d15fd518dbac",
+        "op_return_vout": 2,
+        "op_return_script_hash": "29a1d4a9aa9afd6e9dc0a317a8fe57ee7a1a415f69964843c3ef28c479df0f16",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 11,
+      "label": "create-btcusd-oracle",
+      "txType": 13,
+      "txid": "29fc30be29f294c8b301969ab78eff7fe363170d57ef89a6362c3a77e21a1291",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "ce5bdcf49be1ec07be93115d311992940610578800f3696f1eb951c7a2a06383",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a41746c644254435553442c6274632e7573642c7462317133386336316166373130633834343833343234663037643861343365613932336136616361622c312c312c",
+        "payloadText": "tldBTCUSD,btc.usd,tb1q38c61af710c84483424f07d8a43ea923a6acab,1,1,"
+      },
+      "raitoPublicInputs": {
+        "txid": "29fc30be29f294c8b301969ab78eff7fe363170d57ef89a6362c3a77e21a1291",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "ce5bdcf49be1ec07be93115d311992940610578800f3696f1eb951c7a2a06383",
+        "op_return_vout": 0,
+        "op_return_script_hash": "5642c78a875183e6df8bcc3148397953e88a9854a13cf5797b65db7073720296",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 12,
+      "label": "publish-btcusd-mark",
+      "txType": 14,
+      "txid": "17ffc24c9c310902fcd630b23c7a4e119de81a60e34f3eab1586152982dbae25",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "06c84614c09e58ab4448e215c348ccbb803316ed6b6e07173df45e75143e1fe2",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a0a746c65312c64336a6234",
+        "payloadText": "tle1,d3jb4"
+      },
+      "raitoPublicInputs": {
+        "txid": "17ffc24c9c310902fcd630b23c7a4e119de81a60e34f3eab1586152982dbae25",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "06c84614c09e58ab4448e215c348ccbb803316ed6b6e07173df45e75143e1fe2",
+        "op_return_vout": 0,
+        "op_return_script_hash": "2f3b08aba5e2809bedbf914364ecb673794bb916539d1c2588e0220955fe4f06",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 13,
+      "label": "create-zkusd-collateral-contract",
+      "txType": 16,
+      "txid": "2b9b32c7e8e9d97ce440147fb5c91c2e8415b464e8de0cb8b6bf617ff674c486",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "eec5f1e4d4cff05f8f0e04f75d3ad95ca7996b18d376f68b8dfddf7cf06dbca0",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a18746c67302c312c2c322c312c312c322c34302c312c312c30",
+        "payloadText": "tlg0,1,,2,1,1,2,40,1,1,0"
+      },
+      "raitoPublicInputs": {
+        "txid": "2b9b32c7e8e9d97ce440147fb5c91c2e8415b464e8de0cb8b6bf617ff674c486",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "eec5f1e4d4cff05f8f0e04f75d3ad95ca7996b18d376f68b8dfddf7cf06dbca0",
+        "op_return_vout": 0,
+        "op_return_script_hash": "e3dc4887114e8645bf1f1e9e19e06c426efcbc9b451701cf54c993a42d33048c",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 14,
+      "label": "trade-contract-on-chain",
+      "txType": 18,
+      "txid": "b4a5ee625940daa87f906e5f187cde6abf4026dd87139246391ff4e4ddca6086",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "d1942148f5893df21ed12ce0ab7b1e1e68a59009bb3c12a7ef4eade011b40934",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a19746c69312c32743265626966342c312c302c302c302c312c30",
+        "payloadText": "tli1,2t2ebif4,1,0,0,0,1,0"
+      },
+      "raitoPublicInputs": {
+        "txid": "b4a5ee625940daa87f906e5f187cde6abf4026dd87139246391ff4e4ddca6086",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "d1942148f5893df21ed12ce0ab7b1e1e68a59009bb3c12a7ef4eade011b40934",
+        "op_return_vout": 0,
+        "op_return_script_hash": "2977d4079d77a2e891ca166050736568a438c521040adffb451fe278f7044622",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 15,
+      "label": "commit-token-to-channel",
+      "txType": 4,
+      "txid": "ec9add79c78346e7d7fbd20b5ba89100c1802aaa3f1bf952a640e650a935d8d1",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "05347a8e336b477ea44e51748dc050328e9a7e0399dc99bcdbd09e467efd0dfb",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a40746c34312c316e6a6368732c7462317165303936393131393966303038396361386636386430613830316532323466643437323137362c312c5b315d2c302c31",
+        "payloadText": "tl41,1njchs,tb1qe09691199f0089ca8f68d0a801e224fd472176,1,[1],0,1"
+      },
+      "raitoPublicInputs": {
+        "txid": "ec9add79c78346e7d7fbd20b5ba89100c1802aaa3f1bf952a640e650a935d8d1",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "05347a8e336b477ea44e51748dc050328e9a7e0399dc99bcdbd09e467efd0dfb",
+        "op_return_vout": 0,
+        "op_return_script_hash": "888bb3125ddd8cf6b19cabf69e86905b7c38679ba1491e736fa464b97470911f",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 16,
+      "label": "trade-contract-in-channel",
+      "txType": 19,
+      "txid": "904bb81cc6689e62c4631cde039e920e0fa3ef8ebb48da63373c9e118e7b0154",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "ff3ee6352f7fbc2811a13c655ad063b458190c409b408a40341a9ddbac6543df",
+      "opReturn": {
+        "vout": 1,
+        "scriptHex": "6a18746c6a312c32743265626966342c312c302c34302c302c31",
+        "payloadText": "tlj1,2t2ebif4,1,0,40,0,1"
+      },
+      "raitoPublicInputs": {
+        "txid": "904bb81cc6689e62c4631cde039e920e0fa3ef8ebb48da63373c9e118e7b0154",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "ff3ee6352f7fbc2811a13c655ad063b458190c409b408a40341a9ddbac6543df",
+        "op_return_vout": 1,
+        "op_return_script_hash": "4a4ee90f66e8cea1ac5c280cac8af25a372839a9e2383f93990265ed1e585a45",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 17,
+      "label": "trade-tokens-in-channel",
+      "txType": 20,
+      "txid": "6f4fc1169714c9c48d8c351a4fd3ae4bb8fa7384e14bcb37efae1c65b781f746",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "0177b1b6c502c076abd5fe5693908df73d9a5db6c4f52a4e00cbd46bd3a420fe",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a1f746c6b312c322c316e6a6368732c316e6a6368732c312c34302c312c302c30",
+        "payloadText": "tlk1,2,1njchs,1njchs,1,40,1,0,0"
+      },
+      "raitoPublicInputs": {
+        "txid": "6f4fc1169714c9c48d8c351a4fd3ae4bb8fa7384e14bcb37efae1c65b781f746",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "0177b1b6c502c076abd5fe5693908df73d9a5db6c4f52a4e00cbd46bd3a420fe",
+        "op_return_vout": 0,
+        "op_return_script_hash": "4c4b21e91d85e972c972938cc407d7c1eb48d5beb8fd308bd86a5ea429919d63",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 18,
+      "label": "channel-transfer",
+      "txType": 22,
+      "txid": "6203f503a10b93b95df510fc55980f7f5f7fc67aea94845d1c2594591985b47e",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "bf999691fbf04f2c10178121a07ae11a0fb6745e51e1e1fbef1bfd00d12953e7",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a3b746c6d312c316e6a6368732c312c7462317165303936393131393966303038396361386636386430613830316532323466643437323137362c302c",
+        "payloadText": "tlm1,1njchs,1,tb1qe09691199f0089ca8f68d0a801e224fd472176,0,"
+      },
+      "raitoPublicInputs": {
+        "txid": "6203f503a10b93b95df510fc55980f7f5f7fc67aea94845d1c2594591985b47e",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "bf999691fbf04f2c10178121a07ae11a0fb6745e51e1e1fbef1bfd00d12953e7",
+        "op_return_vout": 0,
+        "op_return_script_hash": "6350c36f7532b037405478d782e1f1bdabbd1cc4165b11525cfe3bd2e38b173b",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 19,
+      "label": "channel-withdrawal",
+      "txType": 21,
+      "txid": "63ebe8c3a216dbed261fa6782e92a08d2242bb8e0ee3389ff4905cd8042c56bd",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "d30fde60d74eb25b88e89a1d9de99afb855b9b9c495f8b113be7385f893c252e",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a41746c6c66616c73652c312c3130303030303030302c302c746231716530393639313139396630303839636138663638643061383031653232346664343732313736",
+        "payloadText": "tllfalse,1,100000000,0,tb1qe09691199f0089ca8f68d0a801e224fd472176"
+      },
+      "raitoPublicInputs": {
+        "txid": "63ebe8c3a216dbed261fa6782e92a08d2242bb8e0ee3389ff4905cd8042c56bd",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "d30fde60d74eb25b88e89a1d9de99afb855b9b9c495f8b113be7385f893c252e",
+        "op_return_vout": 0,
+        "op_return_script_hash": "bfe064f0e54fb4037197f493b7c1d0dbc0f68619ce61150e585d8e312264ba97",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 20,
+      "label": "settle-channel-pnl",
+      "txType": 23,
+      "txid": "95fe3337854d53031842ddb52c052ff400de1fffda1984e7b04caa4e50d7c6f0",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "f3c2c753ff03a51b8dc8d662b4e70e33728ef4eb11129ef81639b3cdb28f38e0",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a30746c6e363736623862623834636537323637642c303438306139336432653962303934622c212c312c302c302c212c21",
+        "payloadText": "tln676b8bb84ce7267d,0480a93d2e9b094b,!,1,0,0,!,!"
+      },
+      "raitoPublicInputs": {
+        "txid": "95fe3337854d53031842ddb52c052ff400de1fffda1984e7b04caa4e50d7c6f0",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "f3c2c753ff03a51b8dc8d662b4e70e33728ef4eb11129ef81639b3cdb28f38e0",
+        "op_return_vout": 0,
+        "op_return_script_hash": "def66804ada8d2be4ceff2cf5f432d9c361fb3d2984efb33bf78d4d84f43d98d",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 21,
+      "label": "mint-synthetic-from-contract",
+      "txType": 24,
+      "txid": "d1640c6386068855ab7d2719af359a8780a4052d61171f204627debfcb06d5bf",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "2df03c5e5939e59209b78767f2ac68fdc35f8aa8dfcc9d3797cf4c072461c02e",
+      "opReturn": {
+        "vout": 1,
+        "scriptHex": "6a08746c6f312c312c35",
+        "payloadText": "tlo1,1,5"
+      },
+      "raitoPublicInputs": {
+        "txid": "d1640c6386068855ab7d2719af359a8780a4052d61171f204627debfcb06d5bf",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "2df03c5e5939e59209b78767f2ac68fdc35f8aa8dfcc9d3797cf4c072461c02e",
+        "op_return_vout": 1,
+        "op_return_script_hash": "c71d0fbfb255f7950bbfc7f9e9f9f061d0a470309c5ae0947850b0da540f2ad4",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 22,
+      "label": "relay-state-root-for-bitvm",
+      "txType": 30,
+      "txid": "16ceb0aba245da00cec72f3c08e108d80b74a708425e62647db993b771093be9",
+      "blockhash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+      "confirmations": 171,
+      "payloadHash": "581a33539be929aded4239b3e1cfd8cf4647ac622067a78ccede0db1118557ab",
+      "opReturn": {
+        "vout": 0,
+        "scriptHex": "6a34746c75322c312c312c302c2c2c312c623964656562636237333735333331662c646c636338623334662c46554e4445442c2c302c",
+        "payloadText": "tlu2,1,1,0,,,1,b9deebcb7375331f,dlcc8b34f,FUNDED,,0,"
+      },
+      "raitoPublicInputs": {
+        "txid": "16ceb0aba245da00cec72f3c08e108d80b74a708425e62647db993b771093be9",
+        "block_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775",
+        "payload_hash": "581a33539be929aded4239b3e1cfd8cf4647ac622067a78ccede0db1118557ab",
+        "op_return_vout": 0,
+        "op_return_script_hash": "903ca03ee71afea641b08e93ab8bbb3bb61a519eb5e68436778ed8e4798ee01d",
+        "merkle_root": "390d32252d69f1b9288956861c2e490997e0f72b50abe76122c5a543592a80a6",
+        "header_hash": "000000000000000011df8f222b239ea60699e0d44e161524cc0be88555bc1775"
+      },
+      "status": "bitcoin-core-proof-ready"
+    },
+    {
+      "sequence": 23,
+      "label": "encode-hybrid-colored-coin",
+      "txType": 33,
+      "txid": "39f9a88cd7819b5b677c22a2ea2c78c42c17f29adb3fb9d0bb27a0e3e5dea565",
+      "blockhash": "00000000000000016bac37e6bfa8743882df39ccce2a9ba56ae1b0986fa0c3e2",
+      "confirmations": 4,
+      "payloadHash": "bcc5a22eb659543a383a99c122a85e927d2445dcadb790de971428a2bc433a2c",
+      "opReturn": {
+        "vout": 1,
+        "scriptHex": "6a41746c78312c312c312c6c6e2c3362326f7a6b7e2c302c74617034333832626438612c706331636461322c72312c623866313362332c636338616338666536312c2c",
+        "payloadText": "tlx1,1,1,ln,3b2ozk~,0,tap4382bd8a,pc1cda2,r1,b8f13b3,cc8ac8fe61,,"
+      },
+      "raitoPublicInputs": {
+        "txid": "39f9a88cd7819b5b677c22a2ea2c78c42c17f29adb3fb9d0bb27a0e3e5dea565",
+        "block_hash": "00000000000000016bac37e6bfa8743882df39ccce2a9ba56ae1b0986fa0c3e2",
+        "payload_hash": "bcc5a22eb659543a383a99c122a85e927d2445dcadb790de971428a2bc433a2c",
+        "op_return_vout": 1,
+        "op_return_script_hash": "10943bde9f71235e6673b4f9688d82cfb75d4feeb7ff9749e6879f214a596705",
+        "merkle_root": "4cdaa3baa2bdfe7169ade7942cb8decaf57b4bb8826bad4550978c752fab5dd3",
+        "header_hash": "00000000000000016bac37e6bfa8743882df39ccce2a9ba56ae1b0986fa0c3e2"
+      },
+      "status": "bitcoin-core-proof-ready"
+    }
+  ]
+}

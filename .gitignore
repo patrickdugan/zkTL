@@ -1,0 +1,15 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+*.local
+.env
+.env.*
+coverage/
+tmp/
+artifacts/raito_testnet4_mmr/
+artifacts/raito_testnet4_bridge/
+artifacts/raito_testnet4_bridge_latest.json
+artifacts/snacksack_raito_runs/
+artifacts/raito_spv_proofs/
+wasm/tlzk_verifier/target/
+codex-chat-sessions/

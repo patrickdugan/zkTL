@@ -1,0 +1,148 @@
+{
+  "kind": "tlzk_checkpoint_announcement_set",
+  "announcementSetId": "840be4a25a5830aa5ae78c31cfb65340cdd4c2302b80a2c6c6e0f44744e6b6f2",
+  "setCore": {
+    "protocol": "tlzk_checkpoint_announcement_set_v1",
+    "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+    "requiredSignatureCount": 2,
+    "announcementIds": [
+      "1711f828c42eba4978bad746138a3c55da4b2cb318ff4ed0b092facc86936390",
+      "954e27bfe989dfa06233cf551c589367bf3422ad8a470351c7319e86f08dcff7",
+      "cba97d89260cebd29ef099dec2b8f217e2df3fa09dbe0bbc23e70eda14799a8a"
+    ]
+  },
+  "announcements": [
+    {
+      "kind": "tlzk_checkpoint_announcement",
+      "announcementId": "1711f828c42eba4978bad746138a3c55da4b2cb318ff4ed0b092facc86936390",
+      "announcementCore": {
+        "protocol": "tlzk_checkpoint_announcement_v1",
+        "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+        "network": "bitcoin-testnet4",
+        "tradeLayerNetwork": "BTCTEST",
+        "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+        "namespaceRoot": "b31c7dc95001ee89ef8cf854136cda0d414918e437d9235b0a1b53ab98a08bc2",
+        "protocolReplayRoot": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7",
+        "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+        "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+        "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+        "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+        "proofSha256": "34c79919c10cc0bbb1f468e80cbdbbbb6c0f0adfd2bba963d00f79814581323f",
+        "proofStatus": "batch-proof-matches",
+        "proofVerified": true,
+        "issuedAt": "2026-05-08T17:06:08.429Z",
+        "expiresAt": "2026-06-07T17:06:08.429Z",
+        "runner": {
+          "id": "tlzk-runner-527456fdece1ded4",
+          "name": "TLZK local checkpoint runner 1",
+          "endpoint": "",
+          "contact": "",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZ06lqDQ0WfNj2/WGaiFeXlBRQZv5MRLhe54GE55WZ9c=\n-----END PUBLIC KEY-----",
+          "publicKeySha256": "527456fdece1ded45021bea9ba0d91493d9525d58f4c72f3935789f75cf28323"
+        },
+        "policy": {
+          "purpose": "tl-state-bootstrap",
+          "minIndependentSignatures": 2,
+          "tailReplayBlocks": 144,
+          "allowedUse": "bootstrap-then-tail-replay"
+        }
+      },
+      "signature": {
+        "algorithm": "ed25519",
+        "domain": "tlzk-checkpoint-announcement-v1",
+        "announcementId": "1711f828c42eba4978bad746138a3c55da4b2cb318ff4ed0b092facc86936390",
+        "signatureBase64": "TXJl0hr3fNZB7dyoOVshnus36jhTVQ7tKYt/FkFEfsZvTPgio2m5Tj8XfRMdaNQQ0lHfUEyhrX7QjdgSGE2JBQ=="
+      },
+      "signerMode": "deterministic-dev-ed25519",
+      "sourceCheckpoint": "artifacts/tl_state_checkpoints/checkpoint_latest.json"
+    },
+    {
+      "kind": "tlzk_checkpoint_announcement",
+      "announcementId": "954e27bfe989dfa06233cf551c589367bf3422ad8a470351c7319e86f08dcff7",
+      "announcementCore": {
+        "protocol": "tlzk_checkpoint_announcement_v1",
+        "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+        "network": "bitcoin-testnet4",
+        "tradeLayerNetwork": "BTCTEST",
+        "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+        "namespaceRoot": "b31c7dc95001ee89ef8cf854136cda0d414918e437d9235b0a1b53ab98a08bc2",
+        "protocolReplayRoot": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7",
+        "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+        "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+        "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+        "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+        "proofSha256": "34c79919c10cc0bbb1f468e80cbdbbbb6c0f0adfd2bba963d00f79814581323f",
+        "proofStatus": "batch-proof-matches",
+        "proofVerified": true,
+        "issuedAt": "2026-05-08T17:06:08.429Z",
+        "expiresAt": "2026-06-07T17:06:08.429Z",
+        "runner": {
+          "id": "tlzk-runner-c4bace296ec65dd3",
+          "name": "TLZK local checkpoint runner 2",
+          "endpoint": "",
+          "contact": "",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAsxQwSXoSEvEbOGtUweFwYwc306Em2iDXw8e4ddwxitw=\n-----END PUBLIC KEY-----",
+          "publicKeySha256": "c4bace296ec65dd376cf14d41b52e870747a6653ba7395ba7495847cb7e9c91e"
+        },
+        "policy": {
+          "purpose": "tl-state-bootstrap",
+          "minIndependentSignatures": 2,
+          "tailReplayBlocks": 144,
+          "allowedUse": "bootstrap-then-tail-replay"
+        }
+      },
+      "signature": {
+        "algorithm": "ed25519",
+        "domain": "tlzk-checkpoint-announcement-v1",
+        "announcementId": "954e27bfe989dfa06233cf551c589367bf3422ad8a470351c7319e86f08dcff7",
+        "signatureBase64": "u3slMpN4e4dS7Ersrz05Hqe80WQrUKwVpENBp1R+vukyvnYpHsfWOD8kvChpOYeAnyPrQKbjIjKKXLn+TIGcDg=="
+      },
+      "signerMode": "deterministic-dev-ed25519",
+      "sourceCheckpoint": "artifacts/tl_state_checkpoints/checkpoint_latest.json"
+    },
+    {
+      "kind": "tlzk_checkpoint_announcement",
+      "announcementId": "cba97d89260cebd29ef099dec2b8f217e2df3fa09dbe0bbc23e70eda14799a8a",
+      "announcementCore": {
+        "protocol": "tlzk_checkpoint_announcement_v1",
+        "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+        "network": "bitcoin-testnet4",
+        "tradeLayerNetwork": "BTCTEST",
+        "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+        "namespaceRoot": "b31c7dc95001ee89ef8cf854136cda0d414918e437d9235b0a1b53ab98a08bc2",
+        "protocolReplayRoot": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7",
+        "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+        "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+        "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+        "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+        "proofSha256": "34c79919c10cc0bbb1f468e80cbdbbbb6c0f0adfd2bba963d00f79814581323f",
+        "proofStatus": "batch-proof-matches",
+        "proofVerified": true,
+        "issuedAt": "2026-05-08T17:06:08.429Z",
+        "expiresAt": "2026-06-07T17:06:08.429Z",
+        "runner": {
+          "id": "tlzk-runner-6cfdef17333b91cc",
+          "name": "TLZK local checkpoint runner 3",
+          "endpoint": "",
+          "contact": "",
+          "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAu6d7dZRd5lc3A889Lk4O5fujDApp18T/V9E7A2fjFiQ=\n-----END PUBLIC KEY-----",
+          "publicKeySha256": "6cfdef17333b91ccf5a86d655d2d3549db9506dc20c1e2ae5369ac8a7ef88550"
+        },
+        "policy": {
+          "purpose": "tl-state-bootstrap",
+          "minIndependentSignatures": 2,
+          "tailReplayBlocks": 144,
+          "allowedUse": "bootstrap-then-tail-replay"
+        }
+      },
+      "signature": {
+        "algorithm": "ed25519",
+        "domain": "tlzk-checkpoint-announcement-v1",
+        "announcementId": "cba97d89260cebd29ef099dec2b8f217e2df3fa09dbe0bbc23e70eda14799a8a",
+        "signatureBase64": "Dzn2tdPA86t6Q8A+y2oY95T+pT5J2ZpW8Abe/PwpJVK5vNQZRBL++KG10yBqjEld6wOZvf7LXmCr0n265DkIBQ=="
+      },
+      "signerMode": "deterministic-dev-ed25519",
+      "sourceCheckpoint": "artifacts/tl_state_checkpoints/checkpoint_latest.json"
+    }
+  ]
+}

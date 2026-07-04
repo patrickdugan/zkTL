@@ -1,0 +1,215 @@
+{
+  "kind": "tlzk_tl_state_bootstrap_checkpoint",
+  "checkpointId": "3573f02e0c7ce443e6d52c5a3ffe8a2648438d0a3b39a45350c6ca267010cf86",
+  "checkpointCore": {
+    "protocol": "tlzk_tl_state_bootstrap_checkpoint_v1",
+    "network": "bitcoin-testnet4",
+    "tradeLayerNetwork": "BTCTEST",
+    "checkpointRole": "bootstrap_snapshot",
+    "snapshot": {
+      "sourceKind": "tlzk_tradelayer_cairo_batch_checkpoint",
+      "sourceId": "21c35aa2154e74e376a99a92680ad6eea8970b1c1d2f4bd9e1927906235732cb",
+      "stateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+      "protocolReplayRoot": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7",
+      "namespaceRoot": "b31c7dc95001ee89ef8cf854136cda0d414918e437d9235b0a1b53ab98a08bc2",
+      "namespaceCount": 18,
+      "namespaceRoots": [
+        {
+          "namespace": "activations",
+          "key": "activationsRoot",
+          "root": "b5fc93e3e2664d49f9e33388f8607d6c81ba0e03f696e588c048e8a7205c9330"
+        },
+        {
+          "namespace": "amm_pools",
+          "key": "ammPoolsRoot",
+          "root": "a1e715bf895cc4ad43b8a29bdb93ef448782f38db1828b4e79f1a6af54f7f270"
+        },
+        {
+          "namespace": "attestations",
+          "key": "attestationsRoot",
+          "root": "a887a3fedc383b63cb3731e7d230d1283383ef0f30b65f4c5b4d65a3132dfc2d"
+        },
+        {
+          "namespace": "balances",
+          "key": "balancesRoot",
+          "root": "8a5e0d309865d252e247133aa31c7e6fc0af264c08019453500365deb6595432"
+        },
+        {
+          "namespace": "bitvm_routes",
+          "key": "bitvmRoutesRoot",
+          "root": "25bf3408ee1772ac41cc74c97c6f77af967f43c8d420f04e1e4f5ee5f3080f21"
+        },
+        {
+          "namespace": "channels",
+          "key": "channelsRoot",
+          "root": "b1f90007e0ad2d370cb32c65b5f751901e3272b55250978cfb0f8cabad53362b"
+        },
+        {
+          "namespace": "colored_coins",
+          "key": "coloredCoinsRoot",
+          "root": "5cd5541f4b1fe1da8751100f16d77a76f04a8614b3571d872e293990d91f8b19"
+        },
+        {
+          "namespace": "contracts",
+          "key": "contractsRoot",
+          "root": "9c6d3d45eddcde9f8beb2e52837a2ebf12abd64f034db6888534f4f251cb1b29"
+        },
+        {
+          "namespace": "fee_cache",
+          "key": "feeCacheRoot",
+          "root": "5559659c8337779a6ea118230ec44711ec67d688970b95aa5624dac32309f5fa"
+        },
+        {
+          "namespace": "margin_maps",
+          "key": "marginMapsRoot",
+          "root": "d03af9ef00f478e2520cf06f6a3e871539ec7c64b0c5666a326824ebb1de9d72"
+        },
+        {
+          "namespace": "meta",
+          "key": "metaRoot",
+          "root": "a094a262cb06831db9dc0b45196136f4ddcde505033fefe126ed21031d8aa445"
+        },
+        {
+          "namespace": "oracles",
+          "key": "oraclesRoot",
+          "root": "93cd7ec5592f4e7cca9c875530cde6da79fff8f2ab40b4e06e5a8da04e484490"
+        },
+        {
+          "namespace": "order_books",
+          "key": "orderBooksRoot",
+          "root": "dbe0b78203647388e164b533f30df4b8d88d029dd3c52f2a4b3afba3c76d00f5"
+        },
+        {
+          "namespace": "properties",
+          "key": "propertiesRoot",
+          "root": "072da83ca01078437a3dc9a376ce10d5af70095a7a0e299b2c11d9eba4c861d3"
+        },
+        {
+          "namespace": "protocol_replay",
+          "key": "protocolReplayRoot",
+          "root": "6800bc4623df6439f27e4f833491f14f8b448aeac97c90b493d9f214c55bcea7"
+        },
+        {
+          "namespace": "trade_history",
+          "key": "tradeHistoryRoot",
+          "root": "c7efa69ff8e5685f976011213fb16733138d24ee8b1b7049a8f076bfb1c36b14"
+        },
+        {
+          "namespace": "whitelists",
+          "key": "whitelistsRoot",
+          "root": "0b05cd5569da72d96a03d4f19946a9a38bd3695de42f42003e8e2153419b3ee0"
+        },
+        {
+          "namespace": "withdrawal_queue",
+          "key": "withdrawalQueueRoot",
+          "root": "db057838c5123fa19e8baf1bce172afe55dbb34ff3e21ad19633428e746d21b5"
+        }
+      ],
+      "initialStateRoot": "fd502a94ab6d322b152c86d84da0937e7b150a0e0188cbff066319f61cc7fd45",
+      "artifactHash": "57ed3f462043cc92c14ffa0c3679590c59add7cfb7906126e23a48304058a621",
+      "artifactPath": "artifacts/tradelayer_cairo_state_kernel_latest.json"
+    },
+    "replayWindow": {
+      "sourceKind": "tlzk_cairo_replay_trace",
+      "replayId": "4cb1916d28e07ae1841b224d8695079005c983784541caaf75ac516a8a0b7e71",
+      "startHeight": 0,
+      "endHeight": 0,
+      "txCount": 26,
+      "acceptedCount": 26,
+      "rejectedCount": 0,
+      "supportCounts": {
+        "unknown": 26
+      }
+    },
+    "batchBinding": {
+      "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+      "batchCoreHash": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+      "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+      "firstStateRoot": "fd502a94ab6d322b152c86d84da0937e7b150a0e0188cbff066319f61cc7fd45",
+      "finalStateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+      "startHeight": 132900,
+      "endHeight": 132907,
+      "receiptCount": 26
+    },
+    "txindexBinding": {
+      "manifestId": "5d6eb08bf7b6b844213f0f5b6de824c7e7f2fea35f6d1ffc54ff632ba7b5f52e",
+      "txindexId": "0bd431cfcb5e2cc941b27e9a918c5657304a29de40f9e09da9509ed64d736b7c",
+      "raitoRepo": "https://github.com/starkware-bitcoin/raito",
+      "raitoCommitReference": "48c237ac941d8061a857ecd111d7e81107912556",
+      "proofBoundary": "Raito validates Bitcoin headers/consensus and supplies compressed SPV-style transaction inclusion; TLZK proves TradeLayer txindex state transitions over those included OP_RETURN payloads.",
+      "claimCount": 23,
+      "bitcoinProofReadyCount": 23,
+      "opReturnPayloadRoot": "0c89c2de650f1130665ae510fd765686f272097f7e1a78f8a036b4a7d2898b8c",
+      "txTypeRoot": "610029215665362e251c7752a353fef1d5babf9b6938c931d758d853f1d5805d"
+    },
+    "proofBinding": {
+      "mode": "stwo-cairo",
+      "status": "batch-proof-matches",
+      "proofRun": "artifacts/snacksack_proof_runs/tlzk-20260508-102951",
+      "programSha256": "5dc1b3cad73639027e02b5da3810b0fee9215d767851d5e4065e7e103679c79e",
+      "proofSha256": "34c79919c10cc0bbb1f468e80cbdbbbb6c0f0adfd2bba963d00f79814581323f",
+      "proofBytes": 9067014,
+      "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+      "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+      "finalStateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+      "receiptCount": 26,
+      "validReceiptCount": 26,
+      "bindingCommitment": "0x19a3392734f2c2043a9a4af5a609415f5f330a",
+      "field": "cairo_felt252",
+      "verified": true
+    },
+    "bootstrapPolicy": {
+      "tailReplayBlocks": 144,
+      "checkpointUse": "bootstrap-then-tail-replay",
+      "requiredEvidence": [
+        "checkpoint-id",
+        "batch-transition-root",
+        "txindex-op-return-root",
+        "stwo-proof-binding"
+      ],
+      "trustBoundary": "checkpoint root is accepted only with matching replay/proof evidence"
+    }
+  },
+  "evidence": {
+    "sourceArtifacts": [
+      {
+        "role": "state",
+        "path": "artifacts/tradelayer_cairo_state_kernel_latest.json",
+        "sha256": "57ed3f462043cc92c14ffa0c3679590c59add7cfb7906126e23a48304058a621",
+        "kind": "file"
+      },
+      {
+        "role": "replay",
+        "path": "artifacts/cairo_replay/replay_latest.json",
+        "sha256": "b2b2c34e5eeb07d53e21ba3d21e546303bf281cb8b7add47eee7b84b2c23337f",
+        "kind": "file"
+      },
+      {
+        "role": "batch",
+        "path": "artifacts/cairo_inputs/batch_checkpoint_latest.json",
+        "sha256": "c87cc9bbd9dac863f3d4da54ac2638f224dab04de99f1593af1239778db1f310",
+        "kind": "file"
+      },
+      {
+        "role": "txindexManifest",
+        "path": "artifacts/raito_txindex_manifest_latest.json",
+        "sha256": "8c0f5d9d61cd8ca78c57b66920489147f18888ebefaefc00e4b6852988a5ecb9",
+        "kind": "file"
+      },
+      {
+        "role": "proofRun",
+        "path": "artifacts/snacksack_proof_runs/tlzk-20260508-102951",
+        "sha256": "",
+        "kind": "directory"
+      }
+    ],
+    "verification": {
+      "bootstrapCheckpoint": {
+        "ok": true
+      },
+      "aggregatedBatch": {
+        "ok": true
+      }
+    }
+  }
+}

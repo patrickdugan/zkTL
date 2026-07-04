@@ -1,0 +1,1043 @@
+{
+  "kind": "tlzk_tradelayer_protocol_inventory",
+  "inventoryId": "f5f2be845503e5dfb59faebc0a36525a0175a383f2b3987684a679ca611ad4c7",
+  "inventoryCore": {
+    "protocol": "tlzk_tradelayer_protocol_inventory_v1",
+    "tradeLayerRepo": "C:\\projects\\tradelayer.js",
+    "txTypeCount": 36,
+    "sourcesDigest": "1f98911384fa829eafb9ddaf4dc26e10b56a7a51a456bd9e90e5bc4d4350d660",
+    "txTypes": [
+      {
+        "txType": 0,
+        "name": "Activate TradeLayer",
+        "family": "registry_admin",
+        "encoder": "encodeActivateTradeLayer",
+        "decoder": "decodeActivateTradeLayer",
+        "validators": [
+          "validateActivateTradeLayer"
+        ],
+        "logicHandler": "activateTradeLayer",
+        "stateNamespaces": [
+          "activations",
+          "consensus"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 1,
+        "name": "Token Issue",
+        "family": "fungible_token",
+        "encoder": "encodeTokenIssue",
+        "decoder": "decodeTokenIssue",
+        "validators": [
+          "validateTokenIssue"
+        ],
+        "logicHandler": "tokenIssue",
+        "stateNamespaces": [
+          "propertyList",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 2,
+        "name": "Send",
+        "family": "fungible_token",
+        "encoder": "encodeSend",
+        "decoder": "decodeSend",
+        "validators": [
+          "validateSend"
+        ],
+        "logicHandler": "sendToken",
+        "stateNamespaces": [
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 3,
+        "name": "Trade Token For UTXO",
+        "family": "utxo_colored_bitvm",
+        "encoder": "encodeTradeTokenForUTXO",
+        "decoder": "decodeTradeTokenForUTXO",
+        "validators": [
+          "validateTradeTokenForUTXO"
+        ],
+        "logicHandler": "tradeTokenForUTXO",
+        "stateNamespaces": [
+          "tallyMap",
+          "tallyMapDelta",
+          "txIndex",
+          "coloredCoins"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 4,
+        "name": "Commit Token",
+        "family": "utxo_colored_bitvm",
+        "encoder": "encodeCommitToken",
+        "decoder": "decodeCommitToken",
+        "validators": [
+          "validateCommit"
+        ],
+        "logicHandler": "commitToken",
+        "stateNamespaces": [
+          "tallyMap",
+          "tallyMapDelta",
+          "channels",
+          "channelDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": false,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": [
+          "encoderDefined"
+        ]
+      },
+      {
+        "txType": 5,
+        "name": "On-chain Token For Token",
+        "family": "utxo_colored_bitvm",
+        "encoder": "encodeOnChainTokenForToken",
+        "decoder": "decodeOnChainTokenForToken",
+        "validators": [
+          "validateOnChainTokenForToken"
+        ],
+        "logicHandler": "onChainTokenToToken",
+        "stateNamespaces": [
+          "orderBooks",
+          "tallyMap",
+          "tallyMapDelta",
+          "tradeHistory"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 6,
+        "name": "Cancel Order",
+        "family": "contract_margin_market",
+        "encoder": "encodeCancelOrder",
+        "decoder": "decodeCancelOrder",
+        "validators": [
+          "validateCancelOrder"
+        ],
+        "logicHandler": "cancelOrder",
+        "stateNamespaces": [
+          "orderBooks"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 7,
+        "name": "Create Whitelist",
+        "family": "registry_admin",
+        "encoder": "encodeCreateWhitelist",
+        "decoder": "decodeCreateWhitelist",
+        "validators": [
+          "validateCreateWhitelist"
+        ],
+        "logicHandler": "createClearList",
+        "stateNamespaces": [
+          "clearlists"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 8,
+        "name": "Update Admin",
+        "family": "registry_admin",
+        "encoder": "encodeUpdateAdmin",
+        "decoder": "decodeUpdateAdmin",
+        "validators": [
+          "validateUpdateAdmin"
+        ],
+        "logicHandler": "updateAdmin",
+        "stateNamespaces": [
+          "propertyList",
+          "oracleList",
+          "clearlists"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 9,
+        "name": "Issue Or Revoke Attestation",
+        "family": "registry_admin",
+        "encoder": "encodeIssueOrRevokeAttestation",
+        "decoder": "decodeIssueOrRevokeAttestation",
+        "validators": [
+          "validateIssueOrRevokeAttestation"
+        ],
+        "logicHandler": "issueOrRevokeAttestation",
+        "stateNamespaces": [
+          "attestations",
+          "clearlists"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 10,
+        "name": "AMM Pool",
+        "family": "contract_margin_market",
+        "encoder": "encodeAMMPool",
+        "decoder": "decodeAMMPool",
+        "validators": [
+          "validateAMMPool"
+        ],
+        "logicHandler": "AMMPool",
+        "stateNamespaces": [
+          "ammRegistry",
+          "ammState",
+          "tallyMap",
+          "tallyMapDelta",
+          "contractList"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 11,
+        "name": "Grant Managed Token",
+        "family": "fungible_token",
+        "encoder": "encodeGrantManagedToken",
+        "decoder": "decodeGrantManagedToken",
+        "validators": [
+          "validateGrantManagedToken"
+        ],
+        "logicHandler": "grantManagedToken",
+        "stateNamespaces": [
+          "propertyList",
+          "tallyMap",
+          "tallyMapDelta",
+          "procedural"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 12,
+        "name": "Redeem Managed Token",
+        "family": "fungible_token",
+        "encoder": "encodeRedeemManagedToken",
+        "decoder": "decodeRedeemManagedToken",
+        "validators": [
+          "validateRedeemManagedToken"
+        ],
+        "logicHandler": "redeemManagedToken",
+        "stateNamespaces": [
+          "propertyList",
+          "tallyMap",
+          "tallyMapDelta",
+          "procedural"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 13,
+        "name": "Create Oracle",
+        "family": "registry_admin",
+        "encoder": "encodeCreateOracle",
+        "decoder": "decodeCreateOracle",
+        "validators": [
+          "validateCreateOracle"
+        ],
+        "logicHandler": "createOracle",
+        "stateNamespaces": [
+          "oracleList"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 14,
+        "name": "Publish Oracle Data",
+        "family": "oracle_market_data",
+        "encoder": "encodePublishOracleData",
+        "decoder": "decodePublishOracleData",
+        "validators": [
+          "validatePublishOracleData"
+        ],
+        "logicHandler": "publishOracleData",
+        "stateNamespaces": [
+          "oracleData",
+          "oracleList"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 15,
+        "name": "Close Oracle",
+        "family": "registry_admin",
+        "encoder": "encodeCloseOracle",
+        "decoder": "decodeCloseOracle",
+        "validators": [
+          "validatePublishOracleData"
+        ],
+        "logicHandler": "closeOracle",
+        "stateNamespaces": [
+          "oracleList"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 16,
+        "name": "Create Future Contract Series",
+        "family": "contract_margin_market",
+        "encoder": "encodeCreateFutureContractSeries",
+        "decoder": "decodeCreateFutureContractSeries",
+        "validators": [
+          "validateCreateContractSeries"
+        ],
+        "logicHandler": "createContractSeries",
+        "stateNamespaces": [
+          "contractList",
+          "oracleList",
+          "propertyList",
+          "marginMaps"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 17,
+        "name": "Exercise Derivative",
+        "family": "contract_margin_market",
+        "encoder": "encodeExerciseDerivative",
+        "decoder": "decodeExerciseDerivative",
+        "validators": [
+          "validateExerciseDerivative"
+        ],
+        "logicHandler": "exerciseDerivative",
+        "stateNamespaces": [
+          "contractList",
+          "marginMaps",
+          "marginMapDelta",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 18,
+        "name": "Trade Contract On-chain",
+        "family": "contract_margin_market",
+        "encoder": "encodeTradeContractOnchain",
+        "decoder": "decodeTradeContractOnchain",
+        "validators": [
+          "validateTradeContractOnchain"
+        ],
+        "logicHandler": "tradeContractOnchain",
+        "stateNamespaces": [
+          "contractList",
+          "marginMaps",
+          "marginMapDelta",
+          "orderBooks",
+          "tradeHistory",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 19,
+        "name": "Trade Contract Channel",
+        "family": "channel_scaling_batch",
+        "encoder": "encodeTradeContractChannel",
+        "decoder": "decodeTradeContractChannel",
+        "validators": [
+          "validateTradeContractChannel"
+        ],
+        "logicHandler": "tradeContractChannel",
+        "stateNamespaces": [
+          "channels",
+          "channelDelta",
+          "marginMaps",
+          "marginMapDelta",
+          "orderBooks"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 20,
+        "name": "Trade Tokens Channel",
+        "family": "channel_scaling_batch",
+        "encoder": "encodeTradeTokensChannel",
+        "decoder": "decodeTradeTokensChannel",
+        "validators": [
+          "validateTradeTokensChannel"
+        ],
+        "logicHandler": "tradeTokensChannel",
+        "stateNamespaces": [
+          "channels",
+          "channelDelta",
+          "orderBooks",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 21,
+        "name": "Withdrawal",
+        "family": "channel_scaling_batch",
+        "encoder": "encodeWithdrawal",
+        "decoder": "decodeWithdrawal",
+        "validators": [
+          "validateWithdrawal"
+        ],
+        "logicHandler": "withdrawal",
+        "stateNamespaces": [
+          "channels",
+          "channelDelta",
+          "withdrawQueue",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 22,
+        "name": "Transfer",
+        "family": "channel_scaling_batch",
+        "encoder": "encodeTransfer",
+        "decoder": "decodeTransfer",
+        "validators": [
+          "validateTransfer"
+        ],
+        "logicHandler": "transfer",
+        "stateNamespaces": [
+          "channels",
+          "channelDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 23,
+        "name": "Settle Channel PNL",
+        "family": "channel_scaling_batch",
+        "encoder": "encodeSettleChannelPNL",
+        "decoder": "decodeSettleChannelPNL",
+        "validators": [
+          "validateSettleChannelPNL"
+        ],
+        "logicHandler": "settleChannelPNL",
+        "stateNamespaces": [
+          "channels",
+          "channelDelta",
+          "marginMaps",
+          "marginMapDelta",
+          "scaling"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 24,
+        "name": "Mint Synthetic",
+        "family": "fungible_token",
+        "encoder": "encodeMintSynthetic",
+        "decoder": "decodeMintSynthetic",
+        "validators": [
+          "validateMintSynthetic"
+        ],
+        "logicHandler": "mintSynthetic",
+        "stateNamespaces": [
+          "vaults",
+          "syntheticTokens",
+          "marginMaps",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 25,
+        "name": "Redeem Synthetic",
+        "family": "fungible_token",
+        "encoder": "encodeRedeemSynthetic",
+        "decoder": "decodeRedeemSynthetic",
+        "validators": [
+          "validateRedeemSynthetic"
+        ],
+        "logicHandler": "redeemSynthetic",
+        "stateNamespaces": [
+          "vaults",
+          "syntheticTokens",
+          "marginMaps",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 26,
+        "name": "Pay To Tokens",
+        "family": "fungible_token",
+        "encoder": "encodePayToTokens",
+        "decoder": "decodePayToTokens",
+        "validators": [
+          "validatePayToTokens"
+        ],
+        "logicHandler": "payToTokens",
+        "stateNamespaces": [
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 27,
+        "name": "Option Trade",
+        "family": "contract_margin_market",
+        "encoder": "encodeOptionTrade",
+        "decoder": "decodeOptionTrade",
+        "validators": [
+          "validateOptionTrade"
+        ],
+        "logicHandler": "processOptionTrade",
+        "stateNamespaces": [
+          "contractList",
+          "marginMaps",
+          "marginMapDelta",
+          "orderBooks",
+          "tradeHistory"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 28,
+        "name": "Trade Bai Urbun",
+        "family": "contract_margin_market",
+        "encoder": "encodeTradeBaiUrbun",
+        "decoder": "decodeTradeBaiUrbun",
+        "validators": [
+          "validateTradeBaiUrbun"
+        ],
+        "logicHandler": "tradeBaiUrbun",
+        "stateNamespaces": [
+          "channels",
+          "iou",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": false,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": [
+          "decoderDefined"
+        ]
+      },
+      {
+        "txType": 29,
+        "name": "Trade Murabaha",
+        "family": "contract_margin_market",
+        "encoder": "encodeTradeMurabaha",
+        "decoder": "decodeTradeMurabaha",
+        "validators": [
+          "validateTradeMurabaha"
+        ],
+        "logicHandler": "tradeMurabaha",
+        "stateNamespaces": [
+          "channels",
+          "iou",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": false,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": [
+          "decoderDefined"
+        ]
+      },
+      {
+        "txType": 30,
+        "name": "Stake Fraud Proof",
+        "family": "utxo_colored_bitvm",
+        "encoder": "encodeStakeFraudProof",
+        "decoder": "decodeStakeFraudProof",
+        "validators": [
+          "validateStakeFraudProof"
+        ],
+        "logicHandler": "processStakeFraudProof",
+        "stateNamespaces": [
+          "oracleData",
+          "oracleList",
+          "procedural",
+          "bitvmCache",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 31,
+        "name": "King Settle",
+        "family": "channel_scaling_batch",
+        "encoder": "encodeKingSettle",
+        "decoder": "decodeKingSettle",
+        "validators": [
+          "validateKingSettle"
+        ],
+        "logicHandler": "batchSettlement",
+        "stateNamespaces": [
+          "scaling",
+          "channels",
+          "channelDelta",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 32,
+        "name": "Batch Move ZK Rollup",
+        "family": "channel_scaling_batch",
+        "encoder": "encodeBatchMoveZkRollup",
+        "decoder": "decodeBatchMoveZkRollup",
+        "validators": [
+          "validateBatchMoveZkRollup"
+        ],
+        "logicHandler": "batchMoveZkRollup",
+        "stateNamespaces": [
+          "scaling",
+          "consensus"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 33,
+        "name": "Colored Coin",
+        "family": "utxo_colored_bitvm",
+        "encoder": "encodeColoredCoin",
+        "decoder": "decodeColoredCoin",
+        "validators": [
+          "validateColoredCoin"
+        ],
+        "logicHandler": "coloredCoin",
+        "stateNamespaces": [
+          "coloredCoins",
+          "tallyMap",
+          "tallyMapDelta",
+          "propertyList"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": true,
+          "validatorReferenced": true,
+          "validatorDefined": true,
+          "logicHandlerReferenced": true
+        },
+        "gaps": []
+      },
+      {
+        "txType": 34,
+        "name": "Cross Layer Bridge",
+        "family": "utxo_colored_bitvm",
+        "encoder": "encodeAbstractionBridge",
+        "decoder": "decodeCrossLayerBridge",
+        "validators": [
+          "validateCrossLayerBridge"
+        ],
+        "logicHandler": "crossLayerBridge",
+        "stateNamespaces": [
+          "consensus"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": false,
+          "validatorReferenced": true,
+          "validatorDefined": false,
+          "logicHandlerReferenced": true
+        },
+        "gaps": [
+          "decoderDefined",
+          "validatorDefined"
+        ]
+      },
+      {
+        "txType": 35,
+        "name": "Smart Contract Bind",
+        "family": "utxo_colored_bitvm",
+        "encoder": "encodeBindSmartContract",
+        "decoder": "decodeSmartContractBind",
+        "validators": [
+          "validateSmartContractBind"
+        ],
+        "logicHandler": "smartContractBind",
+        "stateNamespaces": [
+          "consensus"
+        ],
+        "status": {
+          "encodeCasePresent": true,
+          "decodeCasePresent": true,
+          "logicCasePresent": true,
+          "encoderDefined": true,
+          "decoderDefined": false,
+          "validatorReferenced": true,
+          "validatorDefined": false,
+          "logicHandlerReferenced": true
+        },
+        "gaps": [
+          "decoderDefined",
+          "validatorDefined"
+        ]
+      }
+    ]
+  },
+  "sourceFiles": [
+    {
+      "path": "src/types.js",
+      "sha256": "372491de4b0a6f04570954998a43f9d3a0cf68da60f310940e66e43ecf82b415"
+    },
+    {
+      "path": "src/txEncoder.js",
+      "sha256": "cb3c7c5809118e0c71dcee492b611ec099fed91ce6ba7de1d935d5c6e0ad89c5"
+    },
+    {
+      "path": "src/txDecoder.js",
+      "sha256": "4aac5070f24ab6bf7ff6ebcb769e6d6e404d08119034de24c14d065b4e05d467"
+    },
+    {
+      "path": "src/validity.js",
+      "sha256": "5770ebcb11629ead284bbd0af05f38c6930a9bb6da6cb0767e28cd4cee205f44"
+    },
+    {
+      "path": "src/logic.js",
+      "sha256": "918d1931ab7b7f5e13f479e0a44d504567ac1dea72b3ea1e85bb6d913165117d"
+    },
+    {
+      "path": "src/db.js",
+      "sha256": "e66931b6dc8e5ebcacffb3249796129ee348fdbd518aa96727e0fcaa749e313b"
+    },
+    {
+      "path": "src/consensus.js",
+      "sha256": "463384bb47f119ac47a869ee5a6aa6a17c139ba3f550dc2a2cef47097c3b2f54"
+    }
+  ]
+}

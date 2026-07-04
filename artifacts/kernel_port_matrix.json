@@ -1,0 +1,579 @@
+{
+  "kind": "tlzk_kernel_port_matrix",
+  "matrixId": "915cce507e6ae933e0895b13984dd3d7ac8054f0402878a11ca52923095ddd48",
+  "matrixCore": {
+    "protocol": "tlzk_kernel_port_matrix_v1",
+    "inventoryId": "f5f2be845503e5dfb59faebc0a36525a0175a383f2b3987684a679ca611ad4c7",
+    "rows": [
+      {
+        "txType": 0,
+        "name": "Activate TradeLayer",
+        "family": "registry_admin",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "activations",
+          "consensus"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 1,
+        "name": "Token Issue",
+        "family": "fungible_token",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "propertyList",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 2,
+        "name": "Send",
+        "family": "fungible_token",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 3,
+        "name": "Trade Token For UTXO",
+        "family": "utxo_colored_bitvm",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 2,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "tallyMap",
+          "tallyMapDelta",
+          "txIndex",
+          "coloredCoins"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 4,
+        "name": "Commit Token",
+        "family": "utxo_colored_bitvm",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 2,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "tallyMap",
+          "tallyMapDelta",
+          "channels",
+          "channelDelta"
+        ],
+        "sourceGaps": [
+          "encoderDefined"
+        ]
+      },
+      {
+        "txType": 5,
+        "name": "On-chain Token For Token",
+        "family": "utxo_colored_bitvm",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 2,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "orderBooks",
+          "tallyMap",
+          "tallyMapDelta",
+          "tradeHistory"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 6,
+        "name": "Cancel Order",
+        "family": "contract_margin_market",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "orderBooks"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 7,
+        "name": "Create Whitelist",
+        "family": "registry_admin",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "clearlists"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 8,
+        "name": "Update Admin",
+        "family": "registry_admin",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "propertyList",
+          "oracleList",
+          "clearlists"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 9,
+        "name": "Issue Or Revoke Attestation",
+        "family": "registry_admin",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "attestations",
+          "clearlists"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 10,
+        "name": "AMM Pool",
+        "family": "contract_margin_market",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "ammRegistry",
+          "ammState",
+          "tallyMap",
+          "tallyMapDelta",
+          "contractList"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 11,
+        "name": "Grant Managed Token",
+        "family": "fungible_token",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "propertyList",
+          "tallyMap",
+          "tallyMapDelta",
+          "procedural"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 12,
+        "name": "Redeem Managed Token",
+        "family": "fungible_token",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "propertyList",
+          "tallyMap",
+          "tallyMapDelta",
+          "procedural"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 13,
+        "name": "Create Oracle",
+        "family": "registry_admin",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "oracleList"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 14,
+        "name": "Publish Oracle Data",
+        "family": "oracle_market_data",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "oracleData",
+          "oracleList"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 15,
+        "name": "Close Oracle",
+        "family": "registry_admin",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "oracleList"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 16,
+        "name": "Create Future Contract Series",
+        "family": "contract_margin_market",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 2,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "contractList",
+          "oracleList",
+          "propertyList",
+          "marginMaps"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 17,
+        "name": "Exercise Derivative",
+        "family": "contract_margin_market",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "contractList",
+          "marginMaps",
+          "marginMapDelta",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 18,
+        "name": "Trade Contract On-chain",
+        "family": "contract_margin_market",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 2,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "contractList",
+          "marginMaps",
+          "marginMapDelta",
+          "orderBooks",
+          "tradeHistory",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 19,
+        "name": "Trade Contract Channel",
+        "family": "channel_scaling_batch",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "channels",
+          "channelDelta",
+          "marginMaps",
+          "marginMapDelta",
+          "orderBooks"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 20,
+        "name": "Trade Tokens Channel",
+        "family": "channel_scaling_batch",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "channels",
+          "channelDelta",
+          "orderBooks",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 21,
+        "name": "Withdrawal",
+        "family": "channel_scaling_batch",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "channels",
+          "channelDelta",
+          "withdrawQueue",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 22,
+        "name": "Transfer",
+        "family": "channel_scaling_batch",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 3,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "channels",
+          "channelDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 23,
+        "name": "Settle Channel PNL",
+        "family": "channel_scaling_batch",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 2,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "channels",
+          "channelDelta",
+          "marginMaps",
+          "marginMapDelta",
+          "scaling"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 24,
+        "name": "Mint Synthetic",
+        "family": "fungible_token",
+        "implementationStage": "analyzed_only",
+        "portPriority": 2,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "vaults",
+          "syntheticTokens",
+          "marginMaps",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 25,
+        "name": "Redeem Synthetic",
+        "family": "fungible_token",
+        "implementationStage": "analyzed_only",
+        "portPriority": 2,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "vaults",
+          "syntheticTokens",
+          "marginMaps",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 26,
+        "name": "Pay To Tokens",
+        "family": "fungible_token",
+        "implementationStage": "analyzed_only",
+        "portPriority": 3,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 27,
+        "name": "Option Trade",
+        "family": "contract_margin_market",
+        "implementationStage": "analyzed_only",
+        "portPriority": 2,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "contractList",
+          "marginMaps",
+          "marginMapDelta",
+          "orderBooks",
+          "tradeHistory"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 28,
+        "name": "Trade Bai Urbun",
+        "family": "contract_margin_market",
+        "implementationStage": "needs_source_reconciliation",
+        "portPriority": 3,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "channels",
+          "iou",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": [
+          "decoderDefined"
+        ]
+      },
+      {
+        "txType": 29,
+        "name": "Trade Murabaha",
+        "family": "contract_margin_market",
+        "implementationStage": "needs_source_reconciliation",
+        "portPriority": 3,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "channels",
+          "iou",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": [
+          "decoderDefined"
+        ]
+      },
+      {
+        "txType": 30,
+        "name": "Stake Fraud Proof",
+        "family": "utxo_colored_bitvm",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "oracleData",
+          "oracleList",
+          "procedural",
+          "bitvmCache",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 31,
+        "name": "King Settle",
+        "family": "channel_scaling_batch",
+        "implementationStage": "analyzed_only",
+        "portPriority": 2,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "scaling",
+          "channels",
+          "channelDelta",
+          "tallyMap",
+          "tallyMapDelta"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 32,
+        "name": "Batch Move ZK Rollup",
+        "family": "channel_scaling_batch",
+        "implementationStage": "analyzed_only",
+        "portPriority": 2,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "scaling",
+          "consensus"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 33,
+        "name": "Colored Coin",
+        "family": "utxo_colored_bitvm",
+        "implementationStage": "prototype_js_kernel",
+        "portPriority": 1,
+        "cairoStatus": "pseudocode_boundary",
+        "stwoStatus": "receipt_shape_only",
+        "requiredNamespaces": [
+          "coloredCoins",
+          "tallyMap",
+          "tallyMapDelta",
+          "propertyList"
+        ],
+        "sourceGaps": []
+      },
+      {
+        "txType": 34,
+        "name": "Cross Layer Bridge",
+        "family": "utxo_colored_bitvm",
+        "implementationStage": "needs_source_reconciliation",
+        "portPriority": 3,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "consensus"
+        ],
+        "sourceGaps": [
+          "decoderDefined",
+          "validatorDefined"
+        ]
+      },
+      {
+        "txType": 35,
+        "name": "Smart Contract Bind",
+        "family": "utxo_colored_bitvm",
+        "implementationStage": "needs_source_reconciliation",
+        "portPriority": 3,
+        "cairoStatus": "not_started",
+        "stwoStatus": "not_started",
+        "requiredNamespaces": [
+          "consensus"
+        ],
+        "sourceGaps": [
+          "decoderDefined",
+          "validatorDefined"
+        ]
+      }
+    ]
+  }
+}

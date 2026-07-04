@@ -1,0 +1,242 @@
+{
+  "kind": "tlzk_state_namespace_map",
+  "namespaceMapId": "d15887c0f8e9ade5ef3a2f13e1dc58b926d1a9bee3dc0b680c660e2e0426b7a5",
+  "mapCore": {
+    "protocol": "tlzk_state_namespace_map_v1",
+    "tradeLayerRepo": "C:\\projects\\tradelayer.js",
+    "namespaceCount": 33,
+    "namespaces": [
+      {
+        "name": "ammRegistry",
+        "rootName": "ammRegistryRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "ammState",
+        "rootName": "ammStateRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "txIndex",
+        "rootName": "txIndexRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "propertyList",
+        "rootName": "propertyListRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "oracleList",
+        "rootName": "oracleListRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "oracleData",
+        "rootName": "oracleDataRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "contractList",
+        "rootName": "contractListRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "tallyMap",
+        "rootName": "tallyMapRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "tallyMapDelta",
+        "rootName": "tallyMapDeltaRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "append_delta_log"
+      },
+      {
+        "name": "marginMapDelta",
+        "rootName": "marginMapDeltaRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "append_delta_log"
+      },
+      {
+        "name": "marginMaps",
+        "rootName": "marginMapsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "clearlists",
+        "rootName": "clearlistsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "attestations",
+        "rootName": "attestationsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "clearing",
+        "rootName": "clearingRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "consensus",
+        "rootName": "consensusRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "persistence",
+        "rootName": "persistenceRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "volumeIndex",
+        "rootName": "volumeIndexRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "channels",
+        "rootName": "channelsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "withdrawQueue",
+        "rootName": "withdrawQueueRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "activations",
+        "rootName": "activationsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "insurance",
+        "rootName": "insuranceRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "orderBooks",
+        "rootName": "orderBooksRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "feeCache",
+        "rootName": "feeCacheRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "tradeHistory",
+        "rootName": "tradeHistoryRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "fundingEvents",
+        "rootName": "fundingEventsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "vaults",
+        "rootName": "vaultsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "syntheticTokens",
+        "rootName": "syntheticTokensRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "liquidations",
+        "rootName": "liquidationsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "scaling",
+        "rootName": "scalingRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "channelDelta",
+        "rootName": "channelDeltaRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "append_delta_log"
+      },
+      {
+        "name": "iou",
+        "rootName": "iouRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "procedural",
+        "rootName": "proceduralRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      },
+      {
+        "name": "coloredCoins",
+        "rootName": "coloredCoinsRoot",
+        "leafKey": "_id",
+        "canonicalValue": "NeDB document with volatile loader fields stripped, keys sorted, numeric values normalized before Cairo use.",
+        "proofRole": "state_namespace"
+      }
+    ]
+  }
+}

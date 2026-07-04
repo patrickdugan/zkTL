@@ -1,0 +1,2274 @@
+{
+  "kind": "tlzk_aggregated_batch_checkpoint",
+  "batchId": "ffa178c4297787ed947e6a2b79816f6f2755f0cb5e249e32ea75817dc514187d",
+  "batchCore": {
+    "protocol": "tlzk_aggregated_batch_checkpoint_v1",
+    "startHeight": 132900,
+    "endHeight": 132907,
+    "transitionRoot": "d43b21cce056e3ceb29bf356ba668282eb7df775624e09f73c130bfbc2d1b80b",
+    "firstStateRoot": "fd502a94ab6d322b152c86d84da0937e7b150a0e0188cbff066319f61cc7fd45",
+    "finalStateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+    "receiptIds": [
+      "1b445f3d64d275b9a51648809649dab0f7892f4194834a9fe56ab12dc63acab2",
+      "65f656cfd537b9e46206650efed1f968b2c6ea648a076ef5453b6f2519b18bd6",
+      "be264625cf4a17571cbb8f63d0c7c3a07ad99342e3b4a1c97ecf646afb4a2ecf",
+      "767aee137c300194c7f19020dc518071e16f25eca511927d3ed3d5a117aeaee1",
+      "139814eb6d21c5f86c4d503c77a00238be34e8980b78f5ef4d0807e43c9dc36c",
+      "bcb4e362c39b0539def75bc67f4d7af4b5e88a9b7b6855cab150bd18f88ec348",
+      "f2c2e787ebe43bb5995b5f8e97463759040eef10fb9fae3d2ac5b1f325e971b6",
+      "976d34867caa709519a61e976878fb38e9bffd2b30dac3c524b3604b1fc3e858",
+      "11561b8ebe199dec1858b4de50d84dabf2bb5f9060352e9ca67038bf22522320",
+      "76bd734cb6efbdef41410eca2c7e2a58d37905de41be30f2d799675b9e4ac361",
+      "14618b8cd8f5feca04b7744182abee9bd24acdd4d31416bea8203d1a26a4f61b",
+      "b25b5db5005bfc9a1ea848a0805ab680eaec773a29915b97f605ef2387f74d04",
+      "20ff079d062a0f094c96ded91211c3427c41fe221e7496517405d1499d8cb815",
+      "3af682270d5db50887d0607c1ec15a7f7f90ee267a1301556f471708249a7dd9",
+      "0ce6fa277fd29f405a4b7e6fac410016bde3415b3d2afceb2c4d713bbc24f157",
+      "6e129c695653c657d75c995243b5bcf730c0c542956166444cf3587fd9628042",
+      "ec3b6639168cab1b6bfc890923c62757ec0f60057a112455e16def5026f3342b",
+      "65684c1c2efaf8f95fb1a6aa5083429db122129eebd261710bb4996cad85ce7c",
+      "b617d96e6a41d72b06f9c27bed30bd14472e964c3086f9896368c6683b3dcdda",
+      "0e8214b496eee2efe49a76422fdd34ac9d56e07b410657f98d6f94de8879a050",
+      "5c0652fc9d14a86fc5c1b0f625f6e004ec48ae9c435a85ba4e1108b3b68c2e65",
+      "7d43cbaec2d98eeee3ff80a4e75918b027d5406d16de905751d80ca2c8647a82",
+      "3bfcb7e81414f752ac83bce8cf43d84dfd51d6440e9599b668d85b6fb9e9b9f0",
+      "dcb5e230e90c15c7186b9f51c978add2a6f1e04a5c8d79f980dd557c8307cc8b",
+      "a893a576ecc91ad29a9be91c8287108956a408e6925628ef2851350ccd06ce67",
+      "03fbd1512e81d8d7129f9f769bdbb9b81046c29791a3fe916f9c65aace218b63"
+    ]
+  },
+  "transitionReceipts": [
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "1b445f3d64d275b9a51648809649dab0f7892f4194834a9fe56ab12dc63acab2",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "04a468975a0fc2ce46a74d9fa96960117529bf080562b129e92e5c64f1eae7f7",
+        "txType": 0,
+        "block": 132900,
+        "oldStateRoot": "fd502a94ab6d322b152c86d84da0937e7b150a0e0188cbff066319f61cc7fd45",
+        "newStateRoot": "8db4c8ae3976defca905000351e6f6df67dd482d08b6aa336021c487401145f5",
+        "payloadHash": "3527a029d0ccb41021af5d79a27dbb18df647848f0c33987bf3af19a6b31d99b",
+        "witnessRoot": "3d71369780c2a8739914ff452703b8a590adc2f4117d1c3d0fe9b02179aecf9b",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "activations",
+          "key": "tx0_activate_tradelayer",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx10_amm_pool",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx11_grant_managed_token",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx12_redeem_managed_token",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx13_create_oracle",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx14_oracle_publish",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx15_close_oracle",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx16_create_contract_series",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx17_exercise_derivative",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx18_trade_contract_onchain",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx19_trade_contract_channel",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx1_token_issue",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx20_trade_tokens_channel",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx21_withdrawal",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx22_transfer",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx23_settle_channel_pnl",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx2_send",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx30_state_oracle_relay",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx33_colored_coin",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx3_trade_token_for_utxo",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx4_commit_token",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx5_onchain_token_for_token",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx6_cancel_order",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx7_create_whitelist",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx8_update_admin",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx9_attestation",
+          "valueHash": "37cfef3910854bc4b2ff4ce020ede1cede77f13f357cc3815a4006f4c7a2e3e0"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000001",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:0",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "activations",
+          "key": "tx0_activate_tradelayer",
+          "valueHash": "cef3a8cc94c65a279f3b83b05291c8907f06802a012323f0197f600322e5d044"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx10_amm_pool",
+          "valueHash": "eba74d9f20e79741f337269b0b7d0a2ea9d706e32b142b1494d5e9b8975e33ca"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx11_grant_managed_token",
+          "valueHash": "1407629a38255a3ecfb71f8644ffbd58aeb878432c55224e51f4a9f255c42eec"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx12_redeem_managed_token",
+          "valueHash": "c873f7f0a4b364d7177e9faffb01b790ddcbaf2830f72ee6876241b75c136d61"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx13_create_oracle",
+          "valueHash": "3c63779e80f90b703fb0745ab92391662afd504be8c5c3b5d1f0cdf29ac4adf9"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx14_oracle_publish",
+          "valueHash": "cae227e3d73d84034117f6656a22d290662236f7cebd07d4b3bf3fa9fe11509c"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx15_close_oracle",
+          "valueHash": "423b64c2a4a1feb4a3032004318ac9f3b3bef3cee93fc068c57f96f98d846b75"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx16_create_contract_series",
+          "valueHash": "daaec140774f863aaf394c012fc5e9699bca90737c3b7623be3d8a53171a425a"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx17_exercise_derivative",
+          "valueHash": "f1ad0461ae609070f63a5e28c658f1dba11bdc41ebbb63c3e69fd2d329115608"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx18_trade_contract_onchain",
+          "valueHash": "4c35c2d1781e10250802dd4df19475b249042763382156427d6ca765dfaf41be"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx19_trade_contract_channel",
+          "valueHash": "54f85c345ef4b029cfc8a68b22c912b5a3697d5eb6a3b955c61d41f32737686e"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx1_token_issue",
+          "valueHash": "9f5c2b3ef69d80642da1eb4714f7c5dfad6acb9d31c2851fed5ce4d304cbbaed"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx20_trade_tokens_channel",
+          "valueHash": "b5b621d1c84c51e977053a039ab0cbd4168df53a6c3cf65f0987b3a582b4bd5d"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx21_withdrawal",
+          "valueHash": "9168eb5ac1562e81ee40ca691d36184245a42161c1d5aaedd8073447202ed171"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx22_transfer",
+          "valueHash": "9180be28adefc40275b8ed102f8a2c9b33292b0741cddda4dc5cc4948de36be0"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx23_settle_channel_pnl",
+          "valueHash": "471887ff4e318fb225bebe83db49772d0f9b11b9ecabc836a72fa65fbada943c"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx2_send",
+          "valueHash": "98f927a884fb04f8f496400d8023b62606e519d8b0b265d1626786a7ea5c88bd"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx30_state_oracle_relay",
+          "valueHash": "24f70fb8d039d2554a03b77fe51c9ad9ccc50d701829553c187a8d77ff1189d8"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx33_colored_coin",
+          "valueHash": "cac0b585394efa3d616f5f3e9ef3b16671155e70d2b30eb5076cac153241dba8"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx3_trade_token_for_utxo",
+          "valueHash": "275b2013912967fda108ce35d25208f3dd7dbb7ad2d2df11494c62976e0608ca"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx4_commit_token",
+          "valueHash": "3faebeaa7356edf730c3e3950d9fd4592013335e0137309ef0000d46ce78d7b9"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx5_onchain_token_for_token",
+          "valueHash": "a00112d75bce013f6bc61c6770139e3dcfee6c997eb1f9666fbb3d11a8b069fc"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx6_cancel_order",
+          "valueHash": "29e67216ee2b72376d3c32d114a60ecd3cf95c884968139c370a6363a760548b"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx7_create_whitelist",
+          "valueHash": "1e130ae89628357e11172701c67ca8bb327d3b7c9df362c9619c7db9c0770311"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx8_update_admin",
+          "valueHash": "ba547415f272f82e9c4690d303298a0f37fddb2250a320a69b7ab11f479d46d4"
+        },
+        {
+          "namespace": "activations",
+          "key": "tx9_attestation",
+          "valueHash": "6dbf684742dc4ae8c8a94bee209cccfd2e278acd7aa6521014308b766dee06ea"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000001",
+          "valueHash": "d3da30faa8bd3efcb5f046fa86a2f8d87bf72c063f080d613dda65bf9b94ea1b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:0",
+          "valueHash": "d3da30faa8bd3efcb5f046fa86a2f8d87bf72c063f080d613dda65bf9b94ea1b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "7adc61a4b6a44039bf7635dbffef81ff8cb6bb5cbd8cc67bc3a55eec93c94e81"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "65f656cfd537b9e46206650efed1f968b2c6ea648a076ef5453b6f2519b18bd6",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "96ea8963c9fe07ec820e931bb46748be791ac55fc81d8f5b4b4b99771336b039",
+        "txType": 1,
+        "block": 132900,
+        "oldStateRoot": "8db4c8ae3976defca905000351e6f6df67dd482d08b6aa336021c487401145f5",
+        "newStateRoot": "74817cbc49c1e8ab4d991a18cd6fe26b7b9b13f7aa613697259b402206855503",
+        "payloadHash": "bbc5f0206e4c325b2ea3271cbdaca8f8fa2fbcdde24ae38139be348ee6a8ab6f",
+        "witnessRoot": "0a81ff677f81022a90f0abba91e35b453d765f2c583821a8149cd0b94b783862",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "properties",
+          "key": "6",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkissuer00000000000000000000000000:6",
+          "valueHash": "df328f4ec449e50b447f8d91de1a6cfc1d342a2e104ed503721496dbbb0ce77f"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000002",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:1",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "7adc61a4b6a44039bf7635dbffef81ff8cb6bb5cbd8cc67bc3a55eec93c94e81"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "properties",
+          "key": "6",
+          "valueHash": "d9987a4554eae64616170d2ce8af52437a419a5eb9eada54ad85c6572bb31fc1"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkissuer00000000000000000000000000:6",
+          "valueHash": "4083dc435a6d14bd2942b16ad287e9c820cea9f11bef5d4e35aaaaaefd041d66"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000002",
+          "valueHash": "33e78e43c5f1e7453eb71e2316ec067f3631f08c234c5449e73328f19f966b00"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:1",
+          "valueHash": "33e78e43c5f1e7453eb71e2316ec067f3631f08c234c5449e73328f19f966b00"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "30dac1d857a8bea383bba6ffcbc459a0b51d9a328d2a7048677bee37bbd74b1f"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "be264625cf4a17571cbb8f63d0c7c3a07ad99342e3b4a1c97ecf646afb4a2ecf",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "e501deb5b445b84f22ab5ae139c328802d4ec4afafb7a6b29efb83aca87d0e9c",
+        "txType": 2,
+        "block": 132901,
+        "oldStateRoot": "74817cbc49c1e8ab4d991a18cd6fe26b7b9b13f7aa613697259b402206855503",
+        "newStateRoot": "2d164f43a04925c9cf8f0a2f53b5f99bc8c72b175beaa22a01369d19d499e447",
+        "payloadHash": "af5d24aa8c9252d816c83cadb505e04265936e68a6c4f342b4a451fe7394eb98",
+        "witnessRoot": "c027dbca6806774e1895b3a6d67dc13fc4a1a5058bc2768d2fa514b2102b9c0e",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkdlcaddress000000000000000000000000:1",
+          "valueHash": "db7d87dffb4f0ce412859d009fe73b329ccf52ee6ead2d006d98049aef0d2ef6"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkfunder0000000000000000000000000000:1",
+          "valueHash": "a830854cc64273dd56216167cb80dab0a1d5588f3d39af0e051debf16448a593"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000003",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:2",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "30dac1d857a8bea383bba6ffcbc459a0b51d9a328d2a7048677bee37bbd74b1f"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkdlcaddress000000000000000000000000:1",
+          "valueHash": "661c01637976d37a3d57961e446bad5555fe9560d2e0b30921868cc64ef42c35"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkfunder0000000000000000000000000000:1",
+          "valueHash": "98113c0edb3bbe23da7b3b0c2278c914647fadd05e118cfb14987a8195eb51ac"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000003",
+          "valueHash": "04fb43876ec3412e3c21512c5bf001e5808ffd58b16ef5b221472c9a9b0119c7"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:2",
+          "valueHash": "04fb43876ec3412e3c21512c5bf001e5808ffd58b16ef5b221472c9a9b0119c7"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "c33445369244ad4e43adc7c6b8d7771117770be7c7d5a248750b772bda0cecb4"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "767aee137c300194c7f19020dc518071e16f25eca511927d3ed3d5a117aeaee1",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "19d13de09789e9720f83012aba30da54da0ece2e4cf15fd3296b714cffb6141e",
+        "txType": 3,
+        "block": 132902,
+        "oldStateRoot": "2d164f43a04925c9cf8f0a2f53b5f99bc8c72b175beaa22a01369d19d499e447",
+        "newStateRoot": "8d4318b43c5d3c7799a7c9a85c1f1d075e991bbf93efd284ef8eab2c5f42fcfb",
+        "payloadHash": "445204fb3a93f6420f7bc4d4e13737881cabf7f03d8ce755fc98af4fd53b0366",
+        "witnessRoot": "764fe57caa4f3033dbed6d706bfa372021eaac8e22ca7f3e03b7833436b1e740",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:1",
+          "valueHash": "2e5584b4667c8e6ed8f79caf73675ab6c530924a8f1bc26fdf447bc6bd1381ec"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkbuyer000000000000000000000000000000:1",
+          "valueHash": "4fa8ae2f0113247abe90e141063869db0a62be778dc1ffe1faa659af1a2c4ae6"
+        },
+        {
+          "namespace": "feeCache",
+          "key": "1",
+          "valueHash": "0cbe55f89cdc838f0d7095e05e91e69c76195ccff30a67123f4e2853c64f2da1"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000004",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:3",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "c33445369244ad4e43adc7c6b8d7771117770be7c7d5a248750b772bda0cecb4"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:1",
+          "valueHash": "1e5eeda113fe0466a66eda8d7a8736ad61d298ca677a3c6a20813d2c6062ebbf"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkbuyer000000000000000000000000000000:1",
+          "valueHash": "ca193f728fce07992ff98e716018a4d1ae03aa3d77cc978f292dddc1bfd173f7"
+        },
+        {
+          "namespace": "feeCache",
+          "key": "1",
+          "valueHash": "7cc98c19039e4357e526d0102c5e26e00f177f95750ecf79d2ab9cdd73ccb745"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000004",
+          "valueHash": "6e1e124e20c31cde69f182d0145349ddeff7254d09fc64ad2b981c4f25e7dc35"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:3",
+          "valueHash": "6e1e124e20c31cde69f182d0145349ddeff7254d09fc64ad2b981c4f25e7dc35"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "8b177fea8169114ce301f0a5f5f372d9efd6dd382922089288182febf9b5fd54"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "139814eb6d21c5f86c4d503c77a00238be34e8980b78f5ef4d0807e43c9dc36c",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "bc215fca3ee7d670c9ff013244dcef4f80eae3ff401b00ca3cb24c16ff14c26e",
+        "txType": 4,
+        "block": 132902,
+        "oldStateRoot": "8d4318b43c5d3c7799a7c9a85c1f1d075e991bbf93efd284ef8eab2c5f42fcfb",
+        "newStateRoot": "1f07aadf193ddfd43e7ff77970101605f266bc861fadf564c751ceb534525933",
+        "payloadHash": "2f693e25283e97443a32474f17c32b84b63419e1eb822a1a4466ff6bfcf54570",
+        "witnessRoot": "6e848621c539bd9316b23197e578f284090e5a52d5b6092223cbdf35dc1508fb",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkissuer00000000000000000000000000:6",
+          "valueHash": "4083dc435a6d14bd2942b16ad287e9c820cea9f11bef5d4e35aaaaaefd041d66"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:6",
+          "valueHash": "27060c1c05f49ef36ca81e6b8bf2e27b3417b20c78fd812cefb22be410b2e6b1"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000005",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:4",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "8b177fea8169114ce301f0a5f5f372d9efd6dd382922089288182febf9b5fd54"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkissuer00000000000000000000000000:6",
+          "valueHash": "080105d71ac85936c463dae840edc599617f1663b60afc01e77e39c4f6a98f1d"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:6",
+          "valueHash": "4ba9ca996e087f3322cbabdfb4f8699c0b2e1c0f4c55c9690f034db10926438e"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000005",
+          "valueHash": "c8619bfb6afd282508ff845d78e03378f4c8999b2ea379b75328b2dcd5d8ba9a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:4",
+          "valueHash": "c8619bfb6afd282508ff845d78e03378f4c8999b2ea379b75328b2dcd5d8ba9a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "a9ae2f6ab83649ec9ac829f75059ce20bb30ef465f84fe1d2e02d543887d5a4f"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "bcb4e362c39b0539def75bc67f4d7af4b5e88a9b7b6855cab150bd18f88ec348",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "c6ee3baab0eda1d1d044314e3a1c59ceedd256474e314ad661986ff8a2e5902c",
+        "txType": 5,
+        "block": 132903,
+        "oldStateRoot": "1f07aadf193ddfd43e7ff77970101605f266bc861fadf564c751ceb534525933",
+        "newStateRoot": "7f3a9c49309152505f3fe190f7943d04574f836875568cd8673203fac3252164",
+        "payloadHash": "3c20815d58dfbfde38b61ae3f196b38de83af355c9c39ea6685e3be1132d8a22",
+        "witnessRoot": "bf34b0a210fdcb5bdb9a8b6189f4a6f1129eba9a92dce07eeda714051203e4c5",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkspotmaker000000000000000000000000:1",
+          "valueHash": "058d779d06e2bb404fd200f0172b8ac04be7c0e7d10379178edc2fe7976d9f85"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkspotmaker000000000000000000000000:5",
+          "valueHash": "85d3768f128a11a22d1a51a97cf64b5f49159ba7464e79437d37d29004f3a2be"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkspottaker000000000000000000000000:1",
+          "valueHash": "b2c1d64889ecad2bd17de2c26a31a546fe9cb7ad9a96db3e24080faa571b436c"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkspottaker000000000000000000000000:5",
+          "valueHash": "74a1f042e483d4d644382f43c460fea8e9e4ac8418c0d2c2e12d0e9e2a575667"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000006",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:5",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "a9ae2f6ab83649ec9ac829f75059ce20bb30ef465f84fe1d2e02d543887d5a4f"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkspotmaker000000000000000000000000:1",
+          "valueHash": "7e1a4cab6f47306b04568d6f551208535a7748a7122fb745c7da2c6b4ae597ef"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkspotmaker000000000000000000000000:5",
+          "valueHash": "0615e32078cfe58d5b3cd94a8f014d0bd4123df88f9cffac82e491d595d5d539"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkspottaker000000000000000000000000:1",
+          "valueHash": "8f03f0bf0fe2d65ee6ee997ff7cc6068e0c2ee97473413bcaa1e9f81900979b8"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkspottaker000000000000000000000000:5",
+          "valueHash": "c33c35ad3d0302c7874e1090854fc308e48e6d54c1af472f69fa7651a8965066"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000006",
+          "valueHash": "91e0f5fa3f7d4309b2d9d212e76a84aaf96e96ffbfa674a16cc8b4f62dd3617a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:5",
+          "valueHash": "91e0f5fa3f7d4309b2d9d212e76a84aaf96e96ffbfa674a16cc8b4f62dd3617a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "c0c2baec7febbd1c84a48549e979830c22ed7eeb329df6863d91d8a5334fdd24"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "f2c2e787ebe43bb5995b5f8e97463759040eef10fb9fae3d2ac5b1f325e971b6",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "432ac40e753dc90e514a285cbe4e0da5a9619af10dcccfe846fa00f66bda0188",
+        "txType": 6,
+        "block": 132903,
+        "oldStateRoot": "7f3a9c49309152505f3fe190f7943d04574f836875568cd8673203fac3252164",
+        "newStateRoot": "f40db92ebd4ac634b5506da81709dcbeae9fa98944499f638c436e0bd58144db",
+        "payloadHash": "0c8759e019be76895fdfc0a97e3f1b2a2595634e15621d4d7ae6d5778928ae65",
+        "witnessRoot": "82b7a633d963b518c7275623606467a57ceb46863b3ae0cc1ad09b813f837129",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "orderBooks",
+          "key": "token::1-5",
+          "valueHash": "599235e53added8d73ae935c629fa846d12f80b5c893073f1e8ea64b7f2821ea"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000007",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:6",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "c0c2baec7febbd1c84a48549e979830c22ed7eeb329df6863d91d8a5334fdd24"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "orderBooks",
+          "key": "token::1-5",
+          "valueHash": "c2624ec84c7126acb79026061f935858d6d5488cbcfc398178d351a6e4cd87b1"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000007",
+          "valueHash": "fee77a243d883bde62903d3bd2ff24813f8ed0a9453d60c8cdd33b327cc664bb"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:6",
+          "valueHash": "fee77a243d883bde62903d3bd2ff24813f8ed0a9453d60c8cdd33b327cc664bb"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "30d49115cb5724759d3f4b9f9af77fb346f360f0b59de4418a121526166975a1"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "976d34867caa709519a61e976878fb38e9bffd2b30dac3c524b3604b1fc3e858",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "e267bc1289f6d1d0b0d627ebe81df9ad98b0e745a5a6a70599c667ce702d0e19",
+        "txType": 7,
+        "block": 132903,
+        "oldStateRoot": "f40db92ebd4ac634b5506da81709dcbeae9fa98944499f638c436e0bd58144db",
+        "newStateRoot": "d7ae7b4e1a23b67b42466aa259b4ee49e40da23a694898d12af6d8bbfe0d9193",
+        "payloadHash": "6d57f18a968024cc346b1ac2f10955e57b61deead2253026504b61369970a9f1",
+        "witnessRoot": "13dda0e98ee356a6d0480cc640d48f3182b629aa89bc47e5d543cd7372593af8",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "whitelists",
+          "key": "1",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000008",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:7",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "30d49115cb5724759d3f4b9f9af77fb346f360f0b59de4418a121526166975a1"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "whitelists",
+          "key": "1",
+          "valueHash": "d7f8f343d0545bd6e8175a8e0600687a2718774d8eeb08f4f67b4e1663b2270a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000008",
+          "valueHash": "0b7a362e715c4e19dac8fa919ee580e521fc5fc437d162b5e51770b420bd35f2"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:7",
+          "valueHash": "0b7a362e715c4e19dac8fa919ee580e521fc5fc437d162b5e51770b420bd35f2"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "50b0dd2ccaf23850a278ee3cf6a4c5a4e6e599f7d765c0607c81127cc49aa1d2"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "11561b8ebe199dec1858b4de50d84dabf2bb5f9060352e9ca67038bf22522320",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "ea19049501be12ebf1dca0a3e3502022bf1f18d5ca41bd02fc2fa05ec459aa2e",
+        "txType": 8,
+        "block": 132903,
+        "oldStateRoot": "d7ae7b4e1a23b67b42466aa259b4ee49e40da23a694898d12af6d8bbfe0d9193",
+        "newStateRoot": "b597f883828ab7e44fa5f518db6290f0fd9a435268afbd898747e8e4ee0065ee",
+        "payloadHash": "61935bcb7724ec9d17b1222c4b850c90f6516dde5123b004af728f877fefaf73",
+        "witnessRoot": "0dbe49a1663978b269b4e2985f58b018d772cbb08e620edc99f7139bb394a542",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "whitelists",
+          "key": "1",
+          "valueHash": "d7f8f343d0545bd6e8175a8e0600687a2718774d8eeb08f4f67b4e1663b2270a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000009",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:8",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "50b0dd2ccaf23850a278ee3cf6a4c5a4e6e599f7d765c0607c81127cc49aa1d2"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "whitelists",
+          "key": "1",
+          "valueHash": "d13c571e184c8d7fdc5e9a747ddf06d4602642f85e97ca7d189ca753db7c2253"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000009",
+          "valueHash": "daaceaf6d3782e5aeff74da75ca1165128ead152cd94e9d4a63da8b46642e61b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:8",
+          "valueHash": "daaceaf6d3782e5aeff74da75ca1165128ead152cd94e9d4a63da8b46642e61b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "88145a0e3ff9cb2166cdc3bb51b5cbc4bc59259303a70d23a064dcd3926581b5"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "76bd734cb6efbdef41410eca2c7e2a58d37905de41be30f2d799675b9e4ac361",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "26bde2eebd59389ff892e8131d103c37c5738506c70dacd2f631ac0e5f4a3d3b",
+        "txType": 9,
+        "block": 132903,
+        "oldStateRoot": "b597f883828ab7e44fa5f518db6290f0fd9a435268afbd898747e8e4ee0065ee",
+        "newStateRoot": "f41fca545c5ccea89aa74fa4cacd981e12e78d577e4d49da309004604938988e",
+        "payloadHash": "f22ba96ebf1de886f7506111c32e156d5c17424fccc9c726f48273bb68dd66ee",
+        "witnessRoot": "91f8cc3d28df75ce69b8cc8507c6b17f0bf18e6aded690319a8948df8c091d26",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "whitelists",
+          "key": "1",
+          "valueHash": "d13c571e184c8d7fdc5e9a747ddf06d4602642f85e97ca7d189ca753db7c2253"
+        },
+        {
+          "namespace": "attestations",
+          "key": "1:tb1qtlzkattested000000000000000000000000",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000010",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:9",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "88145a0e3ff9cb2166cdc3bb51b5cbc4bc59259303a70d23a064dcd3926581b5"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "whitelists",
+          "key": "1",
+          "valueHash": "ddfc8a81ffe1df0d664e8d979d3ba8d1239e5e909b39e78de1456f6c13ae245c"
+        },
+        {
+          "namespace": "attestations",
+          "key": "1:tb1qtlzkattested000000000000000000000000",
+          "valueHash": "118fef38e3296b3c5338c145e2645d68d585293f52b81e92892a2d8e89553c67"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000010",
+          "valueHash": "7f422359304d9e1a9ecb1ce18366be79742fd5bc3b040a324475330bf9587392"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:9",
+          "valueHash": "7f422359304d9e1a9ecb1ce18366be79742fd5bc3b040a324475330bf9587392"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "0dea0af3d1b5b743a9942df99e149d56b90e52495bd0f1c5d9c0d574f6d8f4d0"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "14618b8cd8f5feca04b7744182abee9bd24acdd4d31416bea8203d1a26a4f61b",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "5f0e699b126396f0ad4d61d57a4beed9d35de2b3f42fd9f69cd83b4ce62f891e",
+        "txType": 10,
+        "block": 132904,
+        "oldStateRoot": "f41fca545c5ccea89aa74fa4cacd981e12e78d577e4d49da309004604938988e",
+        "newStateRoot": "39d7c3e31ba6db1449a1626928b11abbfb162f436d6993da30bb4252e771f4c7",
+        "payloadHash": "775f74361262ff69683832112a57e941127a0a1349d6e4dbeeaef8234ef6be9b",
+        "witnessRoot": "831e4867d44b2d6d110da867137d9c79269c7a8d33ba5c21c593a56bb346a8b5",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkissuer00000000000000000000000000:5",
+          "valueHash": "213f4e7aece9d55e92a43edc3dee29fdd7f5fafdf733e276877877b76d1eeccd"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkissuer00000000000000000000000000:6",
+          "valueHash": "080105d71ac85936c463dae840edc599617f1663b60afc01e77e39c4f6a98f1d"
+        },
+        {
+          "namespace": "ammPools",
+          "key": "token::6-5",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000011",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:10",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "0dea0af3d1b5b743a9942df99e149d56b90e52495bd0f1c5d9c0d574f6d8f4d0"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkissuer00000000000000000000000000:5",
+          "valueHash": "9d58437a164222639662ded49c04f72d64df0b81dea204c3e087df153651a61b"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkissuer00000000000000000000000000:6",
+          "valueHash": "9c78e4001b9687f315d74235449d946cd9a897e88819262e765b731706135795"
+        },
+        {
+          "namespace": "ammPools",
+          "key": "token::6-5",
+          "valueHash": "a754606bb563d85afd4ce93ba2611df38247a60cb4bf4bc8e10b5c3b69fe2064"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000011",
+          "valueHash": "2f141e0681f7ddd158d68df0e790fbba9e29d773c177a540819b6565111d4989"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:10",
+          "valueHash": "2f141e0681f7ddd158d68df0e790fbba9e29d773c177a540819b6565111d4989"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "ef96575d8065353fccd390c82ec8f2b4b03345fecb86955c1945f2c69c2effd8"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "b25b5db5005bfc9a1ea848a0805ab680eaec773a29915b97f605ef2387f74d04",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "4473d8fde08b51bfeca2bd259fac60381dabe1e7b897b1d70c6c50856964800b",
+        "txType": 11,
+        "block": 132904,
+        "oldStateRoot": "39d7c3e31ba6db1449a1626928b11abbfb162f436d6993da30bb4252e771f4c7",
+        "newStateRoot": "0d37a7741f1bdce68f7e8f23f5abb813479c4fad69e6d5159752dcac13a9cb25",
+        "payloadHash": "3ae61e34a610fbd35af4f539f06a7f871d34a69d38b0eba8b0adbb741dd37dec",
+        "witnessRoot": "a596348b0383cc7cff23d27e32e2bf0077465851fac28e3fb9286d4f6ba7b47f",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "properties",
+          "key": "6",
+          "valueHash": "d9987a4554eae64616170d2ce8af52437a419a5eb9eada54ad85c6572bb31fc1"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkmanagedholder00000000000000000000:6",
+          "valueHash": "a1a56b36f386b92065a72b8a84d7d788a30402d9bb022f5c3f0096ae5327a560"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000012",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:11",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "ef96575d8065353fccd390c82ec8f2b4b03345fecb86955c1945f2c69c2effd8"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "properties",
+          "key": "6",
+          "valueHash": "33e1609d7ba7632227b69a5579b21615c0b7bccf0325cb237e94941020ffd9c2"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkmanagedholder00000000000000000000:6",
+          "valueHash": "cd0be15b0ecf8b1407314051c40acf2105ca5977a2300899d9b7d85bc733f35c"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000012",
+          "valueHash": "c8efd52ec2d1131e03c91c32c42aab407f15b09dca368c1254d00feccc94fec0"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:11",
+          "valueHash": "c8efd52ec2d1131e03c91c32c42aab407f15b09dca368c1254d00feccc94fec0"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "e9cee963a3cc87138f94320ead2f0cc237b71610df765fb8dc90c54479b0d067"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "20ff079d062a0f094c96ded91211c3427c41fe221e7496517405d1499d8cb815",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "afc9a342bafe472d994ac8a21d827de7d3fadfd300285f480ce24f18612f3d82",
+        "txType": 12,
+        "block": 132904,
+        "oldStateRoot": "0d37a7741f1bdce68f7e8f23f5abb813479c4fad69e6d5159752dcac13a9cb25",
+        "newStateRoot": "0f267a48e7a7d3e0cbea14d30f7ef42a2e482e045f1b04b9982ca3c91a519958",
+        "payloadHash": "5ae0c0358d24d991c7b8576a60c4ec6a7e75f077820a9c5a879b0c021883c543",
+        "witnessRoot": "30a95f1a637760d9c9cb1845c748fdcf20bc95842f292b927c610962389f5f9f",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "properties",
+          "key": "6",
+          "valueHash": "33e1609d7ba7632227b69a5579b21615c0b7bccf0325cb237e94941020ffd9c2"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkmanagedholder00000000000000000000:6",
+          "valueHash": "cd0be15b0ecf8b1407314051c40acf2105ca5977a2300899d9b7d85bc733f35c"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000013",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:12",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "e9cee963a3cc87138f94320ead2f0cc237b71610df765fb8dc90c54479b0d067"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "properties",
+          "key": "6",
+          "valueHash": "4b060c2b6544936c1128c60ab1c0a3a830f52da74f60d906aceba6c221c7ea05"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkmanagedholder00000000000000000000:6",
+          "valueHash": "b2f5aa03cdd93d07326b51743c8c90b223f01c207f73ca32baa2e728282b5e5d"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000013",
+          "valueHash": "c8c8c0777cb164013b19f407e366d3447e9a0d9f99f70d53a9746b57f9fba2f7"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:12",
+          "valueHash": "c8c8c0777cb164013b19f407e366d3447e9a0d9f99f70d53a9746b57f9fba2f7"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "ef4459d1782644238929ae8671c2f6a6290fed680b93a97a4be0c5af9e9ef736"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "3af682270d5db50887d0607c1ec15a7f7f90ee267a1301556f471708249a7dd9",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "3264b11b36ff61c35c0d70167f4cd5ccd65f151a15b42896339e87273c88ea8e",
+        "txType": 13,
+        "block": 132904,
+        "oldStateRoot": "0f267a48e7a7d3e0cbea14d30f7ef42a2e482e045f1b04b9982ca3c91a519958",
+        "newStateRoot": "05c09570942d4397de6e152b6223d9d39b73496ca562a11c4ee9342a4de4a455",
+        "payloadHash": "8927193ddb77666682ce7296df160bc58cebbe366d95e8358e04690667508994",
+        "witnessRoot": "0552240bcaaddec7489a97e5dbdbbd483d640665372eda51d6c6ba4f7941bb29",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "oracles",
+          "key": "2",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000014",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:13",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "ef4459d1782644238929ae8671c2f6a6290fed680b93a97a4be0c5af9e9ef736"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "oracles",
+          "key": "2",
+          "valueHash": "6ab65505d53ca09168b3804e87315eef932be395347dec3752f73eac86ba8562"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000014",
+          "valueHash": "5eaa96a14f435181f52efdac13233f8b9639db5a98fd0602faf78fc6ac7e3394"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:13",
+          "valueHash": "5eaa96a14f435181f52efdac13233f8b9639db5a98fd0602faf78fc6ac7e3394"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "e34a956c0aadbfe1a58b1f37a6a662c28890cc91a9c48ff73178a8b5a945d4c2"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "0ce6fa277fd29f405a4b7e6fac410016bde3415b3d2afceb2c4d713bbc24f157",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "d06e9cad8d87e631916a30900f0f390d986ad96a211c350b4a396eea861fe620",
+        "txType": 14,
+        "block": 132904,
+        "oldStateRoot": "05c09570942d4397de6e152b6223d9d39b73496ca562a11c4ee9342a4de4a455",
+        "newStateRoot": "156977afa18c0b714989ae4b8c2162e5f27d4a1e90c7b274a364e094adfc9d3b",
+        "payloadHash": "942fd16d5f47fcf6648112f75ddbdef5c4562ed2f9f6ce2d45ca2de1ee673964",
+        "witnessRoot": "2dc80ab825aa1fedbdb3ba7afe8f326808f1e28c636bff5ecac0e02aa821028a",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "oracles",
+          "key": "2",
+          "valueHash": "6ab65505d53ca09168b3804e87315eef932be395347dec3752f73eac86ba8562"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000015",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:14",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "e34a956c0aadbfe1a58b1f37a6a662c28890cc91a9c48ff73178a8b5a945d4c2"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "oracles",
+          "key": "2",
+          "valueHash": "e5c1f563a6aed1ffd043382d0e8aff6ddd32bd7ab213852e80723fce0cf2a54a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000015",
+          "valueHash": "d3d97d14cfae89b667697c35a3c0e69bdf1a36f3fd51d178c62b6e122a77e244"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:14",
+          "valueHash": "d3d97d14cfae89b667697c35a3c0e69bdf1a36f3fd51d178c62b6e122a77e244"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "7d9113a2c439197e651e9004870cb47f460601bf071369da70817c26f957494c"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "6e129c695653c657d75c995243b5bcf730c0c542956166444cf3587fd9628042",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "951f71bf17deb532c2a12ccbc9d2f607da6bb44771c0079880d9321b1ac054bf",
+        "txType": 16,
+        "block": 132904,
+        "oldStateRoot": "156977afa18c0b714989ae4b8c2162e5f27d4a1e90c7b274a364e094adfc9d3b",
+        "newStateRoot": "bc1ccc218d53a0277da6b1188b8e1fb07f31c4bccc828d66e31e4704fe5551b6",
+        "payloadHash": "5017c778b964ea6b2678bd2bc428ff6bd081f8aaf38f73c3d21248e3af8926c1",
+        "witnessRoot": "38cbdbded0ff17bd7166043e3574157cc0f2cd547085b53e3e7ef95f566ed180",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "contracts",
+          "key": "2",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000016",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:16",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "7d9113a2c439197e651e9004870cb47f460601bf071369da70817c26f957494c"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "contracts",
+          "key": "2",
+          "valueHash": "77a4836fdc4984d70b3f85c4b8fed33a40461e7bda2a430bdf53fae1292bb530"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000016",
+          "valueHash": "74687752b6616913020f468139845417bd6b2ec54be013dec2208c4055a4c43f"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:16",
+          "valueHash": "74687752b6616913020f468139845417bd6b2ec54be013dec2208c4055a4c43f"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "1ef924c16949a37b0c6f92183afaa078d32ad73b99177338bb06613007279591"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "ec3b6639168cab1b6bfc890923c62757ec0f60057a112455e16def5026f3342b",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "696b22d5c4f87b7d70270d2dac55920c067b275ae3fa7ce82eaf1123bf88602c",
+        "txType": 18,
+        "block": 132904,
+        "oldStateRoot": "bc1ccc218d53a0277da6b1188b8e1fb07f31c4bccc828d66e31e4704fe5551b6",
+        "newStateRoot": "cf4bbe705eadcd29659b95ff74b71a11f10421627006b7cc628bc8df80e89db2",
+        "payloadHash": "bb9b8ff1de10ddfbfbe4ba966ea5ec1d71928b174ae97645c71c3e540c567c9b",
+        "witnessRoot": "5791c25ec484957a38e1b873968cfd5116a8142b3eae05ece42acf65cb9ac959",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkcontractlong000000000000000000000:5",
+          "valueHash": "52c96c0ea096c7675c15d2856e0114002c2dbcfddda2b0f839d4cf7e8b86ecb4"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkcontractshort00000000000000000000:5",
+          "valueHash": "b54ace38e04b71649c3811da8e0021d836e475e0de2ca5d0cb7f4435c0ca4632"
+        },
+        {
+          "namespace": "marginMaps",
+          "key": "address::2:tb1qtlzkcontractlong000000000000000000000",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "marginMaps",
+          "key": "address::2:tb1qtlzkcontractshort00000000000000000000",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "tradeHistory",
+          "key": "contract-onchain::696b22d5c4f87b7d70270d2dac55920c067b275ae3fa7ce82eaf1123bf88602c",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "contracts",
+          "key": "2",
+          "valueHash": "77a4836fdc4984d70b3f85c4b8fed33a40461e7bda2a430bdf53fae1292bb530"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000017",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:18",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "1ef924c16949a37b0c6f92183afaa078d32ad73b99177338bb06613007279591"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkcontractlong000000000000000000000:5",
+          "valueHash": "f36f852d55e629a28103c90c86ce231f37b29b95d9951cc90b83394f8d8a8aa1"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkcontractshort00000000000000000000:5",
+          "valueHash": "5698cc2551efed3db85c45a915a47e722fdda5e682d2f2d31071a86367aae43a"
+        },
+        {
+          "namespace": "marginMaps",
+          "key": "address::2:tb1qtlzkcontractlong000000000000000000000",
+          "valueHash": "558ab0dc82aacf414f016d9f6f191b7d196ec713343a84b065b556c8d9a69353"
+        },
+        {
+          "namespace": "marginMaps",
+          "key": "address::2:tb1qtlzkcontractshort00000000000000000000",
+          "valueHash": "bf377b1a9832da857caf1a6e8f821e61dacd17d87dd312e25a2abc4004902435"
+        },
+        {
+          "namespace": "tradeHistory",
+          "key": "contract-onchain::696b22d5c4f87b7d70270d2dac55920c067b275ae3fa7ce82eaf1123bf88602c",
+          "valueHash": "4869ff003cc742632b02d5f58d75440879bd7f4073582634966e3b5bb4b8991c"
+        },
+        {
+          "namespace": "contracts",
+          "key": "2",
+          "valueHash": "c67871320e6616aca3c054257fa8b241ff8b7047f6a9326a33af12f9f6f2c2ea"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000017",
+          "valueHash": "9a186ca45f438112a93d51e11843d0bd222ae313efcbffcfd4c621b91fefb596"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:18",
+          "valueHash": "9a186ca45f438112a93d51e11843d0bd222ae313efcbffcfd4c621b91fefb596"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "a8879e76c8d7d804100cecaf14ff11459ab798b1bbfc11d18cc80ab2911c695d"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "65684c1c2efaf8f95fb1a6aa5083429db122129eebd261710bb4996cad85ce7c",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "409a373445b49676da7c89a85d578d74bc7df2993211855546222b026d48f028",
+        "txType": 17,
+        "block": 132904,
+        "oldStateRoot": "cf4bbe705eadcd29659b95ff74b71a11f10421627006b7cc628bc8df80e89db2",
+        "newStateRoot": "03b233c85a3cc4f259b9be79ae36bcf26541c187f22480adb884acb99502fb8f",
+        "payloadHash": "341dc91d3c88b7791eec1f33302f5b1964bbe47988552d5c33f85071d5ec3747",
+        "witnessRoot": "e2171d1358a1754becc2922b40365a71e018a4f8022c96a3275435acda41367a",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "marginMaps",
+          "key": "address::2:tb1qtlzkcontractlong000000000000000000000",
+          "valueHash": "558ab0dc82aacf414f016d9f6f191b7d196ec713343a84b065b556c8d9a69353"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkcontractlong000000000000000000000:5",
+          "valueHash": "f36f852d55e629a28103c90c86ce231f37b29b95d9951cc90b83394f8d8a8aa1"
+        },
+        {
+          "namespace": "contracts",
+          "key": "2",
+          "valueHash": "c67871320e6616aca3c054257fa8b241ff8b7047f6a9326a33af12f9f6f2c2ea"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000018",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:17",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "a8879e76c8d7d804100cecaf14ff11459ab798b1bbfc11d18cc80ab2911c695d"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "marginMaps",
+          "key": "address::2:tb1qtlzkcontractlong000000000000000000000",
+          "valueHash": "9204a4b76eb76b1392c681e21857fda247b06dbe9a65fa6c0d91909ec9f38f11"
+        },
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzkcontractlong000000000000000000000:5",
+          "valueHash": "865dae9c797b92ac3738655b55e1294483890f394b838321d52a573753c0586e"
+        },
+        {
+          "namespace": "contracts",
+          "key": "2",
+          "valueHash": "77bfa45ded4b6ba9929cd554844db709bac05ae5c784855105c398cf89d6ffbe"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000018",
+          "valueHash": "0e043ef643fca0767c692b0e20b8372da3af2700c7559f2bc65e4cae11d37cfb"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:17",
+          "valueHash": "0e043ef643fca0767c692b0e20b8372da3af2700c7559f2bc65e4cae11d37cfb"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "0c012248ae6f335ba61b2067669d5be51369704aeb11ffffa00c8b95f7fc8c1e"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "b617d96e6a41d72b06f9c27bed30bd14472e964c3086f9896368c6683b3dcdda",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "1b22ff7d83957658bd53bf74fcce4788d44e6fc6e85e25661927b5fb14ae156a",
+        "txType": 19,
+        "block": 132904,
+        "oldStateRoot": "03b233c85a3cc4f259b9be79ae36bcf26541c187f22480adb884acb99502fb8f",
+        "newStateRoot": "c953818cb5cdbe3d46b2c7199aa3bbf3214384f0371b1c42fefaad4d39dc6cd9",
+        "payloadHash": "f5f8397c25d401e54054554da9177fc2ed1495fb578614a1213ad3bc8e84cd95",
+        "witnessRoot": "3065db8915451555c95bd5e23a2297d8cb2b3a452c277b6ea835268644a05c05",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:5",
+          "valueHash": "c4cccf2752e9d77c6e03f40e57285cf0d12a84a5c1dfbc550e8410d25f8de71d"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:B:5",
+          "valueHash": "853532a78ed5a96f07a840c22a63107ea3bb697103005f0230c4b7f445ef9fca"
+        },
+        {
+          "namespace": "marginMaps",
+          "key": "channel::2:tb1qtlzkchannel00000000000000000000000000:A",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "marginMaps",
+          "key": "channel::2:tb1qtlzkchannel00000000000000000000000000:B",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "tradeHistory",
+          "key": "contract-channel::1b22ff7d83957658bd53bf74fcce4788d44e6fc6e85e25661927b5fb14ae156a",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000019",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:19",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "0c012248ae6f335ba61b2067669d5be51369704aeb11ffffa00c8b95f7fc8c1e"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:5",
+          "valueHash": "13c343a14e22124ac3e3159d3075c219e284c78e2c80e97828b672ca02e635b9"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:B:5",
+          "valueHash": "b91d4f1dc3978afc5274fda07b3d02fa4be374b68a6650f38a93faac36d1a37b"
+        },
+        {
+          "namespace": "marginMaps",
+          "key": "channel::2:tb1qtlzkchannel00000000000000000000000000:A",
+          "valueHash": "5361a788bea178664e1039634f13df4a1a38a5dfcf3c7c315f52d3f36279300f"
+        },
+        {
+          "namespace": "marginMaps",
+          "key": "channel::2:tb1qtlzkchannel00000000000000000000000000:B",
+          "valueHash": "c8d90dc80a6025d5482d55da165c758c1d9c546bbf8abd0dd142712de489afa1"
+        },
+        {
+          "namespace": "tradeHistory",
+          "key": "contract-channel::1b22ff7d83957658bd53bf74fcce4788d44e6fc6e85e25661927b5fb14ae156a",
+          "valueHash": "02e8feca35e73bb758057ea9359fb1d1897a7154d1657d56e27360a881be11d9"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000019",
+          "valueHash": "ceec91e3e6dfa5bdc584d57b825921186459de6ca7e867ad6ceb63b0ba0c585d"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:19",
+          "valueHash": "ceec91e3e6dfa5bdc584d57b825921186459de6ca7e867ad6ceb63b0ba0c585d"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "ff58b02749fbb0894a11bd145078c5b8a18e6c5a5289fe41c43e0d3754939a1c"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "0e8214b496eee2efe49a76422fdd34ac9d56e07b410657f98d6f94de8879a050",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "3f1a07d529aae890737be40a9d0a94f7cda1d0f0a1fab68f3464b771ec434c2c",
+        "txType": 20,
+        "block": 132904,
+        "oldStateRoot": "c953818cb5cdbe3d46b2c7199aa3bbf3214384f0371b1c42fefaad4d39dc6cd9",
+        "newStateRoot": "0e1bc17becff4fb63311346d6d11116bf83058bb95fb0f54010bdcfcf2ff3f4e",
+        "payloadHash": "79dffd78ecc0e2a7b570750bc7bad775918cd223203ec14e877e130e3a3b27cf",
+        "witnessRoot": "526959d439946d2a85adec493fecb4bc08ce502c778397e89e9a83ae037e1aa2",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:1",
+          "valueHash": "1e5eeda113fe0466a66eda8d7a8736ad61d298ca677a3c6a20813d2c6062ebbf"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:5",
+          "valueHash": "13c343a14e22124ac3e3159d3075c219e284c78e2c80e97828b672ca02e635b9"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:B:1",
+          "valueHash": "d1b32ab04a581d64c40299d91c8b7af669e06daf925fc02ac79da079a2fc0ac5"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:B:5",
+          "valueHash": "b91d4f1dc3978afc5274fda07b3d02fa4be374b68a6650f38a93faac36d1a37b"
+        },
+        {
+          "namespace": "tradeHistory",
+          "key": "token-channel::3f1a07d529aae890737be40a9d0a94f7cda1d0f0a1fab68f3464b771ec434c2c",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000020",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:20",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "ff58b02749fbb0894a11bd145078c5b8a18e6c5a5289fe41c43e0d3754939a1c"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:1",
+          "valueHash": "ee7e677f6df5380e643f94adec9f108f1d348f304e17b91767366db72280e953"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:5",
+          "valueHash": "6aec6886bcce81bd84152e1b3fbfea93358dd860c2b11182fceb7ea766adbc3a"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:B:1",
+          "valueHash": "ac70347787afb4d5a3ae08bd2e7ec96076754eb38fa994957e2c0e396a95628e"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:B:5",
+          "valueHash": "89dcfd9214fabad8d28ec66542ddc60e5e6fbba5aca7dcacf795c78c54c6d1cc"
+        },
+        {
+          "namespace": "tradeHistory",
+          "key": "token-channel::3f1a07d529aae890737be40a9d0a94f7cda1d0f0a1fab68f3464b771ec434c2c",
+          "valueHash": "0fa24549ff9c39d62796638d832cb561917fadc5265a446b37f38f5bdefa1ffa"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000020",
+          "valueHash": "75a95505b485610e8cb6cbeba97f5f65cc72a2966eccb3150cb5f0466637783a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:20",
+          "valueHash": "75a95505b485610e8cb6cbeba97f5f65cc72a2966eccb3150cb5f0466637783a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "f1d0a5044b022a2fcdd4accf334b97da512217241b7c59a0c6b07799d1317448"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "5c0652fc9d14a86fc5c1b0f625f6e004ec48ae9c435a85ba4e1108b3b68c2e65",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "f31981cee4d6ca9963297fe4db7eafae3f1df3a94b808e393e54051dec379e33",
+        "txType": 21,
+        "block": 132904,
+        "oldStateRoot": "0e1bc17becff4fb63311346d6d11116bf83058bb95fb0f54010bdcfcf2ff3f4e",
+        "newStateRoot": "24f926714c85c020a6cb3832d7ee22fa721e7c1c894b4af0b9d70f00e613eb12",
+        "payloadHash": "8cd94bec5859f0cca901e9e45d89bdbfa1cc4dced31a8664f01152edf833f83d",
+        "witnessRoot": "4dc15f8be79bc1f5fd4466bfef934e12b289068c251e8298be6fd2de3cd823de",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:5",
+          "valueHash": "6aec6886bcce81bd84152e1b3fbfea93358dd860c2b11182fceb7ea766adbc3a"
+        },
+        {
+          "namespace": "withdrawalQueue",
+          "key": "withdrawal::f31981cee4d6ca9963297fe4db7eafae3f1df3a94b808e393e54051dec379e33",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000021",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:21",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "f1d0a5044b022a2fcdd4accf334b97da512217241b7c59a0c6b07799d1317448"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:5",
+          "valueHash": "6aec6886bcce81bd84152e1b3fbfea93358dd860c2b11182fceb7ea766adbc3a"
+        },
+        {
+          "namespace": "withdrawalQueue",
+          "key": "withdrawal::f31981cee4d6ca9963297fe4db7eafae3f1df3a94b808e393e54051dec379e33",
+          "valueHash": "a3d7f01427ce6d936e24d90f4146bca080835f74a31f91061aacd750dd245ae4"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000021",
+          "valueHash": "0cb829d3b6ee9f33868fded207a2090a0a0da298dff4dbe131fa0b7f102e31cc"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:21",
+          "valueHash": "0cb829d3b6ee9f33868fded207a2090a0a0da298dff4dbe131fa0b7f102e31cc"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "eb7859bb5ce9b6c484f48e40d10eb3df126b69869111f189b0e065501a574333"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "7d43cbaec2d98eeee3ff80a4e75918b027d5406d16de905751d80ca2c8647a82",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "86b9992a4c5a208c0abae00dfb27d6e7a63c8b62830c674aa055eabaaf5e61ef",
+        "txType": 22,
+        "block": 132904,
+        "oldStateRoot": "24f926714c85c020a6cb3832d7ee22fa721e7c1c894b4af0b9d70f00e613eb12",
+        "newStateRoot": "9ffbe7935844754782edf1bd87a3689b86534dcc2b625365daee5a0e99a390f8",
+        "payloadHash": "f9df3d5c5e9c30db17712c58debecd3a2663c4e1e122ee2bec7bcd20fe883a39",
+        "witnessRoot": "7d9feca4bb8f115c24ada21e151da29fe4a7efe943490f26cb6f0edfe5d74d6d",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:1",
+          "valueHash": "ee7e677f6df5380e643f94adec9f108f1d348f304e17b91767366db72280e953"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel2000000000000000000000000:A:1",
+          "valueHash": "6d02fa57ddf2766176898c77bc7cc056b04bf48f0127ac9d8d1b61a20b3c9b82"
+        },
+        {
+          "namespace": "tradeHistory",
+          "key": "channel-transfer::86b9992a4c5a208c0abae00dfb27d6e7a63c8b62830c674aa055eabaaf5e61ef",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000022",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:22",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "eb7859bb5ce9b6c484f48e40d10eb3df126b69869111f189b0e065501a574333"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:1",
+          "valueHash": "0e71a0ba9b4fc7965c10083fa3d929bbb3b2bf8607a6001a85b9f157540a5ee0"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel2000000000000000000000000:A:1",
+          "valueHash": "df11ef6c0ee80607f15a3e10a60b670be98a3c4b19bdeaaf7ead7540427cc6e5"
+        },
+        {
+          "namespace": "tradeHistory",
+          "key": "channel-transfer::86b9992a4c5a208c0abae00dfb27d6e7a63c8b62830c674aa055eabaaf5e61ef",
+          "valueHash": "adab1d050eb94208cfde11fb20feb788099f4e6304ae66c73b78a6d1fe4d1e56"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000022",
+          "valueHash": "7f5ba7f156a5079ff0c4b5d0d851bfb2dd32ee7cc65abc7b49fbbea73ca4b5c2"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:22",
+          "valueHash": "7f5ba7f156a5079ff0c4b5d0d851bfb2dd32ee7cc65abc7b49fbbea73ca4b5c2"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "8c1b3c9a51951dcb440ee92a3c3c8ea1b62a5abd6e829c2976ee63b951fb14a5"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "3bfcb7e81414f752ac83bce8cf43d84dfd51d6440e9599b668d85b6fb9e9b9f0",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "9d1dc33bfda4de5daa9a29c797eb04c4d09c771a4ba93b32e5593724db6af2fb",
+        "txType": 15,
+        "block": 132904,
+        "oldStateRoot": "9ffbe7935844754782edf1bd87a3689b86534dcc2b625365daee5a0e99a390f8",
+        "newStateRoot": "4e20c47eb41b561d3a93b5386e19d83a886d16add9986aaca1c6ba4115fce9cf",
+        "payloadHash": "52b9de7617e73ed09dd29781821c7b415c0be4b8335a9bcdf04d0292a9e9a69a",
+        "witnessRoot": "4c59242bdaf12ebbc0292add746ef3a589afe59a27cf5413cf41582dcdce00ac",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "oracles",
+          "key": "2",
+          "valueHash": "e5c1f563a6aed1ffd043382d0e8aff6ddd32bd7ab213852e80723fce0cf2a54a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000023",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:15",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "8c1b3c9a51951dcb440ee92a3c3c8ea1b62a5abd6e829c2976ee63b951fb14a5"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "oracles",
+          "key": "2",
+          "valueHash": "5c2acc1b70c538bf2416f0b0572596d0a533c21ed955638e84222eb5cdef6bd4"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000023",
+          "valueHash": "6c5dbcf26bc37c2aa69dbd988a0704a1271e0dd7705195c61e73c3052efd30ec"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:15",
+          "valueHash": "6c5dbcf26bc37c2aa69dbd988a0704a1271e0dd7705195c61e73c3052efd30ec"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "997a12556982aa2831773345ef49e0570f7d62231a6a93a7f51a54611c129c80"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "dcb5e230e90c15c7186b9f51c978add2a6f1e04a5c8d79f980dd557c8307cc8b",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "002197554ce6ae6b04ca98063719b989f0a8568c0684a59bdc8a3b0c4aa49456",
+        "txType": 23,
+        "block": 132905,
+        "oldStateRoot": "4e20c47eb41b561d3a93b5386e19d83a886d16add9986aaca1c6ba4115fce9cf",
+        "newStateRoot": "9fe795caf4858efdb9282c3b77cd9838d8abf67edff322bf0c955b9e1741a368",
+        "payloadHash": "7ca5fa3310d2d2f98338bf8a3121e0650de03ebbe329290481cc422ac294977e",
+        "witnessRoot": "c2222033b2b9eca0f119edb37b1d24add4ac19746d9b869a6ebdf4e0f3abf438",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:5",
+          "valueHash": "6aec6886bcce81bd84152e1b3fbfea93358dd860c2b11182fceb7ea766adbc3a"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:B:5",
+          "valueHash": "89dcfd9214fabad8d28ec66542ddc60e5e6fbba5aca7dcacf795c78c54c6d1cc"
+        },
+        {
+          "namespace": "contracts",
+          "key": "1",
+          "valueHash": "7b215a63c83474a04aa31e82b86296e1bbe6eccd66cab6714dc7ebaa7f12a433"
+        },
+        {
+          "namespace": "bitvmRoutes",
+          "key": "pnl-route::002197554ce6ae6b04ca98063719b989f0a8568c0684a59bdc8a3b0c4aa49456",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000024",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:23",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "997a12556982aa2831773345ef49e0570f7d62231a6a93a7f51a54611c129c80"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:A:5",
+          "valueHash": "5044604666f00ee3847bef8b2f8697e241d06fd70865c6e970337deeaab8da4a"
+        },
+        {
+          "namespace": "channels",
+          "key": "tb1qtlzkchannel00000000000000000000000000:B:5",
+          "valueHash": "7ac459d22ceb3393202fa4f4ea2c5c6f3eeafae404dc284bf8afa336a5ad26b1"
+        },
+        {
+          "namespace": "contracts",
+          "key": "1",
+          "valueHash": "59de16b5ae250353ee55ebf255c08c053eface41426966deba55abdb8445120d"
+        },
+        {
+          "namespace": "bitvmRoutes",
+          "key": "pnl-route::002197554ce6ae6b04ca98063719b989f0a8568c0684a59bdc8a3b0c4aa49456",
+          "valueHash": "18104fa871aae3e91c0c8a17d87bfd2316c16d8ac470d3e7172956f6e58808a5"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000024",
+          "valueHash": "1e0bdbf751299564de57f7c7148cdd6d25fb058ad9df5d5f08a9c5cdf41ee393"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:23",
+          "valueHash": "1e0bdbf751299564de57f7c7148cdd6d25fb058ad9df5d5f08a9c5cdf41ee393"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "b20f3642ed2eb71564003d0cdb32716b959b026cfd23218e441a9fdd3626300d"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "a893a576ecc91ad29a9be91c8287108956a408e6925628ef2851350ccd06ce67",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "003c1fcc10b3e56aaaa6e75eac847a001a9b20f472a19dfc3919c534bb46903b",
+        "txType": 30,
+        "block": 132906,
+        "oldStateRoot": "9fe795caf4858efdb9282c3b77cd9838d8abf67edff322bf0c955b9e1741a368",
+        "newStateRoot": "9d8d6bb775fac472f396e4820e5b1ac569164a6dd96fad7c91d86ed165ecd057",
+        "payloadHash": "8d63bd0d4c53383f38ffd0528c55577ecb8f8ebebd1a206d39910e8d5401998f",
+        "witnessRoot": "2493b0eb97b85a201b28d0e67c91b3667da74f1123d6e0f6c78c812330c007a2",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "oracles",
+          "key": "1",
+          "valueHash": "deec8082869566f14435cc84eedb423a09e3bde9611acd06e2224ab7b6dcb19b"
+        },
+        {
+          "namespace": "bitvmRoutes",
+          "key": "pnl-route::002197554ce6ae6b04ca98063719b989f0a8568c0684a59bdc8a3b0c4aa49456",
+          "valueHash": "18104fa871aae3e91c0c8a17d87bfd2316c16d8ac470d3e7172956f6e58808a5"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000025",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:30",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "b20f3642ed2eb71564003d0cdb32716b959b026cfd23218e441a9fdd3626300d"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "oracles",
+          "key": "1",
+          "valueHash": "7e97e1ec35d2bce393465fa3aecda57e5fbdd139d7816ac5e35acdc2568e4627"
+        },
+        {
+          "namespace": "bitvmRoutes",
+          "key": "pnl-route::002197554ce6ae6b04ca98063719b989f0a8568c0684a59bdc8a3b0c4aa49456",
+          "valueHash": "ef15cb93c603b57f108c9fb695a35ebae054d6c920c3fc9275e6ede57b7e48bf"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000025",
+          "valueHash": "f2540a5a1e44a0fce40d8a5fc7c9ae20e75a7d0b06d90e394b76bdd144b0c89a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:30",
+          "valueHash": "f2540a5a1e44a0fce40d8a5fc7c9ae20e75a7d0b06d90e394b76bdd144b0c89a"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "ef16b297de761f9621ba0bbe696dc5a571162fb063ca1d712b6ea755b6bae6a3"
+        }
+      ]
+    },
+    {
+      "kind": "tlzk_trace_transition_receipt",
+      "receiptId": "03fbd1512e81d8d7129f9f769bdbb9b81046c29791a3fe916f9c65aace218b63",
+      "receiptCore": {
+        "protocol": "tlzk_trace_transition_receipt_v1",
+        "txid": "a99612eac5e76a6a3f4b0b4cda97c2415f9dd8243e21a2f51190268597223972",
+        "txType": 33,
+        "block": 132907,
+        "oldStateRoot": "9d8d6bb775fac472f396e4820e5b1ac569164a6dd96fad7c91d86ed165ecd057",
+        "newStateRoot": "3d8b04feb708ab332ca3d45a9d7eeb661a0e5c34a5d899ca3ebba24c58e309be",
+        "payloadHash": "8b7f1fbb0ef0356aa43159affa358fdd445aa16669219f29a60f6bf0d679b8e5",
+        "witnessRoot": "441fbaf9e2b0a771c66d866250990af8b24d633640356109d9a92d40d01bc935",
+        "supportLevel": "state_kernel",
+        "economicMutation": true,
+        "valid": true,
+        "reason": ""
+      },
+      "reads": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzktapowner0000000000000000000000000:1",
+          "valueHash": "098b93063e13bcc76000186d787479d9d58a00f9dde9d576c076d234a9c6fe6e"
+        },
+        {
+          "namespace": "coloredCoins",
+          "key": "colored-output::a99612eac5e76a6a3f4b0b4cda97c2415f9dd8243e21a2f51190268597223972:0",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "coloredCoins",
+          "key": "colored::eb75871c9457a5dbc712ad117560f56dc4fd6baa94321b76c06b31bc9bb3b152",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000026",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:33",
+          "valueHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "ef16b297de761f9621ba0bbe696dc5a571162fb063ca1d712b6ea755b6bae6a3"
+        }
+      ],
+      "writes": [
+        {
+          "namespace": "balances",
+          "key": "tb1qtlzktapowner0000000000000000000000000:1",
+          "valueHash": "76a2a782844833674a17bbcb317ba7c1f24f81d048231cbbae87200526f6da3e"
+        },
+        {
+          "namespace": "coloredCoins",
+          "key": "colored-output::a99612eac5e76a6a3f4b0b4cda97c2415f9dd8243e21a2f51190268597223972:0",
+          "valueHash": "f94653a8763c04a1c3a3b1a77322da29492ba68bee376ed2dd45d922d3352c82"
+        },
+        {
+          "namespace": "coloredCoins",
+          "key": "colored::eb75871c9457a5dbc712ad117560f56dc4fd6baa94321b76c06b31bc9bb3b152",
+          "valueHash": "8296ddd108c2ee0344b635f615dec981b46176f9fa541bee9bd42f0e54101517"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "journal:000000000026",
+          "valueHash": "f1edf75ea60c89f64f614bda52d362243656e7061b2a708f27f7b81661d35de8"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "last:33",
+          "valueHash": "f1edf75ea60c89f64f614bda52d362243656e7061b2a708f27f7b81661d35de8"
+        },
+        {
+          "namespace": "protocolReplay",
+          "key": "summary:txCounts",
+          "valueHash": "abf7434bec7f068f9aa48a5fb48f25aa6f50fbb73f58bccce9d9e8040ce0fbae"
+        }
+      ]
+    }
+  ]
+}

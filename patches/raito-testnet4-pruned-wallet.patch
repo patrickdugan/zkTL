@@ -1,0 +1,88 @@
+diff --git a/crates/raito-bitcoin-client/src/lib.rs b/crates/raito-bitcoin-client/src/lib.rs
+index 29c7c0a..38c3dc0 100644
+--- a/crates/raito-bitcoin-client/src/lib.rs
++++ b/crates/raito-bitcoin-client/src/lib.rs
+@@ -10,6 +10,7 @@ use jsonrpsee::core::client::ClientT;
+ use jsonrpsee::core::params::ArrayParams;
+ use jsonrpsee::http_client::{HeaderMap, HeaderValue, HttpClient};
+ use jsonrpsee::rpc_params;
++use serde::Deserialize;
+ use serde::de::DeserializeOwned;
+ use std::time::Duration;
+ use thiserror::Error;
+@@ -46,6 +47,11 @@ pub struct BitcoinClient {
+     backoff: backoff::ExponentialBackoff,
+ }
+ 
++#[derive(Debug, Deserialize)]
++struct WalletTransactionResult {
++    blockhash: Option<BlockHash>,
++}
++
+ impl BitcoinClient {
+     /// Create a new Bitcoin RPC client with default retry settings (exponential backoff)
+     pub fn new(url: String, userpwd: Option<String>) -> Result<Self, BitcoinClientError> {
+@@ -149,6 +155,26 @@ impl BitcoinClient {
+         &self,
+         txid: &Txid,
+     ) -> Result<MerkleBlock, BitcoinClientError> {
++        if let Ok(wallet_tx) = self
++            .request::<WalletTransactionResult>("gettransaction", rpc_params![txid.to_string()])
++            .await
++        {
++            if let Some(block_hash) = wallet_tx.blockhash {
++                let proof = self
++                    .request_decode(
++                        "gettxoutproof",
++                        rpc_params![[txid.to_string()], block_hash.to_string()],
++                    )
++                    .await;
++                if proof.is_ok() {
++                    return proof;
++                }
++                debug!(
++                    "gettxoutproof with wallet blockhash failed for {}, falling back to txindex lookup",
++                    txid
++                );
++            }
++        }
+         self.request_decode("gettxoutproof", rpc_params![[txid.to_string()]])
+             .await
+     }
+diff --git a/crates/raito-bridge-node/src/shutdown.rs b/crates/raito-bridge-node/src/shutdown.rs
+index bc1e1f2..05053e9 100644
+--- a/crates/raito-bridge-node/src/shutdown.rs
++++ b/crates/raito-bridge-node/src/shutdown.rs
+@@ -1,9 +1,8 @@
+ //! Graceful shutdown helper.
+ 
+-use tokio::{
+-    signal::unix::{signal, SignalKind},
+-    sync::broadcast,
+-};
++#[cfg(unix)]
++use tokio::signal::unix::{signal, SignalKind};
++use tokio::sync::broadcast;
+ use tracing::info;
+ 
+ /// Manages graceful shutdown by listening for SIGTERM and SIGINT signals
+@@ -24,6 +23,7 @@ impl Shutdown {
+         self.tx_shutdown.subscribe()
+     }
+ 
++    #[cfg(unix)]
+     pub async fn run(&self) -> Result<(), ()> {
+         let mut sigterm = signal(SignalKind::terminate()).unwrap();
+         let mut sigint = signal(SignalKind::interrupt()).unwrap();
+@@ -35,4 +35,11 @@ impl Shutdown {
+ 
+         self.tx_shutdown.send(()).map(|_| ()).map_err(|_| ())
+     }
++
++    #[cfg(windows)]
++    pub async fn run(&self) -> Result<(), ()> {
++        tokio::signal::ctrl_c().await.map_err(|_| ())?;
++        info!("Received CTRL-C, initiating shutdown...");
++        self.tx_shutdown.send(()).map(|_| ()).map_err(|_| ())
++    }
+ }
