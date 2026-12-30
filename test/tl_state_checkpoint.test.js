@@ -134,3 +134,17 @@ test('TL bootstrap checkpoint rejects tampered state roots', () => {
   assert.strictEqual(result.ok, false);
   assert.strictEqual(result.reason, 'batch final state root does not match snapshot');
 });
+
+test('aggregated batch checkpoint rejects forged finalStateRoot even with recomputed batchId', () => {
+  const { verifyAggregatedBatchCheckpoint } = require('../src/state_checkpoint');
+  const { hashCanonical } = require('../src/hash_utils');
+  const batch = buildFixtureBatch();
+  assert.strictEqual(verifyAggregatedBatchCheckpoint(batch).ok, true);
+
+  const forged = JSON.parse(JSON.stringify(batch));
+  forged.batchCore.finalStateRoot = 'forged-final-root';
+  forged.batchId = hashCanonical(forged.batchCore);
+  const res = verifyAggregatedBatchCheckpoint(forged);
+  assert.strictEqual(res.ok, false);
+  assert.strictEqual(res.reason, 'batch final state root mismatch');
+});

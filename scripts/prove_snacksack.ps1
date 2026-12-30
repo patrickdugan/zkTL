@@ -13,6 +13,15 @@ $ErrorActionPreference = "Stop"
 if (-not $RemoteUser -or $RemoteUser.Trim() -eq "") {
     $RemoteUser = "snacksack"
 }
+if ($RemoteUser -notmatch '^[A-Za-z0-9._-]+$') {
+    throw "Invalid RemoteUser: $RemoteUser"
+}
+if ($RemoteHost -notmatch '^[A-Za-z0-9._:-]+$') {
+    throw "Invalid RemoteHost: $RemoteHost"
+}
+if ($RemoteDir -notmatch '^/[A-Za-z0-9._/-]+$' -or $RemoteDir -match '(^|/)\.\.(/|$)') {
+    throw "Invalid RemoteDir: $RemoteDir"
+}
 
 $ResolvedBatch = Resolve-Path -LiteralPath $Batch
 $ResolvedStwoProverScript = $null

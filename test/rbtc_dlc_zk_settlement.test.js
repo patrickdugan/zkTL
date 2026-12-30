@@ -111,3 +111,57 @@ test('rBTC redeem settlement detects wrong observed payout root', () => {
   assert.strictEqual(result.ok, false);
   assert.strictEqual(result.reason, 'observed payout root mismatch');
 });
+
+test('rBTC redeem settlement prevents double-counting a single BTC output across payouts', () => {
+  const fixture = buildFixture();
+  fixture.btcPayoutTx.outputs = [
+    {
+      vout: 0,
+      address: 'tb1qrtbcredeemer0000000000000000000000000',
+      satoshis: 50000
+    }
+  ];
+  fixture.expectedPayouts = [
+    { role: 'leg-1', address: 'tb1qrtbcredeemer0000000000000000000000000', sats: 50000 },
+    { role: 'leg-2', address: 'tb1qrtbcredeemer0000000000000000000000000', sats: 50000 }
+  ];
+  assert.throws(
+    () => buildRbtcRedeemDlcSettlementBundle(fixture),
+    /missing BTC payout/
+  );
+});
+
+test('rBTC redeem settlement rejects duplicate vouts, mismatched receipt bindings, and bad commitment', () => {
+  const dupFixture = buildFixture();
+  dupFixture.btcPayoutTx.outputs = [
+    { vout: 0, address: 'tb1qrtbcredeemer0000000000000000000000000', satoshis: 50000 },
+    { vout: 0, address: 'tb1qrtbcredeemer0000000000000000000000000', satoshis: 50000 }
+  ];
+  assert.throws(() => buildRbtcRedeemDlcSettlementBundle(dupFixture), /duplicate btc output vout/);
+
+  const { hashCanonical } = require('../src/hash_utils');
+  const bundle = buildRbtcRedeemDlcSettlementBundle(buildFixture());
+
+  const badReceipt = JSON.parse(JSON.stringify(bundle));
+  badReceipt.receipt.receiptCore.publicInputHash = sha256Hex('forged-pi');
+  badReceipt.receipt.receiptId = hashCanonical(badReceipt.receipt.receiptCore);
+  badReceipt.bundleCore.receiptId = badReceipt.receipt.receiptId;
+  badReceipt.bundleId = hashCanonical(badReceipt.bundleCore);
+  assert.strictEqual(verifyRbtcRedeemDlcSettlementBundle(badReceipt).ok, false);
+
+  const badCommit = JSON.parse(JSON.stringify(bundle));
+  badCommit.claim.claimCore.publicInputs.proofBindingCommitment = sha256Hex('forged-commit');
+  badCommit.claim.claimId = hashCanonical(badCommit.claim.claimCore);
+  badCommit.receipt.receiptCore.claimId = badCommit.claim.claimId;
+  badCommit.receipt.receiptCore.publicInputHash = hashCanonical(badCommit.claim.claimCore.publicInputs);
+  badCommit.receipt.receiptId = hashCanonical(badCommit.receipt.receiptCore);
+  badCommit.challenge.challengeCore.claimId = badCommit.claim.claimId;
+  badCommit.challenge.challengeId = hashCanonical(badCommit.challenge.challengeCore);
+  badCommit.bundleCore = {
+    claimId: badCommit.claim.claimId,
+    receiptId: badCommit.receipt.receiptId,
+    challengeId: badCommit.challenge.challengeId
+  };
+  badCommit.bundleId = hashCanonical(badCommit.bundleCore);
+  assert.strictEqual(verifyRbtcRedeemDlcSettlementBundle(badCommit).ok, false);
+});

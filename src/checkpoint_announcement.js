@@ -174,6 +174,9 @@ function verifyCheckpointAnnouncement(announcement, {
   if (!announcement.signature || announcement.signature.announcementId !== announcement.announcementId) {
     return { ok: false, reason: 'signature announcement id mismatch' };
   }
+  if (announcement.signature.domain !== CHECKPOINT_ANNOUNCEMENT_DOMAIN) {
+    return { ok: false, reason: 'signature domain mismatch' };
+  }
 
   const core = announcement.announcementCore;
   if (core.protocol !== CHECKPOINT_ANNOUNCEMENT_PROTOCOL) {
@@ -197,8 +200,18 @@ function verifyCheckpointAnnouncement(announcement, {
       return { ok: false, reason: 'announcement batch id does not match checkpoint' };
     }
   }
-  if (core.expiresAt && new Date(core.expiresAt).getTime() <= now.getTime()) {
-    return { ok: false, reason: 'announcement expired' };
+  const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  if (Number.isNaN(nowMs)) {
+    return { ok: false, reason: 'invalid verification timestamp' };
+  }
+  if (core.expiresAt) {
+    const expiresMs = new Date(core.expiresAt).getTime();
+    if (Number.isNaN(expiresMs)) {
+      return { ok: false, reason: 'invalid announcement expiresAt' };
+    }
+    if (expiresMs <= nowMs) {
+      return { ok: false, reason: 'announcement expired' };
+    }
   }
   if (announcement.signature.algorithm === 'none') {
     return allowUnsigned ? { ok: true, unsigned: true } : { ok: false, reason: 'unsigned announcement' };
@@ -209,14 +222,29 @@ function verifyCheckpointAnnouncement(announcement, {
   if (!core.runner?.publicKeyPem) {
     return { ok: false, reason: 'missing runner public key' };
   }
+  const normalizedPem = normalizePem(core.runner.publicKeyPem);
+  if (core.runner.publicKeySha256 && sha256Hex(normalizedPem) !== core.runner.publicKeySha256) {
+    return { ok: false, reason: 'runner public key sha256 mismatch' };
+  }
+  const sigBase64 = String(announcement.signature.signatureBase64 || '');
+  const sigBytes = Buffer.from(sigBase64, 'base64');
+  if (sigBytes.length !== 64) {
+    return { ok: false, reason: 'invalid ed25519 signature length' };
+  }
 
   let verified = false;
+  let signerKeyFingerprint = '';
   try {
+    const keyObj = crypto.createPublicKey(normalizedPem);
+    if (keyObj.asymmetricKeyType !== 'ed25519') {
+      return { ok: false, reason: 'runner public key is not ed25519' };
+    }
+    signerKeyFingerprint = sha256Hex(keyObj.export({ format: 'der', type: 'spki' }));
     verified = crypto.verify(
       null,
       signingPayloadForAnnouncementId(announcement.announcementId),
-      normalizePem(core.runner.publicKeyPem),
-      Buffer.from(String(announcement.signature.signatureBase64 || ''), 'base64')
+      keyObj,
+      sigBytes
     );
   } catch (e) {
     return { ok: false, reason: `signature verification error: ${e.message}` };
@@ -224,7 +252,7 @@ function verifyCheckpointAnnouncement(announcement, {
   if (!verified) {
     return { ok: false, reason: 'signature verification failed' };
   }
-  return { ok: true };
+  return { ok: true, signerKeyFingerprint };
 }
 
 function buildCheckpointAnnouncementSet({ announcements = [], requiredSignatureCount = 1 } = {}) {
@@ -251,26 +279,45 @@ function verifyCheckpointAnnouncementSet(set, options = {}) {
   if (!set.setCore || set.announcementSetId !== hashCanonical(set.setCore)) {
     return { ok: false, reason: 'announcement set id mismatch' };
   }
-  const announcements = set.announcements || [];
-  const ids = announcements.map(announcement => announcement.announcementId);
+  if (set.setCore.protocol !== 'tlzk_checkpoint_announcement_set_v1') {
+    return { ok: false, reason: 'wrong announcement set protocol' };
+  }
+  const required = set.setCore.requiredSignatureCount;
+  if (!Number.isSafeInteger(required) || required < 1) {
+    return { ok: false, reason: 'invalid required signature count' };
+  }
+  if (!Array.isArray(set.announcements)) {
+    return { ok: false, reason: 'announcement set missing announcements array' };
+  }
+  const announcements = set.announcements;
+  const ids = announcements.map(announcement => announcement?.announcementId);
   if (hashCanonical(ids) !== hashCanonical(set.setCore.announcementIds || [])) {
     return { ok: false, reason: 'announcement set ids mismatch' };
   }
-  const checkpointIds = [...new Set(announcements.map(announcement => announcement.announcementCore?.checkpointId || ''))];
-  if (checkpointIds.length !== 1 || checkpointIds[0] !== set.setCore.checkpointId) {
+  if (new Set(ids).size !== ids.length) {
+    return { ok: false, reason: 'announcement set contains duplicate announcement ids' };
+  }
+  const checkpointIds = [...new Set(announcements.map(announcement => announcement?.announcementCore?.checkpointId || ''))];
+  if (checkpointIds.length !== 1 || !checkpointIds[0] || checkpointIds[0] !== set.setCore.checkpointId) {
     return { ok: false, reason: 'announcement set mixes checkpoint ids' };
   }
-  const validAnnouncements = announcements
-    .map(announcement => verifyCheckpointAnnouncement(announcement, options))
-    .filter(result => result.ok);
-  if (validAnnouncements.length < Number(set.setCore.requiredSignatureCount || 1)) {
+  const uniqueSigners = new Set();
+  for (const announcement of announcements) {
+    const result = verifyCheckpointAnnouncement(announcement, options);
+    if (!result.ok) continue;
+    const signerId = result.signerKeyFingerprint
+      ? `ed25519:${result.signerKeyFingerprint}`
+      : `unsigned:${announcement.announcementCore?.runner?.id || announcement.announcementId}`;
+    uniqueSigners.add(signerId);
+  }
+  if (uniqueSigners.size < required) {
     return {
       ok: false,
       reason: 'not enough valid checkpoint announcements',
-      validSignatureCount: validAnnouncements.length
+      validSignatureCount: uniqueSigners.size
     };
   }
-  return { ok: true, validSignatureCount: validAnnouncements.length };
+  return { ok: true, validSignatureCount: uniqueSigners.size };
 }
 
 module.exports = {

@@ -129,22 +129,48 @@ function verifyAggregatedBatchCheckpoint(batch) {
   if (!batch || batch.kind !== 'tlzk_aggregated_batch_checkpoint') {
     return { ok: false, reason: 'wrong batch kind' };
   }
-  if (batch.batchId !== hashCanonical(batch.batchCore)) {
+  if (!batch.batchCore || batch.batchId !== hashCanonical(batch.batchCore)) {
     return { ok: false, reason: 'batch id mismatch' };
   }
-  const receipts = batch.transitionReceipts || [];
+  if (batch.batchCore.protocol !== 'tlzk_aggregated_batch_checkpoint_v1') {
+    return { ok: false, reason: 'wrong batch protocol' };
+  }
+  if (
+    !Number.isSafeInteger(batch.batchCore.startHeight) ||
+    !Number.isSafeInteger(batch.batchCore.endHeight) ||
+    batch.batchCore.startHeight < 0 ||
+    batch.batchCore.endHeight < batch.batchCore.startHeight
+  ) {
+    return { ok: false, reason: 'invalid batch height range' };
+  }
+  if (!Array.isArray(batch.transitionReceipts)) {
+    return { ok: false, reason: 'missing transition receipts array' };
+  }
+  const receipts = batch.transitionReceipts;
   for (let i = 0; i < receipts.length; i += 1) {
     const receipt = receipts[i];
-    if (receipt.receiptId !== hashCanonical(receipt.receiptCore)) {
+    if (!receipt || !receipt.receiptCore || receipt.receiptId !== hashCanonical(receipt.receiptCore)) {
       return { ok: false, reason: `receipt id mismatch at ${i}` };
     }
     if (i > 0 && receipts[i - 1].receiptCore.newStateRoot !== receipt.receiptCore.oldStateRoot) {
       return { ok: false, reason: `state root chain break at ${i}` };
     }
   }
-  const rebuiltRoot = hashCanonical(receipts.map(receipt => receipt.receiptId));
+  const receiptIds = receipts.map(receipt => receipt.receiptId);
+  if (hashCanonical(receiptIds) !== hashCanonical(batch.batchCore.receiptIds || [])) {
+    return { ok: false, reason: 'batch receipt ids mismatch' };
+  }
+  const rebuiltRoot = hashCanonical(receiptIds);
   if (rebuiltRoot !== batch.batchCore.transitionRoot) {
     return { ok: false, reason: 'transition root mismatch' };
+  }
+  const expectedFirstRoot = receipts[0]?.receiptCore.oldStateRoot || '';
+  const expectedFinalRoot = receipts[receipts.length - 1]?.receiptCore.newStateRoot || '';
+  if (batch.batchCore.firstStateRoot !== expectedFirstRoot) {
+    return { ok: false, reason: 'batch first state root mismatch' };
+  }
+  if (batch.batchCore.finalStateRoot !== expectedFinalRoot) {
+    return { ok: false, reason: 'batch final state root mismatch' };
   }
   return { ok: true };
 }
@@ -344,10 +370,21 @@ function verifyTlStateBootstrapCheckpoint(checkpoint) {
   if (!checkpoint.checkpointCore || checkpoint.checkpointId !== hashCanonical(checkpoint.checkpointCore)) {
     return { ok: false, reason: 'checkpoint id mismatch' };
   }
+  if (checkpoint.checkpointCore.protocol !== 'tlzk_tl_state_bootstrap_checkpoint_v1') {
+    return { ok: false, reason: 'wrong bootstrap checkpoint protocol' };
+  }
 
   const { snapshot = {}, batchBinding = {}, proofBinding = {}, txindexBinding = {} } = checkpoint.checkpointCore;
   if (!snapshot.stateRoot) {
     return { ok: false, reason: 'missing snapshot state root' };
+  }
+  if (Array.isArray(snapshot.namespaceRoots)) {
+    if (snapshot.namespaceCount !== snapshot.namespaceRoots.length) {
+      return { ok: false, reason: 'snapshot namespace count mismatch' };
+    }
+    if (snapshot.namespaceRoot && snapshot.namespaceRoot !== hashCanonical(snapshot.namespaceRoots)) {
+      return { ok: false, reason: 'snapshot namespace root mismatch' };
+    }
   }
   if (batchBinding.finalStateRoot && batchBinding.finalStateRoot !== snapshot.stateRoot) {
     return { ok: false, reason: 'batch final state root does not match snapshot' };
@@ -368,7 +405,18 @@ function verifyTlStateBootstrapCheckpoint(checkpoint) {
   if (proofBinding.receiptCount && batchBinding.receiptCount && proofBinding.receiptCount !== batchBinding.receiptCount) {
     return { ok: false, reason: 'proof receipt count does not match batch binding' };
   }
-  if (txindexBinding.bitcoinProofReadyCount > txindexBinding.claimCount) {
+  if (
+    Number(proofBinding.validReceiptCount || 0) < 0 ||
+    Number(proofBinding.receiptCount || 0) < 0 ||
+    (proofBinding.receiptCount !== undefined && Number(proofBinding.validReceiptCount || 0) > Number(proofBinding.receiptCount || 0))
+  ) {
+    return { ok: false, reason: 'proof valid receipt count exceeds receipt count' };
+  }
+  if (
+    Number(txindexBinding.bitcoinProofReadyCount || 0) < 0 ||
+    Number(txindexBinding.claimCount || 0) < 0 ||
+    txindexBinding.bitcoinProofReadyCount > txindexBinding.claimCount
+  ) {
     return { ok: false, reason: 'txindex proof-ready count exceeds claim count' };
   }
   return { ok: true };

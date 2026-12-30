@@ -358,13 +358,13 @@ function decodeTradeLayerTx2SendPayload(payloadText) {
     if (sendAllPart !== '0' && sendAllPart !== 'false') {
       throw new Error('tx2 sendAll replay is not supported by this bounded kernel');
     }
-    propertyId = Number(propertyPart);
+    propertyId = normalizePositiveInteger(propertyPart, 'propertyId');
     amountUnits = normalizeAmountUnits(amountPart || '0', 'amountUnits');
     recipient = recipientPart;
   } else {
     const [propertyPart, amountPart, ...recipientParts] = body.split(',');
-    propertyId = parseInt(propertyPart, 36);
-    amountUnits = BigInt(parseInt(amountPart || '0', 36));
+    propertyId = parseBase36SafeInteger(propertyPart || '', 'propertyId');
+    amountUnits = parseBase36BigInt(amountPart || '', 'amountUnits');
     recipient = recipientParts.join(',');
   }
 
@@ -2175,17 +2175,35 @@ function verifyRaitoOpReturnInclusionReceipt(receipt) {
   if (!receipt || receipt.kind !== 'tlzk_raito_op_return_inclusion_receipt') {
     return { ok: false, reason: 'wrong receipt kind' };
   }
-  if (receipt.receiptId !== hashCanonical(receipt.receiptCore)) {
+  if (!receipt.receiptCore || receipt.receiptId !== hashCanonical(receipt.receiptCore)) {
     return { ok: false, reason: 'receipt id mismatch' };
   }
-  if (sha256Hex(receipt.payloadText) !== receipt.receiptCore.payloadHash) {
+  const core = receipt.receiptCore;
+  if (core.protocol !== 'tlzk_raito_op_return_inclusion_receipt') {
+    return { ok: false, reason: 'wrong receipt protocol' };
+  }
+  if (sha256Hex(receipt.payloadText) !== core.payloadHash) {
     return { ok: false, reason: 'payload hash mismatch' };
   }
-  if (buildOpReturnScriptHex(receipt.payloadText).toLowerCase() !== receipt.receiptCore.opReturnScriptHex) {
+  if (buildOpReturnScriptHex(receipt.payloadText).toLowerCase() !== core.opReturnScriptHex) {
     return { ok: false, reason: 'OP_RETURN script mismatch' };
   }
-  if (sha256Hex(receipt.receiptCore.opReturnScriptHex) !== receipt.receiptCore.opReturnScriptHash) {
+  if (sha256Hex(core.opReturnScriptHex) !== core.opReturnScriptHash) {
     return { ok: false, reason: 'OP_RETURN script hash mismatch' };
+  }
+  const pi = core.publicInputs;
+  if (
+    !pi ||
+    typeof pi !== 'object' ||
+    pi.block_hash !== core.blockHash ||
+    pi.txid !== core.txid ||
+    pi.vout !== core.vout ||
+    pi.payload_hash !== core.payloadHash ||
+    pi.op_return_script_hash !== core.opReturnScriptHash ||
+    pi.tx_merkle_root !== core.txMerkleRoot ||
+    pi.header_chain_commitment !== core.headerChainCommitment
+  ) {
+    return { ok: false, reason: 'receipt publicInputs mismatch' };
   }
   return { ok: true };
 }
@@ -5279,8 +5297,14 @@ function applyTradeLayerChannelPnlTransition(inputState, tx = {}) {
   if (!property || property.active === false) throw new Error(`property ${propertyId} is not active`);
 
   const deviationBps = priceDeviationBps(contract.lastScaledPrice, decoded.scaledMarkPrice);
-  const maxDeviationBps = Number(tx.maxDeviationBps ?? contract.maxDeviationBps ?? 500);
-  if (deviationBps > maxDeviationBps) {
+  const configuredContractMaxBps = normalizeNonNegativeInteger(contract.maxDeviationBps ?? 500, 'contract.maxDeviationBps');
+  const maxDeviationBps = tx.maxDeviationBps !== undefined
+    ? normalizeNonNegativeInteger(tx.maxDeviationBps, 'tx.maxDeviationBps')
+    : configuredContractMaxBps;
+  if (maxDeviationBps > configuredContractMaxBps) {
+    throw new Error(`tx23 maxDeviationBps ${maxDeviationBps} exceeds contract limit ${configuredContractMaxBps}`);
+  }
+  if (!Number.isFinite(deviationBps) || deviationBps > maxDeviationBps) {
     throw new Error(`tx23 mark price deviation ${deviationBps} bps exceeds ${maxDeviationBps} bps`);
   }
 
@@ -5984,9 +6008,15 @@ function applyTradeLayerOraclePublishTransition(inputState, tx = {}) {
     throw new Error('wrong designated oracle publisher');
   }
 
-  const maxDeviationBps = Number(tx.maxDeviationBps ?? oracle.maxDeviationBps ?? 500);
+  const configuredOracleMaxBps = normalizeNonNegativeInteger(oracle.maxDeviationBps ?? 500, 'oracle.maxDeviationBps');
+  const maxDeviationBps = tx.maxDeviationBps !== undefined
+    ? normalizeNonNegativeInteger(tx.maxDeviationBps, 'tx.maxDeviationBps')
+    : configuredOracleMaxBps;
+  if (maxDeviationBps > configuredOracleMaxBps) {
+    throw new Error(`oracle tx maxDeviationBps ${maxDeviationBps} exceeds oracle limit ${configuredOracleMaxBps}`);
+  }
   const deviationBps = priceDeviationBps(oracle.lastScaledPrice, decoded.scaledPrice);
-  if (deviationBps > maxDeviationBps) {
+  if (!Number.isFinite(deviationBps) || deviationBps > maxDeviationBps) {
     throw new Error(`oracle price deviation ${deviationBps} bps exceeds ${maxDeviationBps} bps`);
   }
 

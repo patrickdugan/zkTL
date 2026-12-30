@@ -127,3 +127,20 @@ test('tx34 rejects tampered signed L1 tx hex', () => {
     /invalid ZK consensus envelope/
   );
 });
+
+test('ZK consensus envelope rejects wrong verifierResult protocol and non-canonical movements', () => {
+  const { hashCanonical } = require('../src/hash_utils');
+  const { envelope } = buildFixture();
+
+  const badProto = JSON.parse(JSON.stringify(envelope));
+  badProto.verifierResult.resultCore.protocol = 'forged-protocol';
+  badProto.verifierResult.resultId = hashCanonical(badProto.verifierResult.resultCore);
+  assert.strictEqual(verifyZkConsensusEnvelope(badProto).ok, false);
+
+  const nonCanonical = JSON.parse(JSON.stringify(envelope));
+  nonCanonical.envelopeCore.movements[0].extra = 'injected';
+  nonCanonical.envelopeId = hashCanonical(nonCanonical.envelopeCore);
+  nonCanonical.verifierResult.resultCore.envelopeId = nonCanonical.envelopeId;
+  nonCanonical.verifierResult.resultId = hashCanonical(nonCanonical.verifierResult.resultCore);
+  assert.strictEqual(verifyZkConsensusEnvelope(nonCanonical).ok, false);
+});
