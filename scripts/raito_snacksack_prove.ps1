@@ -17,9 +17,33 @@ $ErrorActionPreference = "Stop"
 if (-not $RemoteUser -or $RemoteUser.Trim() -eq "") {
     $RemoteUser = "snacksack"
 }
+if ($RemoteUser -notmatch '^[A-Za-z0-9._-]+$') {
+    throw "Invalid RemoteUser: $RemoteUser"
+}
+if ($RemoteHost -notmatch '^[A-Za-z0-9._:-]+$') {
+    throw "Invalid RemoteHost: $RemoteHost"
+}
+if ($RemoteDir -notmatch '^/[A-Za-z0-9._/-]+$' -or $RemoteDir -match '(^|/)\.\.(/|$)') {
+    throw "Invalid RemoteDir: $RemoteDir"
+}
+if ($RaitoRepoUrl -notmatch '^https?://[A-Za-z0-9._/:@+-]+$') {
+    throw "Invalid RaitoRepoUrl: $RaitoRepoUrl"
+}
+if ($RaitoRef -notmatch '^[A-Za-z0-9._/-]+$' -or $RaitoRef -match '(^|/)\.\.(/|$)') {
+    throw "Invalid RaitoRef: $RaitoRef"
+}
+if ($RuintVersion -notmatch '^[0-9A-Za-z.+-]+$') {
+    throw "Invalid RuintVersion: $RuintVersion"
+}
+if ($TotalBlocks -lt 1 -or $StepSize -lt 1) {
+    throw "TotalBlocks and StepSize must be >= 1"
+}
 
 if (-not $BridgeUrl -or $BridgeUrl.Trim() -eq "") {
     throw "Set RAITO_TESTNET4_BRIDGE_URL to a bridge URL reachable from snacksack, e.g. http://<your-tailscale-ip>:5000"
+}
+if ($BridgeUrl -notmatch '^https?://[^\s''"`$\\;|&<>]+$') {
+    throw "Invalid BridgeUrl: $BridgeUrl"
 }
 
 $Target = "${RemoteUser}@${RemoteHost}"
@@ -55,11 +79,20 @@ $EncodedBridgeUrl = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($Br
 $RemoteScript = @"
 set -euo pipefail
 cd "$RemoteRunDir"
+BRIDGE_URL=`$(printf '%s' "$EncodedBridgeUrl" | base64 -d)
 started_at=`$(date -u +%Y-%m-%dT%H:%M:%SZ)
-printf '{"kind":"tlzk_snacksack_raito_run","runId":"$RunId","bridgeUrl":"$BridgeUrl","startedAt":"%s"}\n' "`$started_at" > run-start.json
+python3 - "$RunId" "`$BRIDGE_URL" "`$started_at" <<'PY' > run-start.json
+import json, sys
+print(json.dumps({
+    "kind": "tlzk_snacksack_raito_run",
+    "runId": sys.argv[1],
+    "bridgeUrl": sys.argv[2],
+    "startedAt": sys.argv[3],
+}))
+PY
 free -h | tee memory-before.log
 if [ ! -d "$RemoteRepo/.git" ]; then
-  git clone "$RaitoRepoUrl" "$RemoteRepo"
+  git clone -- "$RaitoRepoUrl" "$RemoteRepo"
 fi
 cd "$RemoteRepo"
 git fetch --all --tags --prune
@@ -74,7 +107,6 @@ if [ -f "$RemotePatch" ]; then
 fi
 cargo update -p ruint --precise "$RuintVersion"
 cargo build -p raito-assumevalid 2>&1 | tee "$RemoteRunDir/build.log"
-BRIDGE_URL=`$(printf '%s' "$EncodedBridgeUrl" | base64 -d)
 mkdir -p "$RemoteProofs"
 /usr/bin/time -v cargo run -p raito-assumevalid -- --bridge-url "`$BRIDGE_URL" --log-level info prove --total-blocks $TotalBlocks --step-size $StepSize --output-dir "$RemoteProofs" --keep-temp-files > "$RemoteRunDir/prove.log" 2> "$RemoteRunDir/time.log"
 cd "$RemoteRunDir"

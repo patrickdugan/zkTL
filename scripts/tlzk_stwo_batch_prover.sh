@@ -50,37 +50,19 @@ pub struct TlzkBatchClaim {
     pub final_root_lo: u128,
     pub receipt_count: u32,
     pub valid_receipt_count: u32,
-    pub binding_commitment: felt252,
 }
 
 #[derive(Copy, Drop, Serde)]
 pub struct TlzkBatchOutput {
     pub ok: felt252,
+    pub batch_id_hi: u128,
+    pub batch_id_lo: u128,
+    pub transition_root_hi: u128,
+    pub transition_root_lo: u128,
+    pub final_root_hi: u128,
+    pub final_root_lo: u128,
     pub receipt_count: u32,
     pub valid_receipt_count: u32,
-    pub binding_commitment: felt252,
-}
-
-fn mix(left: felt252, right: felt252) -> felt252 {
-    left * 31 + right * 17 + 7
-}
-
-fn mix_limbs(hi: u128, lo: u128) -> felt252 {
-    let hi_felt: felt252 = hi.into();
-    let lo_felt: felt252 = lo.into();
-    mix(hi_felt, lo_felt)
-}
-
-pub fn compute_batch_binding(claim: @TlzkBatchClaim) -> felt252 {
-    let batch_id = mix_limbs(*claim.batch_id_hi, *claim.batch_id_lo);
-    let transition_root = mix_limbs(*claim.transition_root_hi, *claim.transition_root_lo);
-    let final_root = mix_limbs(*claim.final_root_hi, *claim.final_root_lo);
-    let receipt_count: felt252 = (*claim.receipt_count).into();
-    let valid_receipt_count: felt252 = (*claim.valid_receipt_count).into();
-
-    let roots = mix(batch_id, transition_root);
-    let counts = mix(receipt_count, valid_receipt_count);
-    mix(mix(roots, final_root), counts)
 }
 
 #[executable]
@@ -88,24 +70,28 @@ fn main(claim: TlzkBatchClaim) -> TlzkBatchOutput {
     assert(claim.receipt_count > 0, 'empty batch');
     assert(claim.valid_receipt_count <= claim.receipt_count, 'bad count');
 
-    let expected_binding = compute_batch_binding(@claim);
-    assert(claim.binding_commitment == expected_binding, 'bad binding');
-
+    // Expose every 128-bit limb of all three 256-bit roots directly in the STARK public output
+    // rather than compressing them with a non-cryptographic linear affine function.
     TlzkBatchOutput {
         ok: 1,
+        batch_id_hi: claim.batch_id_hi,
+        batch_id_lo: claim.batch_id_lo,
+        transition_root_hi: claim.transition_root_hi,
+        transition_root_lo: claim.transition_root_lo,
+        final_root_hi: claim.final_root_hi,
+        final_root_lo: claim.final_root_lo,
         receipt_count: claim.receipt_count,
         valid_receipt_count: claim.valid_receipt_count,
-        binding_commitment: expected_binding,
     }
 }
 CAIRO
 
 python3 - "$BATCH_PATH" "$WORK_DIR" <<'PY'
+import hashlib
 import json
 import pathlib
+import struct
 import sys
-
-FIELD = 2**251 + 17 * 2**192 + 1
 
 def require_hex32(value, field):
     text = str(value or "").lower().removeprefix("0x")
@@ -116,12 +102,6 @@ def require_hex32(value, field):
 
 def limbs(hex32):
     return int(hex32[:32], 16), int(hex32[32:], 16)
-
-def mix(left, right):
-    return (left * 31 + right * 17 + 7) % FIELD
-
-def mix_limbs(hi, lo):
-    return mix(hi, lo)
 
 batch_path = pathlib.Path(sys.argv[1])
 work_dir = pathlib.Path(sys.argv[2])
@@ -134,16 +114,21 @@ transition_root = require_hex32(core.get("transitionRoot"), "batchCore.transitio
 final_root = require_hex32(core.get("finalStateRoot"), "batchCore.finalStateRoot")
 receipt_count = len(receipts)
 valid_receipt_count = sum(1 for receipt in receipts if receipt.get("receiptCore", {}).get("valid") is not False)
+if receipt_count <= 0 or valid_receipt_count > receipt_count:
+    raise SystemExit(f"invalid receipt counts: {valid_receipt_count}/{receipt_count}")
 
 batch_hi, batch_lo = limbs(batch_id)
 transition_hi, transition_lo = limbs(transition_root)
 final_hi, final_lo = limbs(final_root)
-batch_felt = mix_limbs(batch_hi, batch_lo)
-transition_felt = mix_limbs(transition_hi, transition_lo)
-final_felt = mix_limbs(final_hi, final_lo)
-roots = mix(batch_felt, transition_felt)
-counts = mix(receipt_count, valid_receipt_count)
-binding = mix(mix(roots, final_felt), counts)
+
+binding_preimage = (
+    b"tlzk-stwo-batch-binding-v2"
+    + bytes.fromhex(batch_id)
+    + bytes.fromhex(transition_root)
+    + bytes.fromhex(final_root)
+    + struct.pack(">II", receipt_count, valid_receipt_count)
+)
+binding_sha256 = hashlib.sha256(binding_preimage).hexdigest()
 
 args = [
     hex(batch_hi),
@@ -154,7 +139,6 @@ args = [
     hex(final_lo),
     hex(receipt_count),
     hex(valid_receipt_count),
-    hex(binding),
 ]
 claim = {
     "kind": "tlzk_stwo_batch_binding_claim",
@@ -163,8 +147,8 @@ claim = {
     "finalStateRoot": final_root,
     "receiptCount": receipt_count,
     "validReceiptCount": valid_receipt_count,
-    "bindingCommitment": hex(binding),
-    "field": "cairo_felt252",
+    "bindingCommitment": binding_sha256,
+    "field": "sha256_public_limbs",
 }
 (work_dir / "args.json").write_text(json.dumps(args, indent=2) + "\n", encoding="utf-8")
 (work_dir / "claim.json").write_text(json.dumps(claim, indent=2) + "\n", encoding="utf-8")

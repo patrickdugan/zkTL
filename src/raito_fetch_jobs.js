@@ -46,9 +46,36 @@ function parseArgs(argv) {
   return out;
 }
 
+function sanitizePsControlChars(value, fieldName) {
+  const text = String(value ?? '');
+  if (/[\r\n\0]/.test(text)) {
+    throw new Error(`${fieldName} must not contain control characters or newlines`);
+  }
+  return text;
+}
+
+function psSingleQuote(value, fieldName = 'value') {
+  const text = sanitizePsControlChars(value, fieldName);
+  return `'${text.replace(/'/g, "''")}'`;
+}
+
+function psArgToken(value, fieldName = 'cargoArg') {
+  const text = sanitizePsControlChars(value, fieldName);
+  if (/^[A-Za-z0-9._:/\\-]+$/.test(text)) return text;
+  return psSingleQuote(text, fieldName);
+}
+
 function proofPathForClaim(claim) {
+  const sequence = Number(claim.sequence);
+  if (!Number.isSafeInteger(sequence) || sequence < 0) {
+    throw new Error(`invalid claim sequence: ${claim.sequence}`);
+  }
+  const txid = String(claim.txid || '').trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(txid)) {
+    throw new Error(`invalid claim txid: ${claim.txid}`);
+  }
   const label = String(claim.label || `tx${claim.txType}`).replace(/[^a-z0-9_-]/gi, '_').toLowerCase();
-  return path.join('artifacts', 'raito_spv_proofs', `${String(claim.sequence).padStart(2, '0')}_${label}_${claim.txid}.bin.bz2`);
+  return path.join('artifacts', 'raito_spv_proofs', `${String(sequence).padStart(2, '0')}_${label}_${txid}.bin.bz2`);
 }
 
 function buildRaitoFetchJobs(manifest, options = {}) {
@@ -116,23 +143,26 @@ function buildPowerShellRunner(jobSet, options = {}) {
   const raitoRepo = jobSet.jobCore.raitoRepo;
   const lines = [
     '$ErrorActionPreference = "Stop"',
-    `$RaitoRepo = ${JSON.stringify(raitoRepo)}`,
-    `$CookiePath = Join-Path ${JSON.stringify(path.join(datadir, 'testnet4'))} ".cookie"`,
-    'if (!(Test-Path $CookiePath)) { throw "Bitcoin Core cookie not found at $CookiePath" }',
-    '$env:USERPWD = Get-Content -Raw $CookiePath',
-    `$env:BITCOIN_RPC = ${JSON.stringify(jobSet.jobCore.bitcoinRpcUrl)}`,
-    `$env:RAITO_BRIDGE_RPC = ${JSON.stringify(jobSet.jobCore.raitoBridgeRpc)}`,
-    `$env:BTCTEST_WALLET = ${JSON.stringify(wallet)}`,
-    'Push-Location $RaitoRepo',
+    `$RaitoRepo = ${psSingleQuote(raitoRepo, 'raitoRepo')}`,
+    `$CookiePath = Join-Path ${psSingleQuote(path.join(datadir, 'testnet4'), 'datadir')} '.cookie'`,
+    'if (!(Test-Path -LiteralPath $CookiePath)) { throw "Bitcoin Core cookie not found at $CookiePath" }',
+    '$env:USERPWD = (Get-Content -Raw -LiteralPath $CookiePath).Trim()',
+    `$env:BITCOIN_RPC = ${psSingleQuote(jobSet.jobCore.bitcoinRpcUrl, 'bitcoinRpcUrl')}`,
+    `$env:RAITO_BRIDGE_RPC = ${psSingleQuote(jobSet.jobCore.raitoBridgeRpc, 'raitoBridgeRpc')}`,
+    `$env:BTCTEST_WALLET = ${psSingleQuote(wallet, 'wallet')}`,
+    'Push-Location -LiteralPath $RaitoRepo',
     'try {'
   ];
   for (const job of jobSet.jobCore.jobs) {
-    lines.push(`  # ${job.sequence}: ${job.label} ${job.txid}`);
+    const safeLabel = sanitizePsControlChars(job.label, 'job.label');
+    const safeTxid = sanitizePsControlChars(job.txid, 'job.txid');
+    const safeStatus = sanitizePsControlChars(job.status, 'job.status');
+    lines.push(`  # ${job.sequence}: ${safeLabel} ${safeTxid}`);
     if (job.status !== 'ready-for-raito-spv-fetch') {
-      lines.push(`  Write-Host "Skipping ${job.sequence} ${job.label}: ${job.status}"`);
+      lines.push(`  Write-Host ${psSingleQuote(`Skipping ${job.sequence} ${safeLabel}: ${safeStatus}`, 'skipMessage')}`);
       continue;
     }
-    lines.push(`  cargo ${job.cargoArgs.map(arg => (/\s/.test(arg) ? JSON.stringify(arg) : arg)).join(' ')}`);
+    lines.push(`  cargo ${job.cargoArgs.map((arg, idx) => psArgToken(arg, `cargoArgs[${idx}]`)).join(' ')}`);
   }
   lines.push('} finally {');
   lines.push('  Pop-Location');

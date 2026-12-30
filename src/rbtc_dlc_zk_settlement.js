@@ -44,9 +44,12 @@ function normalizeBtcOutput(output = {}, index = 0) {
 }
 
 function payoutMatchesOutput(payout, output) {
-  const addressOk = payout.address && output.address && payout.address === output.address;
-  const scriptOk = payout.scriptPubKey && output.scriptPubKey && payout.scriptPubKey === output.scriptPubKey;
-  return (addressOk || scriptOk) && payout.sats === output.sats;
+  if (payout.sats !== output.sats) return false;
+  if (payout.address && output.address && payout.address !== output.address) return false;
+  if (payout.scriptPubKey && output.scriptPubKey && payout.scriptPubKey !== output.scriptPubKey) return false;
+  const addressOk = Boolean(payout.address && output.address && payout.address === output.address);
+  const scriptOk = Boolean(payout.scriptPubKey && output.scriptPubKey && payout.scriptPubKey === output.scriptPubKey);
+  return addressOk || scriptOk;
 }
 
 function sumSats(rows) {
@@ -87,12 +90,23 @@ function buildRbtcRedeemDlcSettlementClaim(options = {}) {
   const btcTx = options.btcPayoutTx || {};
   const btcOutputs = (btcTx.outputs || btcTx.vout || []).map(normalizeBtcOutput);
   if (!btcOutputs.length) throw new Error('btcPayoutTx requires outputs');
+  const seenVouts = new Set();
+  for (const output of btcOutputs) {
+    if (seenVouts.has(output.vout)) {
+      throw new Error(`duplicate btc output vout ${output.vout}`);
+    }
+    seenVouts.add(output.vout);
+  }
   const expectedPayouts = (options.expectedPayouts || []).map(normalizePayout);
   if (!expectedPayouts.length) throw new Error('expectedPayouts are required');
+  const usedOutputIndices = new Set();
   const matchedOutputs = expectedPayouts.map((payout) => {
-    const output = btcOutputs.find(candidate => payoutMatchesOutput(payout, candidate));
-    if (!output) throw new Error(`missing BTC payout for ${payout.address || payout.scriptPubKey}`);
-    return output;
+    const outputIdx = btcOutputs.findIndex(
+      (candidate, idx) => !usedOutputIndices.has(idx) && payoutMatchesOutput(payout, candidate)
+    );
+    if (outputIdx < 0) throw new Error(`missing BTC payout for ${payout.address || payout.scriptPubKey}`);
+    usedOutputIndices.add(outputIdx);
+    return btcOutputs[outputIdx];
   });
 
   const payoutTotal = sumSats(expectedPayouts);
@@ -240,28 +254,127 @@ function buildRbtcRedeemDlcChallenge(claim, options = {}) {
 }
 
 function verifyRbtcRedeemDlcSettlementBundle(bundle) {
-  if (!bundle || bundle.kind !== 'tlzk_rbtc_redeem_dlc_settlement_bundle') {
-    return { ok: false, reason: 'wrong rBTC settlement bundle kind' };
+  try {
+    if (!bundle || bundle.kind !== 'tlzk_rbtc_redeem_dlc_settlement_bundle') {
+      return { ok: false, reason: 'wrong rBTC settlement bundle kind' };
+    }
+    const claim = bundle.claim;
+    if (!claim || claim.kind !== 'tlzk_rbtc_redeem_dlc_settlement_claim') {
+      return { ok: false, reason: 'wrong rBTC settlement claim kind' };
+    }
+    if (!claim.claimCore || claim.claimId !== hashCanonical(claim.claimCore)) {
+      return { ok: false, reason: 'claim id mismatch' };
+    }
+    if (claim.claimCore.protocol !== 'tlzk_rbtc_redeem_dlc_settlement_claim') {
+      return { ok: false, reason: 'wrong rBTC settlement claim protocol' };
+    }
+    const publicInputs = claim.claimCore.publicInputs || {};
+    if (!publicInputs.expectedPayoutRoot || !publicInputs.observedPayoutRoot) {
+      return { ok: false, reason: 'missing payout roots' };
+    }
+    if (publicInputs.expectedPayoutRoot !== publicInputs.observedPayoutRoot) {
+      return { ok: false, reason: 'observed payout root mismatch' };
+    }
+
+    const { proofBindingCommitment, ...unboundPublicInputs } = publicInputs;
+    const expectedBinding = hashCanonical({
+      proofType: claim.claimCore.proofType,
+      cairoProgram: claim.claimCore.cairoProgram,
+      publicInputs: unboundPublicInputs
+    });
+    if (!proofBindingCommitment || proofBindingCommitment !== expectedBinding) {
+      return { ok: false, reason: 'proof binding commitment mismatch' };
+    }
+
+    const redeemAmountUnits = normalizePositiveBigInt(publicInputs.redeemAmountUnits, 'redeemAmountUnits');
+    const scale = normalizePositiveBigInt(publicInputs.btcRedeemScale, 'btcRedeemScale');
+    if (redeemAmountUnits % scale !== 0n) {
+      return { ok: false, reason: 'redeem amount not divisible by btcRedeemScale' };
+    }
+    const totalSats = normalizePositiveBigInt(publicInputs.btcPayoutTotalSats, 'btcPayoutTotalSats');
+    if (totalSats !== redeemAmountUnits / scale) {
+      return { ok: false, reason: 'btc payout total does not match redeemed amount' };
+    }
+
+    if (Array.isArray(claim.expectedPayouts) || Array.isArray(claim.matchedOutputs)) {
+      if (!Array.isArray(claim.expectedPayouts) || !Array.isArray(claim.matchedOutputs)) {
+        return { ok: false, reason: 'incomplete payout arrays in claim' };
+      }
+      if (claim.expectedPayouts.length === 0 || claim.expectedPayouts.length !== claim.matchedOutputs.length) {
+        return { ok: false, reason: 'payout and matched output count mismatch' };
+      }
+      const seenMatchedVouts = new Set();
+      for (let i = 0; i < claim.expectedPayouts.length; i += 1) {
+        const payout = normalizePayout(claim.expectedPayouts[i], i);
+        const output = normalizeBtcOutput(claim.matchedOutputs[i], i);
+        if (seenMatchedVouts.has(output.vout)) {
+          return { ok: false, reason: 'duplicate matched BTC output vout' };
+        }
+        seenMatchedVouts.add(output.vout);
+        if (!payoutMatchesOutput(payout, output)) {
+          return { ok: false, reason: `matched output ${i} does not satisfy expected payout` };
+        }
+      }
+      if (buildPayoutRoot(claim.expectedPayouts) !== publicInputs.expectedPayoutRoot) {
+        return { ok: false, reason: 'expected payout root does not match expectedPayouts' };
+      }
+      if (buildBtcOutputRoot(claim.matchedOutputs) !== publicInputs.btcPayoutOutputRoot) {
+        return { ok: false, reason: 'btc payout output root mismatch' };
+      }
+      if (sumSats(claim.matchedOutputs) !== totalSats) {
+        return { ok: false, reason: 'matched output sum does not match btcPayoutTotalSats' };
+      }
+    }
+
+    const receipt = bundle.receipt;
+    if (!receipt || receipt.kind !== 'tlzk_rbtc_redeem_dlc_settlement_receipt') {
+      return { ok: false, reason: 'wrong rBTC settlement receipt kind' };
+    }
+    if (!receipt.receiptCore || receipt.receiptId !== hashCanonical(receipt.receiptCore)) {
+      return { ok: false, reason: 'receipt id mismatch' };
+    }
+    const rc = receipt.receiptCore;
+    if (rc.protocol !== 'tlzk_rbtc_redeem_dlc_settlement_receipt') {
+      return { ok: false, reason: 'wrong rBTC settlement receipt protocol' };
+    }
+    if (rc.claimId !== claim.claimId) return { ok: false, reason: 'receipt claim mismatch' };
+    if (rc.ok !== true) return { ok: false, reason: 'receipt is not ok' };
+    if (!rc.proofHash || !rc.programHash) return { ok: false, reason: 'receipt missing proof or program hash' };
+    if (rc.proofType !== claim.claimCore.proofType) return { ok: false, reason: 'receipt proof type mismatch' };
+    if (rc.verifierId !== claim.claimCore.verifierId) return { ok: false, reason: 'receipt verifier mismatch' };
+    if (rc.cairoProgram !== claim.claimCore.cairoProgram) return { ok: false, reason: 'receipt cairo program mismatch' };
+    if (rc.publicInputHash !== hashCanonical(claim.claimCore.publicInputs)) {
+      return { ok: false, reason: 'receipt public input hash mismatch' };
+    }
+    if (rc.witnessRoot !== claim.claimCore.witnessRoot) {
+      return { ok: false, reason: 'receipt witness root mismatch' };
+    }
+
+    if (bundle.challenge) {
+      if (bundle.challenge.kind !== 'tlzk_rbtc_redeem_dlc_settlement_challenge') {
+        return { ok: false, reason: 'wrong challenge kind' };
+      }
+      if (!bundle.challenge.challengeCore || bundle.challenge.challengeId !== hashCanonical(bundle.challenge.challengeCore)) {
+        return { ok: false, reason: 'challenge id mismatch' };
+      }
+      if (bundle.challenge.challengeCore.claimId !== claim.claimId) {
+        return { ok: false, reason: 'challenge claim mismatch' };
+      }
+      if (!bundle.challenge.slashable) return { ok: false, reason: 'demo challenge should be slashable' };
+    }
+    const bundleCore = {
+      claimId: claim.claimId,
+      receiptId: receipt.receiptId,
+      challengeId: bundle.challenge?.challengeId || null
+    };
+    const expectedBundleId = hashCanonical(bundleCore);
+    if (bundle.bundleId !== expectedBundleId || hashCanonical(bundle.bundleCore) !== expectedBundleId) {
+      return { ok: false, reason: 'bundle id mismatch' };
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, reason: err.message };
   }
-  const claim = bundle.claim;
-  if (!claim || claim.claimId !== hashCanonical(claim.claimCore)) return { ok: false, reason: 'claim id mismatch' };
-  const publicInputs = claim.claimCore.publicInputs || {};
-  if (publicInputs.expectedPayoutRoot !== publicInputs.observedPayoutRoot) {
-    return { ok: false, reason: 'observed payout root mismatch' };
-  }
-  if (bundle.receipt?.receiptId !== hashCanonical(bundle.receipt.receiptCore)) {
-    return { ok: false, reason: 'receipt id mismatch' };
-  }
-  if (bundle.receipt.receiptCore.claimId !== claim.claimId) return { ok: false, reason: 'receipt claim mismatch' };
-  if (bundle.receipt.receiptCore.ok !== true) return { ok: false, reason: 'receipt is not ok' };
-  if (bundle.challenge && !bundle.challenge.slashable) return { ok: false, reason: 'demo challenge should be slashable' };
-  const bundleCore = {
-    claimId: claim.claimId,
-    receiptId: bundle.receipt.receiptId,
-    challengeId: bundle.challenge?.challengeId || null
-  };
-  if (bundle.bundleId !== hashCanonical(bundleCore)) return { ok: false, reason: 'bundle id mismatch' };
-  return { ok: true };
 }
 
 function buildRbtcRedeemDlcSettlementBundle(options = {}) {

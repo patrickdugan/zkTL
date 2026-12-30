@@ -1006,3 +1006,94 @@ test('Cairo replay engine covers all TradeLayer tx types with audit transitions'
     assert.strictEqual(replay.finalState.protocolReplay.txCounts[String(txType)], 1);
   }
 });
+
+test('tx2 decode preserves >53-bit BigInt precision and rejects trailing base36 garbage', () => {
+  const { decodeTradeLayerTx2SendPayload } = require('../src');
+  const huge = 100000000000000003n; // > Number.MAX_SAFE_INTEGER (9007199254740991)
+  const payload = buildTradeLayerTx2SendPayload({
+    propertyId: 1,
+    amountUnits: huge,
+    recipient: 'tb1qtlzkbuyer000000000000000000000000000000'
+  });
+  const decoded = decodeTradeLayerTx2SendPayload(payload);
+  assert.strictEqual(decoded.amountUnits, huge.toString());
+
+  assert.throws(() => decodeTradeLayerTx2SendPayload('tl21$bad,10,tb1qdest'), /base36/);
+  assert.throws(() => decodeTradeLayerTx2SendPayload('tl21,10$bad,tb1qdest'), /base36/);
+});
+
+test('Raito inclusion receipt rejects tampered publicInputs even with recomputed receiptId', () => {
+  const { verifyRaitoOpReturnInclusionReceipt, hashCanonical } = require('../src');
+  const receipt = buildRaitoOpReturnInclusionReceipt({ payloadText: 'tl21,a,tb1qdest' });
+  assert.strictEqual(verifyRaitoOpReturnInclusionReceipt(receipt).ok, true);
+
+  const tampered = JSON.parse(JSON.stringify(receipt));
+  tampered.receiptCore.publicInputs.txid = 'ff'.repeat(32);
+  tampered.receiptId = hashCanonical(tampered.receiptCore);
+  assert.strictEqual(verifyRaitoOpReturnInclusionReceipt(tampered).ok, false);
+});
+
+test('tx14 oracle publish blocks NaN or oversized tx.maxDeviationBps override', () => {
+  const state = buildDemoInitialState();
+  const payloadText = encodeTradeLayerPublishOracleData({ oracleId: 1, price: '99999' });
+  const inclusionReceipt = buildRaitoOpReturnInclusionReceipt({ payloadText, blockHeight: 132905 });
+  assert.throws(
+    () => applyTradeLayerOraclePublishTransition(state, {
+      publisherAddress: state.oracles['1'].designatedPublisher,
+      payloadText,
+      inclusionReceipt,
+      maxDeviationBps: Number.NaN
+    }),
+    /non-negative safe integer/
+  );
+  assert.throws(
+    () => applyTradeLayerOraclePublishTransition(state, {
+      publisherAddress: state.oracles['1'].designatedPublisher,
+      payloadText,
+      inclusionReceipt,
+      maxDeviationBps: 1000000
+    }),
+    /exceeds oracle limit/
+  );
+});
+
+test('Raito fetch jobs reject txid path traversal and safely single-quote PowerShell arguments', () => {
+  const { buildRaitoFetchJobs, buildPowerShellRunner } = require('../src/raito_fetch_jobs');
+  const badManifest = {
+    kind: 'tlzk_raito_tradelayer_txindex_manifest',
+    manifestId: 'm1',
+    manifestCore: {
+      claims: [{
+        sequence: 1,
+        label: 'test',
+        txType: 2,
+        txid: '../../evil',
+        blockhash: 'aa'.repeat(32),
+        confirmations: 1
+      }]
+    }
+  };
+  assert.throws(() => buildRaitoFetchJobs(badManifest), /invalid claim txid/);
+
+  const goodManifest = {
+    kind: 'tlzk_raito_tradelayer_txindex_manifest',
+    manifestId: 'm2',
+    manifestCore: {
+      claims: [{
+        sequence: 1,
+        label: 'ok',
+        txType: 2,
+        txid: 'ab'.repeat(32),
+        blockhash: 'cd'.repeat(32),
+        confirmations: 1
+      }]
+    }
+  };
+  const jobSet = buildRaitoFetchJobs(goodManifest, {
+    raitoRepo: 'C:\\tmp\\$(whoami)',
+    bitcoinRpcUrl: 'http://127.0.0.1:48332/wallet/$(calc)'
+  });
+  const ps1 = buildPowerShellRunner(jobSet);
+  assert(ps1.includes("$RaitoRepo = 'C:\\tmp\\$(whoami)'"));
+  assert(ps1.includes("'http://127.0.0.1:48332/wallet/$(calc)'"));
+});

@@ -134,3 +134,59 @@ test('checkpoint announcement set enforces signature quorum', () => {
   assert.strictEqual(result.reason, 'not enough valid checkpoint announcements');
   assert.strictEqual(result.validSignatureCount, 1);
 });
+
+test('checkpoint announcement set rejects duplicate signers trying to forge quorum', () => {
+  const checkpoint = buildFixtureCheckpoint();
+  const signer = createDevCheckpointSigner('duplicate-signer');
+  const ann1 = buildSignedCheckpointAnnouncement({
+    checkpoint,
+    privateKey: signer.privateKey,
+    runner: { id: 'runner-1', publicKeyPem: signer.publicKeyPem },
+    issuedAt: '2026-05-08T00:00:00.000Z',
+    expiresAt: '2026-05-15T00:00:00.000Z'
+  });
+  const ann2 = buildSignedCheckpointAnnouncement({
+    checkpoint,
+    privateKey: signer.privateKey,
+    runner: { id: 'runner-2', publicKeyPem: signer.publicKeyPem },
+    issuedAt: '2026-05-08T00:01:00.000Z',
+    expiresAt: '2026-05-15T00:00:00.000Z'
+  });
+  const set = buildCheckpointAnnouncementSet({
+    announcements: [ann1, ann2],
+    requiredSignatureCount: 2
+  });
+  const result = verifyCheckpointAnnouncementSet(set, {
+    checkpoint,
+    now: new Date('2026-05-09T00:00:00.000Z')
+  });
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.validSignatureCount, 1);
+});
+
+test('checkpoint announcement rejects invalid expiresAt, wrong domain, and negative quorum', () => {
+  const checkpoint = buildFixtureCheckpoint();
+  const signer = createDevCheckpointSigner('edge-cases');
+  const badExpiry = buildSignedCheckpointAnnouncement({
+    checkpoint,
+    privateKey: signer.privateKey,
+    runner: { id: 'runner-a', publicKeyPem: signer.publicKeyPem },
+    issuedAt: '2026-05-08T00:00:00.000Z',
+    expiresAt: 'not-a-valid-date'
+  });
+  const expRes = verifyCheckpointAnnouncement(badExpiry, { checkpoint, now: new Date('2026-05-09T00:00:00.000Z') });
+  assert.strictEqual(expRes.ok, false);
+
+  const badDomain = buildSignedCheckpointAnnouncement({
+    checkpoint,
+    privateKey: signer.privateKey,
+    runner: { id: 'runner-a', publicKeyPem: signer.publicKeyPem },
+    issuedAt: '2026-05-08T00:00:00.000Z',
+    expiresAt: '2026-05-15T00:00:00.000Z'
+  });
+  badDomain.signature.domain = 'wrong-domain';
+  assert.strictEqual(verifyCheckpointAnnouncement(badDomain, { checkpoint, now: new Date('2026-05-09T00:00:00.000Z') }).ok, false);
+
+  const badSet = buildCheckpointAnnouncementSet({ announcements: [], requiredSignatureCount: -1 });
+  assert.strictEqual(verifyCheckpointAnnouncementSet(badSet, { checkpoint }).ok, false);
+});

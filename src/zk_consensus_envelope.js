@@ -198,21 +198,34 @@ function verifyZkVerifierResult(result, envelope) {
   if (!result || result.kind !== 'tlzk_zk_verifier_result') {
     return { ok: false, reason: 'missing ZK verifier result' };
   }
-  if (result.resultId !== hashCanonical(result.resultCore)) {
+  if (!result.resultCore || result.resultId !== hashCanonical(result.resultCore)) {
     return { ok: false, reason: 'ZK verifier result id mismatch' };
   }
   const core = result.resultCore || {};
   const envelopeCore = envelope.envelopeCore || {};
+  if (core.protocol !== ZK_VERIFIER_RESULT_PROTOCOL) {
+    return { ok: false, reason: 'wrong ZK verifier result protocol' };
+  }
   if (core.ok !== true) return { ok: false, reason: 'ZK verifier result is not ok' };
-  if (core.envelopeId !== envelope.envelopeId) return { ok: false, reason: 'ZK verifier result envelope mismatch' };
-  if (core.verifierId !== envelopeCore.verifierId) return { ok: false, reason: 'ZK verifier result verifier mismatch' };
-  if (core.proofType !== envelopeCore.proofType) return { ok: false, reason: 'ZK verifier result proof type mismatch' };
-  if (core.proofHash !== envelopeCore.proofHash) return { ok: false, reason: 'ZK verifier result proof hash mismatch' };
-  if (core.programHash !== envelopeCore.programHash) return { ok: false, reason: 'ZK verifier result program hash mismatch' };
-  if (core.publicInputHash !== envelopeCore.publicInputHash) {
+  if (!core.envelopeId || core.envelopeId !== envelope.envelopeId) {
+    return { ok: false, reason: 'ZK verifier result envelope mismatch' };
+  }
+  if (!core.verifierId || core.verifierId !== envelopeCore.verifierId) {
+    return { ok: false, reason: 'ZK verifier result verifier mismatch' };
+  }
+  if (!core.proofType || core.proofType !== envelopeCore.proofType) {
+    return { ok: false, reason: 'ZK verifier result proof type mismatch' };
+  }
+  if (!core.proofHash || core.proofHash !== envelopeCore.proofHash) {
+    return { ok: false, reason: 'ZK verifier result proof hash mismatch' };
+  }
+  if (!core.programHash || core.programHash !== envelopeCore.programHash) {
+    return { ok: false, reason: 'ZK verifier result program hash mismatch' };
+  }
+  if (!core.publicInputHash || core.publicInputHash !== envelopeCore.publicInputHash) {
     return { ok: false, reason: 'ZK verifier result public input mismatch' };
   }
-  if (core.daBlobHash !== envelopeCore.publicInputs.daBlobHash) {
+  if (!core.daBlobHash || core.daBlobHash !== envelopeCore.publicInputs?.daBlobHash) {
     return { ok: false, reason: 'ZK verifier result DA blob mismatch' };
   }
   return { ok: true };
@@ -236,23 +249,30 @@ function verifyZkConsensusEnvelope(envelope) {
     }
     const normalizedMovements = normalizeMovements(core.movements);
     const movementRoot = hashCanonical(normalizedMovements);
-    if (movementRoot !== core.movementRoot || movementRoot !== core.publicInputs?.movementRoot) {
+    if (
+      hashCanonical(core.movements) !== movementRoot ||
+      movementRoot !== core.movementRoot ||
+      movementRoot !== core.publicInputs?.movementRoot
+    ) {
       return { ok: false, reason: 'ZK movement root mismatch' };
     }
     if (hashHexString(core.signedL1Tx?.hex, 'signedL1Tx.hex') !== core.signedL1Tx?.hash) {
       return { ok: false, reason: 'signed L1 transaction hash mismatch' };
     }
-    if (core.signedL1Tx.hash !== core.publicInputs.signedL1TxHash) {
+    if (core.signedL1Tx.hash !== core.publicInputs?.signedL1TxHash) {
       return { ok: false, reason: 'signed L1 transaction public input mismatch' };
     }
     if (hashHexString(core.batchL2Tx?.hex, 'batchL2Tx.hex') !== core.batchL2Tx?.hash) {
       return { ok: false, reason: 'batch L2 transaction hash mismatch' };
     }
-    if (core.batchL2Tx.hash !== core.publicInputs.batchL2TxHash) {
+    if (core.batchL2Tx.hash !== core.publicInputs?.batchL2TxHash) {
       return { ok: false, reason: 'batch L2 transaction public input mismatch' };
     }
+    if (core.daBlob === undefined || core.daBlob === null) {
+      return { ok: false, reason: 'DA blob public input mismatch' };
+    }
     const daBlobHash = hashCanonical(normalizeDaBlob(core.daBlob));
-    if (daBlobHash !== core.publicInputs.daBlobHash) {
+    if (hashCanonical(core.daBlob) !== daBlobHash || daBlobHash !== core.publicInputs?.daBlobHash) {
       return { ok: false, reason: 'DA blob public input mismatch' };
     }
     if (hashCanonical(core.publicInputs) !== core.publicInputHash) {

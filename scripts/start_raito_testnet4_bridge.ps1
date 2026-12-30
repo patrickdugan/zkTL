@@ -89,11 +89,30 @@ if ($Foreground) {
   exit $LASTEXITCODE
 }
 
+if ($RuintVersion -notmatch '^[0-9A-Za-z.+-]+$') {
+  throw "Invalid RuintVersion: $RuintVersion"
+}
+if ($RpcHost -notmatch '^[A-Za-z0-9._:-]+$') {
+  throw "Invalid RpcHost: $RpcHost"
+}
+if ($MmrId -notmatch '^[A-Za-z0-9._-]+$') {
+  throw "Invalid MmrId: $MmrId"
+}
+
 $stdout = Join-Path $logDir "bridge.stdout.log"
 $stderr = Join-Path $logDir "bridge.stderr.log"
+Push-Location -LiteralPath $RaitoRepo
+try {
+  & cargo update -p ruint --precise $RuintVersion
+  if ($LASTEXITCODE -ne 0) {
+    throw "cargo update failed with exit code $LASTEXITCODE"
+  }
+} finally {
+  Pop-Location
+}
 $process = Start-Process `
-  -FilePath "powershell" `
-  -ArgumentList @("-NoProfile", "-Command", "cargo update -p ruint --precise $RuintVersion; cargo $($cargoArgs -join ' ')") `
+  -FilePath "cargo" `
+  -ArgumentList $cargoArgs `
   -WorkingDirectory $RaitoRepo `
   -RedirectStandardOutput $stdout `
   -RedirectStandardError $stderr `
